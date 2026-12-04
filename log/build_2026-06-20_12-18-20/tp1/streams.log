@@ -1,0 +1,19 @@
+[0.019s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.103s] [ 11%] [32mBuilding CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o[0m
+[0.803s] [01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:[m[K In function ‘[01m[Kvoid[01;32m[K drawControlPanel[m[K(int, int)[m[K’:
+[0.804s] [01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:220:98:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerActive[m[K’ was not declared in this scope
+[0.804s]   220 | ttonY, buttonWidth, buttonHeight, "Start Exploration", '2', [01;31m[KexplorationTimerActive[m[K };
+[0.804s]       |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[0.804s] 
+[0.822s] [01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:226:64:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerStart[m[K’ was not declared in this scope
+[0.822s]   226 |  double elapsed = explorationTimerActive ? (glfwGetTime() - [01;31m[KexplorationTimerStart[m[K) : explorationTimerLast;
+[0.823s]       |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[0.823s] 
+[0.842s] [01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:226:89:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerLast[m[K’ was not declared in this scope
+[0.842s]   226 | tionTimerActive ? (glfwGetTime() - explorationTimerStart) : [01;31m[KexplorationTimerLast[m[K;
+[0.842s]       |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~[m[K
+[0.842s] 
+[0.981s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+[0.981s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[0.981s] gmake: *** [Makefile:146: all] Error 2
+[0.984s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

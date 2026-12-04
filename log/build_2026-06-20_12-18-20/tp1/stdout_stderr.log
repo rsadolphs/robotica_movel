@@ -1,0 +1,17 @@
+[ 11%] [32mBuilding CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o[0m
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:[m[K In function ‘[01m[Kvoid[01;32m[K drawControlPanel[m[K(int, int)[m[K’:
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:220:98:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerActive[m[K’ was not declared in this scope
+  220 | ttonY, buttonWidth, buttonHeight, "Start Exploration", '2', [01;31m[KexplorationTimerActive[m[K };
+      |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:226:64:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerStart[m[K’ was not declared in this scope
+  226 |  double elapsed = explorationTimerActive ? (glfwGetTime() - [01;31m[KexplorationTimerStart[m[K) : explorationTimerLast;
+      |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:226:89:[m[K [01;31m[Kerror: [m[K‘[01m[KexplorationTimerLast[m[K’ was not declared in this scope
+  226 | tionTimerActive ? (glfwGetTime() - explorationTimerStart) : [01;31m[KexplorationTimerLast[m[K;
+      |                                                             [01;31m[K^~~~~~~~~~~~~~~~~~~~[m[K
+
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

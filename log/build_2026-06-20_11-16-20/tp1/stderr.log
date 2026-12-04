@@ -1,0 +1,21 @@
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::exploreEnvironment(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:31:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+   31 |     std::vector<float> sonarsData,
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::manualRobotMotion(MovingDirection, std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:248:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+  248 |     std::vector<float> sonarsData,
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: At global scope:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:306:14: error: redefinition of ‘float normalizeAngle(float)’
+  306 | static float normalizeAngle(float angle)
+      |              ^~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:9:14: note: ‘float normalizeAngle(float)’ previously defined here
+    9 | static float normalizeAngle(float angle)
+      |              ^~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:306:14: warning: ‘float normalizeAngle(float)’ defined but not used [-Wunused-function]
+  306 | static float normalizeAngle(float angle)
+      |              ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:90: CMakeFiles/navigation.dir/src/Action.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

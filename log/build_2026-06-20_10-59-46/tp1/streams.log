@@ -1,0 +1,17 @@
+[0.016s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.130s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o
+[0.866s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void drawRadar(float, float, float)’:
+[0.866s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:308:13: error: redeclaration of ‘int sizeCells’
+[0.866s]   308 |         int sizeCells = static_cast<int>(cluster.cells.size());
+[0.866s]       |             ^~~~~~~~~
+[0.866s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:296:13: note: ‘int sizeCells’ previously declared here
+[0.867s]   296 |         int sizeCells = static_cast<int>(cluster.cells.size());
+[0.867s]       |             ^~~~~~~~~
+[0.882s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void* renderingThreadFunction(void*)’:
+[0.882s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:385:37: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[0.882s]   385 | void* renderingThreadFunction(void* arg) {
+[0.882s]       |                               ~~~~~~^~~
+[0.989s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+[0.989s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[0.989s] gmake: *** [Makefile:146: all] Error 2
+[0.992s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

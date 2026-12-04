@@ -1,0 +1,24 @@
+[0.013s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.101s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/Action.cpp.o
+[0.576s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::exploreEnvironment(std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.576s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:31:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+[0.577s]    31 |     std::vector<float> sonarsData,
+[0.577s]       |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+[0.577s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::manualRobotMotion(MovingDirection, std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.577s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:248:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+[0.577s]   248 |     std::vector<float> sonarsData,
+[0.578s]       |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+[0.578s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: At global scope:
+[0.578s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:306:14: error: redefinition of ‘float normalizeAngle(float)’
+[0.578s]   306 | static float normalizeAngle(float angle)
+[0.578s]       |              ^~~~~~~~~~~~~~
+[0.578s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:9:14: note: ‘float normalizeAngle(float)’ previously defined here
+[0.578s]     9 | static float normalizeAngle(float angle)
+[0.578s]       |              ^~~~~~~~~~~~~~
+[0.673s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:306:14: warning: ‘float normalizeAngle(float)’ defined but not used [-Wunused-function]
+[0.673s]   306 | static float normalizeAngle(float angle)
+[0.673s]       |              ^~~~~~~~~~~~~~
+[0.678s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:90: CMakeFiles/navigation.dir/src/Action.cpp.o] Error 1
+[0.678s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[0.678s] gmake: *** [Makefile:146: all] Error 2
+[0.681s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

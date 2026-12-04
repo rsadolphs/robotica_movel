@@ -1,0 +1,44 @@
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::exploreEnvironment(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:221:22: error: ‘normalizeAngle’ was not declared in this scope; did you mean ‘normalizeAngleRAD’?
+  221 |     float yawError = normalizeAngle(targetYaw - robotPosition.theta);
+      |                      ^~~~~~~~~~~~~~
+      |                      normalizeAngleRAD
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: error: no matching function for call to ‘max(float, double)’
+  226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+      |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/vector:62,
+                 from /home/richa/ros2_ws/src/tp1/include/Action.h:4,
+                 from /home/richa/ros2_ws/src/tp1/src/Action.cpp:1:
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+  257 |     max(const _Tp& __a, const _Tp& __b)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: note:   deduced conflicting types for parameter ‘const _Tp’ (‘float’ and ‘double’)
+  226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+      |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+  303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+      |     ^~~
+/usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: note:   deduced conflicting types for parameter ‘const _Tp’ (‘float’ and ‘double’)
+  226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+      |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:24:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+   24 |     std::vector<float> sonarsData,
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::manualRobotMotion(MovingDirection, std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:241:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+  241 |     std::vector<float> sonarsData,
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: At global scope:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:299:14: warning: ‘float normalizeAngle(float)’ defined but not used [-Wunused-function]
+  299 | static float normalizeAngle(float angle)
+      |              ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:90: CMakeFiles/navigation.dir/src/Action.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void* renderingThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:384:37: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  384 | void* renderingThreadFunction(void* arg) {
+      |                               ~~~~~~^~~
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

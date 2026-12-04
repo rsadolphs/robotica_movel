@@ -1,0 +1,38 @@
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:250:13:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[Kvoid[01;32m[K drawButton[m[K(const Button&)[m[K’
+  250 | static void [01;31m[KdrawButton[m[K(const Button &button) {
+      |             [01;31m[K^~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:215:13:[m[K [01;36m[Knote: [m[K‘[01m[Kvoid[01;32m[K drawButton[m[K(const Button&)[m[K’ previously defined here
+  215 | static void [01;36m[KdrawButton[m[K(const Button &button) {
+      |             [01;36m[K^~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:[m[K In function ‘[01m[Kvoid[01;32m[K mouseButtonCallback[m[K(GLFWwindow*, int, int, int)[m[K’:
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:415:73:[m[K [01;31m[Kerror: [m[Kinvalid conversion from ‘[01m[Kconst char*[m[K’ to ‘[01m[Kchar[m[K’ [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-fpermissive-fpermissive]8;;[m[K]
+  415 | tartButton = makeControlButton(width, controlHeight, 0.08f, [01;31m[K"START"[m[K, '2', false);
+      |                                                             [01;31m[K^~~~~~~[m[K
+      |                                                             [01;31m[K|[m[K
+      |                                                             [01;31m[Kconst char*[m[K
+
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:415:43:[m[K [01;31m[Kerror: [m[Ktoo many arguments to function ‘[01m[KButton[01;32m[K makeControlButton[m[K(int, int, float, char, bool)[m[K’
+  415 |     Button startButton = [01;31m[KmakeControlButton(width, controlHeight, 0.08f, "START", '2', false)[m[K;
+      |                          [01;31m[K~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:243:15:[m[K [01;36m[Knote: [m[Kdeclared here
+  243 | static Button [01;36m[KmakeControlButton[m[K(int width, int height, float xFactor, char actionKey, bool active) {
+      |               [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:416:72:[m[K [01;31m[Kerror: [m[Kinvalid conversion from ‘[01m[Kconst char*[m[K’ to ‘[01m[Kchar[m[K’ [[01;31m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-fpermissive-fpermissive]8;;[m[K]
+  416 | stopButton = makeControlButton(width, controlHeight, 0.38f, [01;31m[K"STOP"[m[K, '1', false);
+      |                                                             [01;31m[K^~~~~~[m[K
+      |                                                             [01;31m[K|[m[K
+      |                                                             [01;31m[Kconst char*[m[K
+
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:416:42:[m[K [01;31m[Kerror: [m[Ktoo many arguments to function ‘[01m[KButton[01;32m[K makeControlButton[m[K(int, int, float, char, bool)[m[K’
+  416 |     Button stopButton = [01;31m[KmakeControlButton(width, controlHeight, 0.38f, "STOP", '1', false)[m[K;
+      |                         [01;31m[K~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:243:15:[m[K [01;36m[Knote: [m[Kdeclared here
+  243 | static Button [01;36m[KmakeControlButton[m[K(int width, int height, float xFactor, char actionKey, bool active) {
+      |               [01;36m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:[m[K At global scope:
+[01m[K/home/richa/ros2_ws/src/tp1/src/Rendering.cpp:250:13:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid[01;32m[K drawButton[m[K(const Button&)[m[K’ defined but not used [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-function-Wunused-function]8;;[m[K]
+  250 | static void [01;35m[KdrawButton[m[K(const Button &button) {
+      |             [01;35m[K^~~~~~~~~~[m[K
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

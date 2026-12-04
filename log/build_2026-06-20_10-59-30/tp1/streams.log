@@ -1,0 +1,14 @@
+[0.011s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.097s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o
+[0.769s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void drawRadar(float, float, float)’:
+[0.769s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:297:13: error: ‘sizeCells’ was not declared in this scope
+[0.770s]   297 |         if (sizeCells < 5) {
+[0.770s]       |             ^~~~~~~~~
+[0.791s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void* renderingThreadFunction(void*)’:
+[0.792s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:383:37: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[0.792s]   383 | void* renderingThreadFunction(void* arg) {
+[0.792s]       |                               ~~~~~~^~~
+[0.926s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+[0.927s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[0.927s] gmake: *** [Makefile:146: all] Error 2
+[0.930s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

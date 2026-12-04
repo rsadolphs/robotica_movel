@@ -1,0 +1,22 @@
+[0.018s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.178s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o
+[1.133s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘RadarCoord convertToRadarCoords(float, float, float, float, float, float)’:
+[1.134s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:226:75: error: a function-definition is not allowed here before ‘{’ token
+[1.134s]   226 | void drawRadar(float radarCenterX, float radarCenterY, float radarRadius) {
+[1.134s]       |                                                                           ^
+[1.134s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:381:42: error: a function-definition is not allowed here before ‘{’ token
+[1.134s]   381 | void* renderingThreadFunction(void* arg) {
+[1.134s]       |                                          ^
+[1.135s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:526:2: error: expected ‘}’ at end of input
+[1.135s]   526 | }
+[1.135s]       |  ^
+[1.135s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:191:1: note: to match this ‘{’
+[1.135s]   191 | {
+[1.135s]       | ^
+[1.225s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:526:2: warning: control reaches end of non-void function [-Wreturn-type]
+[1.225s]   526 | }
+[1.225s]       |  ^
+[1.233s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Rendering.cpp.o] Error 1
+[1.233s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[1.233s] gmake: *** [Makefile:146: all] Error 2
+[1.236s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

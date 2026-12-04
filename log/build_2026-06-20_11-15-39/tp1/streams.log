@@ -1,0 +1,48 @@
+[0.014s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.103s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/Action.cpp.o
+[0.103s] [ 25%] Building CXX object CMakeFiles/navigation.dir/src/Rendering.cpp.o
+[0.590s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::exploreEnvironment(std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.590s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:221:22: error: ‘normalizeAngle’ was not declared in this scope; did you mean ‘normalizeAngleRAD’?
+[0.590s]   221 |     float yawError = normalizeAngle(targetYaw - robotPosition.theta);
+[0.590s]       |                      ^~~~~~~~~~~~~~
+[0.590s]       |                      normalizeAngleRAD
+[0.590s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: error: no matching function for call to ‘max(float, double)’
+[0.591s]   226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+[0.591s]       |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0.591s] In file included from /usr/include/c++/13/vector:62,
+[0.592s]                  from /home/richa/ros2_ws/src/tp1/include/Action.h:4,
+[0.592s]                  from /home/richa/ros2_ws/src/tp1/src/Action.cpp:1:
+[0.593s] /usr/include/c++/13/bits/stl_algobase.h:257:5: note: candidate: ‘template<class _Tp> constexpr const _Tp& std::max(const _Tp&, const _Tp&)’
+[0.593s]   257 |     max(const _Tp& __a, const _Tp& __b)
+[0.593s]       |     ^~~
+[0.593s] /usr/include/c++/13/bits/stl_algobase.h:257:5: note:   template argument deduction/substitution failed:
+[0.594s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: note:   deduced conflicting types for parameter ‘const _Tp’ (‘float’ and ‘double’)
+[0.594s]   226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+[0.594s]       |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0.594s] /usr/include/c++/13/bits/stl_algobase.h:303:5: note: candidate: ‘template<class _Tp, class _Compare> constexpr const _Tp& std::max(const _Tp&, const _Tp&, _Compare)’
+[0.594s]   303 |     max(const _Tp& __a, const _Tp& __b, _Compare __comp)
+[0.594s]       |     ^~~
+[0.594s] /usr/include/c++/13/bits/stl_algobase.h:303:5: note:   template argument deduction/substitution failed:
+[0.595s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:226:40: note:   deduced conflicting types for parameter ‘const _Tp’ (‘float’ and ‘double’)
+[0.595s]   226 |     float linear = maxLinear * std::max(0.0f, 1.0f - std::fabs(yawError) / (M_PI / 2.0f));
+[0.595s]       |                                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[0.595s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:24:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+[0.595s]    24 |     std::vector<float> sonarsData,
+[0.595s]       |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+[0.595s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::manualRobotMotion(MovingDirection, std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.595s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:241:24: warning: unused parameter ‘sonarsData’ [-Wunused-parameter]
+[0.595s]   241 |     std::vector<float> sonarsData,
+[0.595s]       |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+[0.691s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: At global scope:
+[0.691s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:299:14: warning: ‘float normalizeAngle(float)’ defined but not used [-Wunused-function]
+[0.691s]   299 | static float normalizeAngle(float angle)
+[0.691s]       |              ^~~~~~~~~~~~~~
+[0.695s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:90: CMakeFiles/navigation.dir/src/Action.cpp.o] Error 1
+[0.695s] gmake[2]: *** Waiting for unfinished jobs....
+[0.792s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp: In function ‘void* renderingThreadFunction(void*)’:
+[0.792s] /home/richa/ros2_ws/src/tp1/src/Rendering.cpp:384:37: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[0.792s]   384 | void* renderingThreadFunction(void* arg) {
+[0.792s]       |                               ~~~~~~^~~
+[1.017s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[1.017s] gmake: *** [Makefile:146: all] Error 2
+[1.020s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
