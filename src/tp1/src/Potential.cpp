@@ -379,10 +379,10 @@ void setDirectionalBias(float bias)
     constexpr float scale = 0.35f;
     float clamped = std::max(-1.0f, std::min(1.0f, bias));
     currentDirectionalBias = clamped;
-    // Positive bias should prefer the right side, so lower the potential on the right
-    // and raise it on the left. The robot then moves toward lower potential values.
-    leftZoneFactor = std::clamp(1.0f + clamped * scale, 0.5f, 2.0f);
-    rightZoneFactor = std::clamp(1.0f - clamped * scale, 0.5f, 2.0f);
+    // Positive bias prefers right side: lower potential on right (increase rightZoneFactor),
+    // raise potential on left (increase leftZoneFactor)
+    leftZoneFactor = std::clamp(1.0f - clamped * scale, 0.5f, 2.0f);
+    rightZoneFactor = std::clamp(1.0f + clamped * scale, 0.5f, 2.0f);
 }
 
 void setVisionRadius(float radiusCells)

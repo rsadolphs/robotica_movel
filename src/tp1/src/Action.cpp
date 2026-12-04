@@ -25,7 +25,6 @@ static float computeRadarBiasFromClusters(
     float leftWeight = 0.0f;
     float rightWeight = 0.0f;
     const float visibleHalfAngle = M_PI; // count clusters across the full relative semicircle
-    const float maxRangeCells = 25.0f;
 
     for (const auto& cluster : clusters)
     {
@@ -35,7 +34,7 @@ static float computeRadarBiasFromClusters(
         const float dx = cluster.centroidX - robotCellX;
         const float dy = cluster.centroidY - robotCellY;
         const float distance = std::hypot(dx, dy);
-        if (distance < 1e-3f || distance > maxRangeCells)
+        if (distance < 1e-3f)
             continue;
 
         float relAngle = normalizeAngle(std::atan2(dy, dx) - robotTheta);
