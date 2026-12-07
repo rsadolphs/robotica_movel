@@ -1,6 +1,7 @@
 // graphics.cpp
 #include "graphics.hpp"
 #include "Mapping.hpp"
+#include "NavigationGraph.hpp"
 #include <GLFW/glfw3.h>
 #include <vector>
 #include <cmath>
@@ -24,8 +25,6 @@ extern GridInfo grid;
 extern int size;  
 extern std::vector<std::vector<float>> matrizMundo;
 extern std::vector<std::vector<int>> matrizPath;
-extern std::vector<std::vector<bool>> knownRegion;
-extern std::vector<std::vector<float>> campoPotencial;
 
 
 void desenhaGrade(float inicio, float fim, float passo) {
@@ -90,7 +89,7 @@ void desenhaCaminho(const std::vector<Position>& caminho) {
 }
 
 void desenhaSensores(const Position& posRobo) {
-    if (sonares.empty()) return;
+    if (sonares.size() < 16) return;
 
     glLineWidth(1.0f);
     for (int i = 0; i <= 15; i++) {
@@ -139,66 +138,52 @@ void desenhaDirecao(const Position& posRobo) {
     glEnd();
 }
 
-void desenhaKnownRegion(GLFWwindow* windowKnown) {
-    glfwMakeContextCurrent(windowKnown);
-    glViewport(0, 0, 200, 200);
+void desenhaPonto(float x, float y, float raio, float r, float g, float b) {
+    glColor3f(r, g, b);
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(x, y);
+    for (int i = 0; i <= 20; ++i) {
+        const float angulo = 2.0f * M_PI * i / 20.0f;
+        glVertex2f(x + std::cos(angulo) * raio, y + std::sin(angulo) * raio);
+    }
+    glEnd();
+}
+
+void desenhaGrafo(const NavigationGraph& graph) {
+    glLineWidth(1.5f);
+    glColor3f(0.1f, 0.8f, 0.2f);
+    glBegin(GL_LINES);
+    for (const GraphEdge& edge : graph.edges) {
+        if (edge.from >= graph.nodes.size() || edge.to >= graph.nodes.size())
+            continue;
+        glVertex2f(graph.nodes[edge.from].x, graph.nodes[edge.from].y);
+        glVertex2f(graph.nodes[edge.to].x, graph.nodes[edge.to].y);
+    }
+    glEnd();
+
+    for (const GraphNode& node : graph.nodes) {
+        if (node.type == GraphNodeType::Robot)
+            continue;
+        if (node.type == GraphNodeType::Frontier)
+            desenhaPonto(node.x, node.y, 0.012f, 0.0f, 0.8f, 1.0f);
+        else if (node.type == GraphNodeType::FrontierJunction) {
+            desenhaPonto(node.x, node.y, 0.014f, 0.0f, 0.8f, 1.0f);
+            desenhaPonto(node.x, node.y, 0.007f, 1.0f, 0.5f, 0.0f);
+        }
+        else
+            desenhaPonto(node.x, node.y, 0.012f, 1.0f, 0.5f, 0.0f);
+    }
+}
+
+void configuraVisualizacao(GLFWwindow* window, int width, int height) {
+    glfwMakeContextCurrent(window);
+    glViewport(0, 0, width, height);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     glOrtho(grid.inicio, grid.fim, grid.inicio, grid.fim, -1.0, 1.0);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glClearColor(1.0, 1.0, 1.0, 1.0);
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    for (size_t i = 0; i < knownRegion.size(); ++i) {
-        for (size_t j = 0; j < knownRegion[i].size(); ++j) {
-            if (knownRegion[i][j]) {
-                float x = grid.inicio + j * grid.passo;
-                float y = grid.inicio + i * grid.passo;
-
-                glColor3f(0.0f, 0.0f, 0.0f);
-                glBegin(GL_QUADS);
-                glVertex2f(x, y);
-                glVertex2f(x + grid.passo, y);
-                glVertex2f(x + grid.passo, y + grid.passo);
-                glVertex2f(x, y + grid.passo);
-                glEnd();
-            }
-        }
-    }
-
-    glfwSwapBuffers(windowKnown);
-}
-
-void desenhaCampoPotencial(GLFWwindow* window) {
-    glfwMakeContextCurrent(window);
-    glClear(GL_COLOR_BUFFER_BIT);
-    glLoadIdentity();
-    glOrtho(grid.inicio, grid.fim, grid.inicio, grid.fim, -1.0, 1.0); // Projeção 2D
-
-    for (size_t y = 0; y < campoPotencial.size(); ++y) {
-        for (size_t x = 0; x < campoPotencial[y].size(); ++x) {
-            float valor = std::clamp(campoPotencial[y][x], 0.0f, 1.0f);
-
-            // Interpolação: azul → roxo → vermelho
-            float r = valor;
-            float g = valor * 0.3f;
-            float b = 1.0f - valor;
-
-            float cx = grid.inicio + x * grid.passo;
-            float cy = grid.inicio + y * grid.passo;
-
-            glColor3f(r, g, b);
-            glBegin(GL_QUADS);
-                glVertex2f(cx, cy);
-                glVertex2f(cx + grid.passo, cy);
-                glVertex2f(cx + grid.passo, cy + grid.passo);
-                glVertex2f(cx, cy + grid.passo);
-            glEnd();
-        }
-    }
-
-    glfwSwapBuffers(window);
+    glClearColor(1, 1, 1, 1);
 }
 
 void* graphicsThreadFunction(void* arg) {
@@ -207,22 +192,22 @@ void* graphicsThreadFunction(void* arg) {
     int width = 600, height = 600;
 
     GLFWwindow* window = glfwCreateWindow(width, height, "Mapping", NULL, NULL);
-    GLFWwindow* windowKnown = glfwCreateWindow(200, 200, "Known Region", NULL, NULL);
-    GLFWwindow* windowCampo = glfwCreateWindow(300, 300, "Campo Potencial", NULL, NULL);
+    GLFWwindow* graphWindow = glfwCreateWindow(width, height, "Graph", NULL, NULL);
 
-    if (!window || !windowKnown || !windowCampo) {
+    if (!window || !graphWindow) {
+        if (window)
+            glfwDestroyWindow(window);
+        if (graphWindow)
+            glfwDestroyWindow(graphWindow);
         glfwTerminate();
         return NULL;
     }
 
-    glfwMakeContextCurrent(window);
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    glOrtho(grid.inicio, grid.fim, grid.inicio, grid.fim, -1.0, 1.0);
-    glMatrixMode(GL_MODELVIEW);
-    glClearColor(1, 1, 1, 1);
+    configuraVisualizacao(window, width, height);
+    configuraVisualizacao(graphWindow, width, height);
 
-    while (!glfwWindowShouldClose(window) && !glfwWindowShouldClose(windowKnown) && !glfwWindowShouldClose(windowCampo)) {
+    while (!glfwWindowShouldClose(window) &&
+           !glfwWindowShouldClose(graphWindow)) {
         Position posRobo = {
             roboPosicao.x * scaleFactor - offset[0], 
             roboPosicao.y * scaleFactor - offset[1],
@@ -230,7 +215,6 @@ void* graphicsThreadFunction(void* arg) {
         };
         caminho.push_back(posRobo);
 
-        // Janela de criação de mapa
         glfwMakeContextCurrent(window);
         glClear(GL_COLOR_BUFFER_BIT);
         pintaCelulas(matrizMundo, grid.inicio, grid.passo);
@@ -240,17 +224,18 @@ void* graphicsThreadFunction(void* arg) {
         desenhaDirecao(posRobo);
         glfwSwapBuffers(window);
 
-        // Janela de região explorada
-        desenhaKnownRegion(windowKnown);
-
-        // Janela do campo potencial
-        desenhaCampoPotencial(windowCampo);
+        glfwMakeContextCurrent(graphWindow);
+        glClear(GL_COLOR_BUFFER_BIT);
+        pintaCelulas(matrizMundo, grid.inicio, grid.passo);
+        desenhaGrafo(getNavigationGraphSnapshot());
+        desenhaRobo(posRobo);
+        glfwSwapBuffers(graphWindow);
 
         glfwPollEvents();
     }
 
     glfwDestroyWindow(window);
-    glfwDestroyWindow(windowKnown);
+    glfwDestroyWindow(graphWindow);
     glfwTerminate();
     return NULL;
 }

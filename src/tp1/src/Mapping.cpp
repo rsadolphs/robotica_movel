@@ -1,6 +1,7 @@
 #include "Mapping.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "Globals.hpp"
+#include "NavigationGraph.hpp"
 
 #include <GLFW/glfw3.h>
 #include <vector>
@@ -9,12 +10,12 @@
 #include <fstream>
 #include <unistd.h>
 #include <sstream>
+#include <chrono>
 
 
 // Variável global ou extern para compartilhar posição do robô
 extern Position roboPosicao;
 extern std::vector<float> sonares;
-extern std::vector<std::vector<bool>> knownRegion;
 
 std::vector<double> sensorAngles = {-90, -50, -30, -10, 10, 30, 50, 90, 90, 130, 150, 170, -170, -150, -130, -90};
 std::vector<int> sensorIndices = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14};
@@ -273,7 +274,6 @@ void atualizaMatrizHIMM(
     for (size_t i = 0; i + 1 < caminho.size(); ++i) { // exceto a última
         float& cell = matriz[caminho[i].linha][caminho[i].coluna];
         cell = std::max(minValor, cell - decremento);
-        knownRegion[caminho[i].linha][caminho[i].coluna] = true;
     }
 
     // Marca a última célula (possível obstáculo) como ocupada
@@ -311,12 +311,13 @@ void atualizaMatrizHIMM(
             cellCentral = std::max(minValor, cellCentral - decremento);
         }
 
-        knownRegion[ocupada.linha][ocupada.coluna] = true;
     }
 }// Método de atualização das células da matriz para ocupação
 
 
 void* mappingThreadFunction(void* arg) {
+    auto nextGraphUpdate = std::chrono::steady_clock::now();
+
     while (rclcpp::ok()) {
         MatrixPosition matPosRobo = findCell(roboPosicao.x * scaleFactor - offset[0], 
                                               roboPosicao.y * scaleFactor - offset[1], 
@@ -325,7 +326,7 @@ void* mappingThreadFunction(void* arg) {
         int linhas = matrizMundo.size();
         int colunas = matrizMundo[0].size();
 
-        if (posicaoValida(matPosRobo, linhas, colunas) && !sonares.empty()) {
+        if (posicaoValida(matPosRobo, linhas, colunas) && sonares.size() >= 16) {
 
             CellCenter centroCelRobo = centroDaCelula(matPosRobo, grid.inicio, grid.passo);
             Robot robotInfo = {matPosRobo, roboPosicao, centroCelRobo, 0.0f};
@@ -345,6 +346,17 @@ void* mappingThreadFunction(void* arg) {
                     atualizaMatrizHIMM(matrizMundo, robotInfo, sensorAngle);
                 }
             }
+        }
+
+        const auto now = std::chrono::steady_clock::now();
+        if (now >= nextGraphUpdate) {
+            Position mapRobotPosition = {
+                roboPosicao.x * scaleFactor - offset[0],
+                roboPosicao.y * scaleFactor - offset[1],
+                roboPosicao.theta
+            };
+            updateNavigationGraph(matrizMundo, mapRobotPosition, grid);
+            nextGraphUpdate = now + std::chrono::milliseconds(500);
         }
 
         // Pequena pausa para não sobrecarregar a CPU

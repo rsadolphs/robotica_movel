@@ -1,6 +1,6 @@
 CMakeFiles/navigation.dir/src/Graph.cpp.o: \
- /home/richard/ros2_ws/src/tp1/src/Graph.cpp /usr/include/stdc-predef.h \
- /home/richard/ros2_ws/src/tp1/include/graphics.hpp \
+ /home/richa/ros2_ws/src/tp1/src/Graph.cpp /usr/include/stdc-predef.h \
+ /home/richa/ros2_ws/src/tp1/include/graphics.hpp \
  /usr/include/c++/13/cmath /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -85,7 +85,7 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: \
  /usr/include/c++/13/tr1/poly_hermite.tcc \
  /usr/include/c++/13/tr1/poly_laguerre.tcc \
  /usr/include/c++/13/tr1/riemann_zeta.tcc \
- /home/richard/ros2_ws/src/tp1/include/Mapping.hpp \
+ /home/richa/ros2_ws/src/tp1/include/Mapping.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/allocator.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
  /usr/include/c++/13/bits/new_allocator.h /usr/include/c++/13/new \
@@ -140,7 +140,10 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
  /usr/include/c++/13/bits/charconv.h \
- /usr/include/c++/13/bits/basic_string.tcc /usr/include/GLFW/glfw3.h \
+ /usr/include/c++/13/bits/basic_string.tcc \
+ /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp \
+ /home/richa/ros2_ws/src/tp1/include/Mapping.hpp \
+ /usr/include/GLFW/glfw3.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h /usr/include/GL/gl.h \

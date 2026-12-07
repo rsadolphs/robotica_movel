@@ -11,7 +11,6 @@
 #include "Utils.h"
 #include "graphics.hpp"
 #include "Mapping.hpp"
-#include "PotentialField.hpp"
 
 using std::placeholders::_1;
 using namespace std::chrono_literals;
@@ -44,6 +43,15 @@ class NavigationNode : public rclcpp::Node
       std::cout << "Read " << sonars.size() << " sonar measurements" << std::endl;
       std::cout << "Read " << pose.size() << " pose measurements" << std::endl;
 
+      if (sonars.size() < 16 || pose.size() < 3)
+      {
+        pub_twist->publish(geometry_msgs::msg::Twist{});
+        RCLCPP_WARN_THROTTLE(
+            this->get_logger(), *this->get_clock(), 5000,
+            "Waiting for pose and 16 sonar readings before controlling the robot");
+        return;
+      }
+
       // Get keyboard input
       char ch = pressedKey;
       MotionControl mc = action_.handlePressedKey(ch);
@@ -65,9 +73,10 @@ class NavigationNode : public rclcpp::Node
       else if (mc.mode == FOLLOWWALLS)
       {
         action_.followTheWalls(lasers, sonars, pose);
-      }else if (mc.mode == TESTMODE)
+      }
+      else if (mc.mode == GRAFOS)
       {
-        action_.testMode(lasers, sonars, pose);
+        action_.avoidObstacles(lasers, sonars, pose);
       }
 
       action_.correctVelocitiesIfInvalid();
@@ -117,7 +126,6 @@ void *mainThreadFunction(void *arg)
 
 void* graphicsThreadFunction();
 void* mappingThreadFunction();
-void* potentialFieldThreadFunction();
 
 int main(int argc, char **argv)
 {
@@ -125,20 +133,18 @@ int main(int argc, char **argv)
 
   rclcpp::init(argc, argv);
 
-  pthread_t mainThread, keyboardThread, graphicsThread, mappingThread, potentialFieldThread;
+  pthread_t mainThread, keyboardThread, graphicsThread, mappingThread;
 
   pthread_create(&(mainThread), NULL, mainThreadFunction, NULL);
   pthread_create(&(keyboardThread), NULL, keyboardThreadFunction, NULL);
   pthread_create(&(graphicsThread), NULL, graphicsThreadFunction, NULL);
   pthread_create(&(mappingThread), NULL, mappingThreadFunction, NULL);
-  pthread_create(&(potentialFieldThread), NULL, potentialFieldThreadFunction, NULL);
 
 
   pthread_join(mainThread, 0);
   pthread_join(keyboardThread, 0);
   pthread_join(graphicsThread, 0);
   pthread_join(mappingThread, 0);
-  pthread_join(potentialFieldThread, 0);
 
   rclcpp::shutdown();
 

@@ -1,10 +1,10 @@
 #include "Action.h"
 #include "Utils.h"
-#include "graphics.hpp"
 #include "Mapping.hpp"
-#include "PotentialField.hpp"
 
+#include <algorithm>
 #include <vector>
+#include <cstddef>
 #include <iostream>
 #include <limits>
 #include <cmath>
@@ -12,12 +12,9 @@
 #include <array>
 
 extern std::vector<std::vector<float>> matrizMundo;  // mapping.cpp
-extern std::vector<std::vector<float>> campoPotencial;  // PotentialField.cpp
-extern GridInfo grid;
 
 Position roboPosicao = {0.0f, 0.0f, 0.0f}; 
 MovingDirection side;
-extern float scaleFactor;
 
 int firstMinDistPos = 0;
 bool firstInfo = false;
@@ -30,8 +27,10 @@ std::vector<std::vector<int>> senseWalls(const std::vector<float>& sonars) {
 
     std::vector<std::vector<int>> knownSpace(100, std::vector<int>(100, 0));
     std::vector<std::tuple<int, int>> capturedPoints;
+    const std::size_t sensorCount = std::min(sonars.size(), sensorAngles.size());
+    if (sensorCount < 3) return knownSpace;
 
-    for (int i = 0; i < sonars.size(); ++i) {
+    for (std::size_t i = 0; i < sensorCount; ++i) {
 
         float reading = sonars[i] * 10.0;
         float angleRad = sensorAngles[i] * M_PI / 180.0;
@@ -53,20 +52,9 @@ std::vector<std::vector<int>> senseWalls(const std::vector<float>& sonars) {
         }
     } 
     
-    for (int i = 0; i < capturedPoints.size(); ++i) {
-
-        int a = i + 1;
-        int b = i + 2;
-
-        if (i + 2 == capturedPoints.size()){ 
-            b = 0;
-        }
-        else{
-            if (i + 1 == capturedPoints.size()){ 
-                a = 0; 
-                b = 1;
-            }
-        }
+    for (std::size_t i = 0; i < capturedPoints.size(); ++i) {
+        const std::size_t a = (i + 1) % capturedPoints.size();
+        const std::size_t b = (i + 2) % capturedPoints.size();
 
         std::array<std::array<int, 3>, 3> mat = {{
             {std::get<0>(capturedPoints[i]), std::get<1>(capturedPoints[i]), 1},
@@ -107,69 +95,6 @@ std::pair<int, float> findMinPosition(const std::vector<float>& vec) {
     return {minPosition, minValue};  // Retorna a posição e o valor do menor elemento
 }
 
-float yawGradiente(
-    const std::vector<std::vector<float>>& campoPotencial,
-    float posX, float posY
-) {
-    // Verifica se estamos em uma posição válida (não na borda)
-    int largura = campoPotencial[0].size();
-    int altura  = campoPotencial.size();
-    
-    MatrixPosition matPos = findCell(posX, posY, grid.inicio, grid.passo);
-
-    int x = matPos.coluna;
-    int y = matPos.linha;
-
-    if (x <= 0 || x >= largura - 1 || y <= 0 || y >= altura - 1) {
-        // Fora da área onde dá pra calcular o gradiente central
-        std::cout << "FORA DA AREA DE MAPEAMENTO" << std::endl;
-        std::cout << "SIZE: " << largura << "," << altura << std::endl;
-        std::cout << "POS: " << x << "," << y << std::endl;
-        return 0.0f;
-    }
-
-    // Gradiente com diferenças centrais
-    float dx = campoPotencial[y][x + 1] - campoPotencial[y][x - 1];
-    float dy = campoPotencial[y + 1][x] - campoPotencial[y - 1][x];
-
-    // Direção do declive (gradiente descendente)
-    float yaw = std::atan2(-dy, -dx); // negativo pois queremos a direção da descida
-
-    return yaw; // em radianos
-}
-
-Controle controleRobo(
-    float yawAtual,
-    float yawAlvo,
-    PID& pid,
-    float dt = 0.05f,       // tempo entre atualizações (ex: 20 Hz)
-    float tolerancia = 0.1f // erro aceitável em radianos (0.1 = ~5.7 graus)
-) {
-    Controle ctrl;
-
-    // Calcula erro angular (normaliza para intervalo [-PI, PI])
-    float erro = yawAlvo - yawAtual;
-    while (erro > M_PI) erro -= 2 * M_PI;
-    while (erro < -M_PI) erro += 2 * M_PI;
-
-    // PID (pode ser simplificado só com P se quiser)
-    pid.erroAcumulado += erro * dt;
-    float derivada = (erro - pid.erroAnterior) / dt;
-    pid.erroAnterior = erro;
-
-    ctrl.angVel = pid.kp * erro + pid.ki * pid.erroAcumulado + pid.kd * derivada;
-
-    // Se o robô já está bem alinhado, move para frente
-    if (std::abs(erro) < tolerancia) {
-        ctrl.linVel = 0.8f;  // velocidade linear positiva (ajustável)
-    } else {
-        ctrl.linVel = 0.2f;  // parado enquanto gira
-    }
-
-    return ctrl;
-}
-
-
 Action::Action()
 {
     linVel = 0.0;
@@ -178,6 +103,11 @@ Action::Action()
 
 void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
 {
+    if (pose.size() < 3 || sonars.size() < 8) {
+        linVel = 0.0f;
+        angVel = 0.0f;
+        return;
+    }
 
     roboPosicao = {pose[0], pose[1], pose[2]};
     sonares = sonars;
@@ -277,6 +207,12 @@ bool estaTrancado(const std::vector<Position>& posicoes, int ultimos = 10) {
 
 void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
 {
+    if (pose.size() < 3 || sonars.size() < 5) {
+        linVel = 0.0f;
+        angVel = 0.0f;
+        return;
+    }
+
     auto [minPos, minDist] = findMinPosition(sonars);
     roboPosicao = {pose[0], pose[1], pose[2]};
     sonares = sonars;
@@ -332,26 +268,14 @@ void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars
     }
 }
 
-void Action::testMode(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
-{
-    roboPosicao = {pose[0], pose[1], pose[2]};
-    sonares = sonars;
-    positionArray.push_back(roboPosicao);
-
-    PID pid = { 0.02f, 0.0f, 0.01f }; // parâmetros do PID
-
-    float x = pose[0] * scaleFactor;
-    float y = pose[1] * scaleFactor;
-    float yawAtual = pose[2];
-    float yawIdeal = yawGradiente(campoPotencial, x, y);
-
-    Controle ctrl = controleRobo(yawAtual, yawIdeal, pid);
-    linVel = ctrl.linVel;
-    angVel = ctrl.angVel;
-}
-
 void Action::manualRobotMotion(MovingDirection direction, std::vector<float> sonars, std::vector<float> pose)
 {
+    if (pose.size() < 3 || sonars.size() < 5) {
+        linVel = 0.0f;
+        angVel = 0.0f;
+        return;
+    }
+
     roboPosicao = {pose[0], pose[1], pose[2]};
     sonares = sonars;
     positionArray.push_back(roboPosicao);
@@ -415,7 +339,7 @@ bool salvouMapa = false;
 bool carregouMapa = false;
 MotionControl Action::handlePressedKey(char key)
 {
-    MotionControl mc;
+    MotionControl mc{MANUAL, STOP};
 
     if(key=='1'){
         mc.mode=MANUAL;
@@ -430,7 +354,7 @@ MotionControl Action::handlePressedKey(char key)
         mc.mode=FOLLOWWALLS;
         mc.direction=AUTO;
     }else if(key=='5'){
-        mc.mode=TESTMODE;
+        mc.mode=GRAFOS;
         mc.direction=AUTO;
     }else if(key=='w' or key=='W'){
         mc.mode=MANUAL;

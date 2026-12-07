@@ -1,0 +1,409 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found rclcpp: 28.1.18 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.7 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.7 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.3 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found nav_msgs: 5.3.7 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found sensor_msgs: 5.3.7 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+-- Found tf2_ros: 0.36.20 (/opt/ros/jazzy/share/tf2_ros/cmake)
+-- Found tf2_geometry_msgs: 0.36.20 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)
+-- Found eigen3_cmake_module: 0.3.0 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+-- Found Eigen3: TRUE (found version "3.4.0") 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/richa/ros2_ws/src/phi_aria/include>
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done (4.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/richa/ros2_ws/build/phi_aria
+[ 25%] Building CXX object CMakeFiles/phi_p3dx.dir/src/Pose.cpp.o
+[ 50%] Building CXX object CMakeFiles/phi_p3dx.dir/src/phi_p3dx.cpp.o
+[ 75%] Building CXX object CMakeFiles/phi_p3dx.dir/src/PhiROS2Aria.cpp.o
+In file included from /usr/local/Aria/include/Aria.h:47,
+                 from /home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:15,
+                 from /home/richa/ros2_ws/src/phi_aria/src/phi_p3dx.cpp:1:
+/usr/local/Aria/include/ArRobot.h: In member function ‘void ArRobot::setDoNotSwitchBaud(bool)’:
+/usr/local/Aria/include/ArRobot.h:1075:41: warning: unused parameter ‘doNotSwitchBaud’ [-Wunused-parameter]
+ 1075 |   AREXPORT void setDoNotSwitchBaud(bool doNotSwitchBaud)
+      |                                    ~~~~~^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArActionColorFollow.h:33,
+                 from /usr/local/Aria/include/ArActionGroups.h:30,
+                 from /usr/local/Aria/include/Aria.h:57:
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::zoom(int)’:
+/usr/local/Aria/include/ArPTZ.h:118:34: warning: unused parameter ‘zoomValue’ [-Wunused-parameter]
+  118 |   AREXPORT virtual bool zoom(int zoomValue) { return false; }
+      |                              ~~~~^~~~~~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::zoomRel(int)’:
+/usr/local/Aria/include/ArPTZ.h:120:37: warning: unused parameter ‘zoomValue’ [-Wunused-parameter]
+  120 |   AREXPORT virtual bool zoomRel(int zoomValue) { return false; }
+      |                                 ~~~~^~~~~~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::setGain(double) const’:
+/usr/local/Aria/include/ArPTZ.h:166:40: warning: unused parameter ‘gain’ [-Wunused-parameter]
+  166 |   AREXPORT virtual bool setGain(double gain) const { return false; }
+      |                                 ~~~~~~~^~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual double ArPTZ::getGain(double) const’:
+/usr/local/Aria/include/ArPTZ.h:168:42: warning: unused parameter ‘gain’ [-Wunused-parameter]
+  168 |   AREXPORT virtual double getGain(double gain) const { return 0; }
+      |                                   ~~~~~~~^~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::setFocus(double) const’:
+/usr/local/Aria/include/ArPTZ.h:174:41: warning: unused parameter ‘focus’ [-Wunused-parameter]
+  174 |   AREXPORT virtual bool setFocus(double focus) const { return false; }
+      |                                  ~~~~~~~^~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual double ArPTZ::getFocus(double) const’:
+/usr/local/Aria/include/ArPTZ.h:176:43: warning: unused parameter ‘focus’ [-Wunused-parameter]
+  176 |   AREXPORT virtual double getFocus(double focus) const { return 0; }
+      |                                    ~~~~~~~^~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::packetHandler(ArBasePacket*)’:
+/usr/local/Aria/include/ArPTZ.h:215:53: warning: unused parameter ‘packet’ [-Wunused-parameter]
+  215 |   AREXPORT virtual bool packetHandler(ArBasePacket *packet) { return false; }
+      |                                       ~~~~~~~~~~~~~~^~~~~~
+In file included from /usr/local/Aria/include/Aria.h:47,
+                 from /home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:15,
+                 from /home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:1:
+/usr/local/Aria/include/ArRobot.h: In member function ‘void ArRobot::setDoNotSwitchBaud(bool)’:
+/usr/local/Aria/include/ArRobot.h:1075:41: warning: unused parameter ‘doNotSwitchBaud’ [-Wunused-parameter]
+ 1075 |   AREXPORT void setDoNotSwitchBaud(bool doNotSwitchBaud)
+      |                                    ~~~~~^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:72:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setLinesAndVertex(std::map<int, ArLineFinderSegment*>*, ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:191:18: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  191 |       myVertex = vertex;
+      |                  ^~~~~~
+In file included from /usr/local/Aria/include/ArDeviceConnection.h:30,
+                 from /usr/local/Aria/include/ArSerialConnection.h:30,
+                 from /usr/local/Aria/include/Aria.h:30:
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setFinal(ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:194:64: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  194 |     void setFinal(ArPose final) { myFinalSet = true; myFinal = final; }
+      |                                                                ^~~~~
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setApproach(ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:196:42: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  196 |     { myApproachSet = true; myApproach = approach; }
+      |                                          ^~~~~~~~
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+In file included from /usr/local/Aria/include/ArActionColorFollow.h:33,
+                 from /usr/local/Aria/include/ArActionGroups.h:30,
+                 from /usr/local/Aria/include/Aria.h:57:
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::zoom(int)’:
+/usr/local/Aria/include/ArPTZ.h:118:34: warning: unused parameter ‘zoomValue’ [-Wunused-parameter]
+  118 |   AREXPORT virtual bool zoom(int zoomValue) { return false; }
+      |                              ~~~~^~~~~~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::zoomRel(int)’:
+/usr/local/Aria/include/ArPTZ.h:120:37: warning: unused parameter ‘zoomValue’ [-Wunused-parameter]
+  120 |   AREXPORT virtual bool zoomRel(int zoomValue) { return false; }
+      |                                 ~~~~^~~~~~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::setGain(double) const’:
+/usr/local/Aria/include/ArPTZ.h:166:40: warning: unused parameter ‘gain’ [-Wunused-parameter]
+  166 |   AREXPORT virtual bool setGain(double gain) const { return false; }
+      |                                 ~~~~~~~^~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual double ArPTZ::getGain(double) const’:
+/usr/local/Aria/include/ArPTZ.h:168:42: warning: unused parameter ‘gain’ [-Wunused-parameter]
+  168 |   AREXPORT virtual double getGain(double gain) const { return 0; }
+      |                                   ~~~~~~~^~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::setFocus(double) const’:
+/usr/local/Aria/include/ArPTZ.h:174:41: warning: unused parameter ‘focus’ [-Wunused-parameter]
+  174 |   AREXPORT virtual bool setFocus(double focus) const { return false; }
+      |                                  ~~~~~~~^~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual double ArPTZ::getFocus(double) const’:
+/usr/local/Aria/include/ArPTZ.h:176:43: warning: unused parameter ‘focus’ [-Wunused-parameter]
+  176 |   AREXPORT virtual double getFocus(double focus) const { return 0; }
+      |                                    ~~~~~~~^~~~~
+/usr/local/Aria/include/ArPTZ.h: In member function ‘virtual bool ArPTZ::packetHandler(ArBasePacket*)’:
+/usr/local/Aria/include/ArPTZ.h:215:53: warning: unused parameter ‘packet’ [-Wunused-parameter]
+  215 |   AREXPORT virtual bool packetHandler(ArBasePacket *packet) { return false; }
+      |                                       ~~~~~~~~~~~~~~^~~~~~
+In file included from /usr/local/Aria/include/Aria.h:72:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setLinesAndVertex(std::map<int, ArLineFinderSegment*>*, ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:191:18: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  191 |       myVertex = vertex;
+      |                  ^~~~~~
+In file included from /usr/local/Aria/include/ArDeviceConnection.h:30,
+                 from /usr/local/Aria/include/ArSerialConnection.h:30,
+                 from /usr/local/Aria/include/Aria.h:30:
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setFinal(ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:194:64: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  194 |     void setFinal(ArPose final) { myFinalSet = true; myFinal = final; }
+      |                                                                ^~~~~
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+/usr/local/Aria/include/ArActionTriangleDriveTo.h: In member function ‘void ArActionTriangleDriveTo::Data::setApproach(ArPose)’:
+/usr/local/Aria/include/ArActionTriangleDriveTo.h:196:42: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  196 |     { myApproachSet = true; myApproach = approach; }
+      |                                          ^~~~~~~~
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+In file included from /usr/local/Aria/include/ArDeviceConnection.h:31:
+/usr/local/Aria/include/ArBasePacket.h: At global scope:
+/usr/local/Aria/include/ArBasePacket.h:196:25: warning: ‘virtual void ArBasePacket::duplicatePacket(ArBasePacket*)’ was hidden [-Woverloaded-virtual=]
+  196 |   AREXPORT virtual void duplicatePacket(ArBasePacket *packet);
+      |                         ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArLMS2xx.h:30,
+                 from /usr/local/Aria/include/ArSick.h:33,
+                 from /usr/local/Aria/include/Aria.h:87:
+/usr/local/Aria/include/ArLMS2xxPacket.h:78:25: note:   by ‘virtual void ArLMS2xxPacket::duplicatePacket(ArLMS2xxPacket*)’
+   78 |   AREXPORT virtual void duplicatePacket(ArLMS2xxPacket *packet);
+      |                         ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArSick.h: In member function ‘void ArSick::setMinRange(unsigned int)’:
+/usr/local/Aria/include/ArSick.h:206:33: warning: unused parameter ‘minRange’ [-Wunused-parameter]
+  206 |   void setMinRange(unsigned int minRange) { }
+      |                    ~~~~~~~~~~~~~^~~~~~~~
+/usr/local/Aria/include/ArBasePacket.h: At global scope:
+/usr/local/Aria/include/ArBasePacket.h:109:25: warning: ‘virtual void ArBasePacket::byte2ToBuf(ArTypes::Byte2)’ was hidden [-Woverloaded-virtual=]
+  109 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte2 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:91:
+/usr/local/Aria/include/ArDPPTU.h:84:25: note:   by ‘virtual void ArDPPTUPacket::byte2ToBuf(int)’
+   84 |   AREXPORT virtual void byte2ToBuf(int val);
+      |                         ^~~~~~~~~~
+/usr/local/Aria/include/ArBasePacket.h:109:25: warning: ‘virtual void ArBasePacket::byte2ToBuf(ArTypes::Byte2)’ was hidden [-Woverloaded-virtual=]
+  109 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte2 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:92:
+/usr/local/Aria/include/ArVCC4.h:149:25: note:   by ‘virtual void ArVCC4Packet::byte2ToBuf(ArTypes::Byte4)’
+  149 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte4 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/ArDeviceConnection.h:31:
+/usr/local/Aria/include/ArBasePacket.h: At global scope:
+/usr/local/Aria/include/ArBasePacket.h:196:25: warning: ‘virtual void ArBasePacket::duplicatePacket(ArBasePacket*)’ was hidden [-Woverloaded-virtual=]
+  196 |   AREXPORT virtual void duplicatePacket(ArBasePacket *packet);
+      |                         ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArLMS2xx.h:30,
+                 from /usr/local/Aria/include/ArSick.h:33,
+                 from /usr/local/Aria/include/Aria.h:87:
+/usr/local/Aria/include/ArLMS2xxPacket.h:78:25: note:   by ‘virtual void ArLMS2xxPacket::duplicatePacket(ArLMS2xxPacket*)’
+   78 |   AREXPORT virtual void duplicatePacket(ArLMS2xxPacket *packet);
+      |                         ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArSick.h: In member function ‘void ArSick::setMinRange(unsigned int)’:
+/usr/local/Aria/include/ArSick.h:206:33: warning: unused parameter ‘minRange’ [-Wunused-parameter]
+  206 |   void setMinRange(unsigned int minRange) { }
+      |                    ~~~~~~~~~~~~~^~~~~~~~
+/usr/local/Aria/include/ArBasePacket.h: At global scope:
+/usr/local/Aria/include/ArBasePacket.h:109:25: warning: ‘virtual void ArBasePacket::byte2ToBuf(ArTypes::Byte2)’ was hidden [-Woverloaded-virtual=]
+  109 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte2 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:91:
+/usr/local/Aria/include/ArDPPTU.h:84:25: note:   by ‘virtual void ArDPPTUPacket::byte2ToBuf(int)’
+   84 |   AREXPORT virtual void byte2ToBuf(int val);
+      |                         ^~~~~~~~~~
+/usr/local/Aria/include/ArBasePacket.h:109:25: warning: ‘virtual void ArBasePacket::byte2ToBuf(ArTypes::Byte2)’ was hidden [-Woverloaded-virtual=]
+  109 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte2 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:92:
+/usr/local/Aria/include/ArVCC4.h:149:25: note:   by ‘virtual void ArVCC4Packet::byte2ToBuf(ArTypes::Byte4)’
+  149 |   AREXPORT virtual void byte2ToBuf(ArTypes::Byte4 val);
+      |                         ^~~~~~~~~~
+In file included from /usr/local/Aria/include/ArMapInterface.h:82,
+                 from /usr/local/Aria/include/Aria.h:98:
+/usr/local/Aria/include/ArMapObject.h:299:15: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  299 |   public std::binary_function<const ArMapObject *,
+      |               ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/bits/unique_ptr.h:37,
+                 from /usr/include/c++/13/memory:78,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/rclcpp.hpp:169,
+                 from /home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:4:
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArMapInterface.h:83:
+/usr/local/Aria/include/ArMapUtils.h:370:43: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  370 | struct ArMapFileLineCompare : public std::binary_function<const ArMapFileLine &, const ArMapFileLine &, bool>
+      |                                           ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArMapUtils.h:453:48: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  453 | struct ArMapFileLineGroupCompare : public std::binary_function<const ArMapFileLineGroup &,
+      |                                                ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArMapUtils.h:471:31: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  471 |                   public std::binary_function<const ArMapFileLineGroup &,
+      |                               ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArMapInterface.h:82,
+                 from /usr/local/Aria/include/Aria.h:98:
+/usr/local/Aria/include/ArMapObject.h:299:15: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  299 |   public std::binary_function<const ArMapObject *,
+      |               ^~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/bits/unique_ptr.h:37,
+                 from /usr/include/c++/13/memory:78,
+                 from /opt/ros/jazzy/include/rclcpp/rclcpp/rclcpp.hpp:169,
+                 from /home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:4:
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/ArMapInterface.h:83:
+/usr/local/Aria/include/ArMapUtils.h:370:43: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  370 | struct ArMapFileLineCompare : public std::binary_function<const ArMapFileLine &, const ArMapFileLine &, bool>
+      |                                           ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArMapUtils.h:453:48: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  453 | struct ArMapFileLineGroupCompare : public std::binary_function<const ArMapFileLineGroup &,
+      |                                                ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+/usr/local/Aria/include/ArMapUtils.h:471:31: warning: ‘template<class _Arg1, class _Arg2, class _Result> struct std::binary_function’ is deprecated [-Wdeprecated-declarations]
+  471 |                   public std::binary_function<const ArMapFileLineGroup &,
+      |                               ^~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_function.h:131:12: note: declared here
+  131 |     struct binary_function
+      |            ^~~~~~~~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:116:
+/usr/local/Aria/include/ArActionMovementParameters.h: In member function ‘void ArActionMovementParameters::enableOnceFromSector(ArMapObject*)’:
+/usr/local/Aria/include/ArActionMovementParameters.h:53:51: warning: unused parameter ‘mapObject’ [-Wunused-parameter]
+   53 |   AREXPORT void enableOnceFromSector(ArMapObject *mapObject)
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:116:
+/usr/local/Aria/include/ArActionMovementParameters.h: In member function ‘void ArActionMovementParameters::enableOnceFromSector(ArMapObject*)’:
+/usr/local/Aria/include/ArActionMovementParameters.h:53:51: warning: unused parameter ‘mapObject’ [-Wunused-parameter]
+   53 |   AREXPORT void enableOnceFromSector(ArMapObject *mapObject)
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~
+In file included from /usr/local/Aria/include/Aria.h:128:
+/usr/local/Aria/include/ArLaserFilter.h: In member function ‘virtual void* ArLaserFilter::runThread(void*)’:
+/usr/local/Aria/include/ArLaserFilter.h:71:42: warning: unused parameter ‘arg’ [-Wunused-parameter]
+   71 |   AREXPORT virtual void *runThread(void *arg) { return NULL; }
+      |                                    ~~~~~~^~~
+In file included from /usr/local/Aria/include/Aria.h:128:
+/usr/local/Aria/include/ArLaserFilter.h: In member function ‘virtual void* ArLaserFilter::runThread(void*)’:
+/usr/local/Aria/include/ArLaserFilter.h:71:42: warning: unused parameter ‘arg’ [-Wunused-parameter]
+   71 |   AREXPORT virtual void *runThread(void *arg) { return NULL; }
+      |                                    ~~~~~~^~~
+/home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp: In constructor ‘PhiROS2Aria::PhiROS2Aria()’:
+/home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:67:10: warning: ‘PhiROS2Aria::publish_sonar’ will be initialized after [-Wreorder]
+   67 |     bool publish_sonar;
+      |          ^~~~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:63:10: warning:   ‘bool PhiROS2Aria::publish_aria_lasers’ [-Wreorder]
+   63 |     bool publish_aria_lasers;
+      |          ^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:5:1: warning:   when initialized here [-Wreorder]
+    5 | PhiROS2Aria::PhiROS2Aria() : Node("phi_aria_p3dx"),
+      | ^~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:63:10: warning: ‘PhiROS2Aria::publish_aria_lasers’ will be initialized after [-Wreorder]
+   63 |     bool publish_aria_lasers;
+      |          ^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/include/PhiROS2Aria.hpp:50:29: warning:   ‘ArFunctorC<PhiROS2Aria> PhiROS2Aria::myPublishCB’ [-Wreorder]
+   50 |     ArFunctorC<PhiROS2Aria> myPublishCB;
+      |                             ^~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:5:1: warning:   when initialized here [-Wreorder]
+    5 | PhiROS2Aria::PhiROS2Aria() : Node("phi_aria_p3dx"),
+      | ^~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp: In member function ‘void PhiROS2Aria::publish()’:
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:249:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::__cxx11::list<ArSensorReading*>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  249 |         for(int i=0;i<readings->size()/2;i++)
+      |                     ~^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:251:41: warning: implicitly-declared ‘constexpr ArPose& ArPose::operator=(const ArPose&)’ is deprecated [-Wdeprecated-copy]
+  251 |         poseTaken = (*it)->getPoseTaken();
+      |                                         ^
+/usr/local/Aria/include/ariaUtil.h:676:3: note: because ‘ArPose’ has user-provided ‘ArPose::ArPose(const ArPose&)’
+  676 |   ArPose(const ArPose &pose) :
+      |   ^~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp: In static member function ‘static bool PhiROS2Aria::simStatPacketHandler(ArRobotPacket*)’:
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:575:14: warning: unused variable ‘a’ [-Wunused-variable]
+  575 |         char a = packet->bufToByte(); // unused byte
+      |              ^
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:576:14: warning: unused variable ‘b’ [-Wunused-variable]
+  576 |         char b = packet->bufToByte(); // unused byte
+      |              ^
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:580:13: warning: unused variable ‘simint’ [-Wunused-variable]
+  580 |         int simint = packet->bufToUByte2();
+      |             ^~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:581:13: warning: unused variable ‘realint’ [-Wunused-variable]
+  581 |         int realint = packet->bufToUByte2();
+      |             ^~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:582:13: warning: unused variable ‘lastint’ [-Wunused-variable]
+  582 |         int lastint = packet->bufToUByte2();
+      |             ^~~~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:587:13: warning: unused variable ‘realZ’ [-Wunused-variable]
+  587 |         int realZ = packet->bufToByte4();
+      |             ^~~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:620:23: warning: unused variable ‘user’ [-Wunused-variable]
+  620 |         unsigned char user = packet->bufToUByte(); // unused byte
+      |                       ^~~~
+/home/richa/ros2_ws/src/phi_aria/src/PhiROS2Aria.cpp:622:23: warning: unused variable ‘loaded’ [-Wunused-variable]
+  622 |         unsigned char loaded = packet->bufToUByte(); // unused byte
+      |                       ^~~~~~
+[100%] Linking CXX executable phi_p3dx
+[100%] Built target phi_p3dx
+-- Install configuration: ""
+-- Installing: /home/richa/ros2_ws/install/phi_aria/lib/phi_aria/phi_p3dx
+-- Set non-toolchain portion of runtime path of "/home/richa/ros2_ws/install/phi_aria/lib/phi_aria/phi_p3dx" to ""
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/urdf
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/urdf/pioneer3dx_wheel.xacro
+-- Installing: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/urdf/common.xacro
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/urdf/p3dx.urdf.xacro
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/urdf/sick_lms100.urdf.xacro
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/sensors_meshes
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/sensors_meshes/sick_lms100.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/back_rim.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/front_rim.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/caster_hubcap.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/left_hubcap.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/caster_wheel.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/right_hubcap.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/left_wheel.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/back_sonar.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/chassis.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/right_wheel.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/front_sonar.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/top.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/description/p3dx_meshes/caster_swivel.stl
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/ament_index/resource_index/package_run_dependencies/phi_aria
+-- Installing: /home/richa/ros2_ws/install/phi_aria/share/ament_index/resource_index/parent_prefix_path/phi_aria
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/environment/ament_prefix_path.sh
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/environment/path.sh
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/environment/path.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/local_setup.bash
+-- Installing: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/local_setup.sh
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/local_setup.zsh
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/local_setup.dsv
+-- Installing: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/package.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/ament_index/resource_index/packages/phi_aria
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/cmake/phi_ariaConfig.cmake
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/cmake/phi_ariaConfig-version.cmake
+-- Up-to-date: /home/richa/ros2_ws/install/phi_aria/share/phi_aria/package.xml

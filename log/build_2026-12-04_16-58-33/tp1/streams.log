@@ -1,0 +1,68 @@
+[0.012s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.084s] [ 25%] Building CXX object CMakeFiles/navigation.dir/src/Graph.cpp.o
+[0.085s] [ 25%] Building CXX object CMakeFiles/navigation.dir/src/Action.cpp.o
+[0.085s] [ 37%] Building CXX object CMakeFiles/navigation.dir/src/main.cpp.o
+[0.088s] [ 50%] Building CXX object CMakeFiles/navigation.dir/src/Mapping.cpp.o
+[0.817s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::avoidObstacles(std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.818s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:104:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+[0.818s]   104 | void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+[0.818s]       |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+[0.819s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float>, std::vector<float>)’:
+[0.819s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:133:67: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+[0.819s]   133 | void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float> lasers, std::vector<float> sonars)
+[0.819s]       |                                                ~~~~~~~~~~~~~~~~~~~^~~~~~
+[0.819s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘Position detectarParede(const std::vector<float>&, float, bool)’:
+[0.820s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:192:45: warning: missing initializer for member ‘Position::theta’ [-Wmissing-field-initializers]
+[0.820s]   192 |     Position pontoParede = {paredeX, paredeY};
+[0.821s]       |                                             ^
+[0.821s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘bool estaTrancado(const std::vector<Position>&, int)’:
+[0.821s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:197:25: warning: comparison of integer expressions of different signedness: ‘std::vector<Position>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[0.821s]   197 |     if (posicoes.size() < ultimos) return false;
+[0.821s]       |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+[0.822s] /home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::followTheWalls(std::vector<float>, std::vector<float>, std::vector<float>)’:
+[0.822s] /home/richa/ros2_ws/src/tp1/src/Action.cpp:208:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+[0.822s]   208 | void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+[0.822s]       |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+[0.913s] /home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void* graphicsThreadFunction(void*)’:
+[0.913s] /home/richa/ros2_ws/src/tp1/src/Graph.cpp:189:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[0.913s]   189 | void* graphicsThreadFunction(void* arg) {
+[0.913s]       |                              ~~~~~~^~~
+[3.251s] /home/richa/ros2_ws/src/tp1/src/Mapping.cpp: In function ‘void* mappingThreadFunction(void*)’:
+[3.251s] /home/richa/ros2_ws/src/tp1/src/Mapping.cpp:318:35: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[3.251s]   318 | void* mappingThreadFunction(void* arg) {
+[3.251s]       |                             ~~~~~~^~~
+[3.421s] /home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* keyboardThreadFunction(void*)’:
+[3.421s] /home/richa/ros2_ws/src/tp1/src/main.cpp:102:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[3.421s]   102 | void *keyboardThreadFunction(void *arg)
+[3.421s]       |                              ~~~~~~^~~
+[3.423s] /home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* mainThreadFunction(void*)’:
+[3.423s] /home/richa/ros2_ws/src/tp1/src/main.cpp:116:32: warning: unused parameter ‘arg’ [-Wunused-parameter]
+[3.423s]   116 | void *mainThreadFunction(void *arg)
+[3.424s]       |                          ~~~~~~^~~
+[14.898s] [ 62%] Linking CXX executable navigation
+[15.741s] [100%] Built target navigation
+[15.753s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[15.764s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/richa/ros2_ws/build/tp1
+[15.772s] -- Install configuration: ""
+[15.772s] -- Installing: /home/richa/ros2_ws/install/tp1/lib/tp1/navigation
+[15.781s] -- Set non-toolchain portion of runtime path of "/home/richa/ros2_ws/install/tp1/lib/tp1/navigation" to ""
+[15.781s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/launch
+[15.781s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/launch/p3dx-rosaria.launch.py
+[15.782s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/config
+[15.782s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/config/p3dx.rviz
+[15.782s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/package_run_dependencies/tp1
+[15.783s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/parent_prefix_path/tp1
+[15.783s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/ament_prefix_path.sh
+[15.784s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/ament_prefix_path.dsv
+[15.785s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/path.sh
+[15.786s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/path.dsv
+[15.786s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.bash
+[15.786s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.sh
+[15.787s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.zsh
+[15.787s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.dsv
+[15.788s] -- Installing: /home/richa/ros2_ws/install/tp1/share/tp1/package.dsv
+[15.789s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/packages/tp1
+[15.789s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/cmake/tp1Config.cmake
+[15.790s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/cmake/tp1Config-version.cmake
+[15.791s] -- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/package.xml
+[15.792s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --install /home/richa/ros2_ws/build/tp1
