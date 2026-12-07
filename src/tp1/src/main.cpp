@@ -1,10 +1,21 @@
 #include <iostream>
 #include <pthread.h>
+#include <atomic>
+#include <unistd.h>
 
 #include <rclcpp/rclcpp.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <sensor_msgs/msg/laser_scan.hpp>
+#include <QApplication>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMainWindow>
+#include <QPushButton>
+#include <QTimer>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <QWindow>
 
 #include "Action.h"
 #include "Perception.h"
@@ -14,7 +25,7 @@
 
 using std::placeholders::_1;
 using namespace std::chrono_literals;
-char pressedKey;
+std::atomic<char> pressedKey{'x'};
 
 class NavigationNode : public rclcpp::Node
 {
@@ -53,7 +64,7 @@ class NavigationNode : public rclcpp::Node
       }
 
       // Get keyboard input
-      char ch = pressedKey;
+      char ch = pressedKey.load(std::memory_order_relaxed);
       MotionControl mc = action_.handlePressedKey(ch);
       std::cout << mc.mode << ' ' << mc.direction << std::endl;
 
@@ -99,15 +110,100 @@ class NavigationNode : public rclcpp::Node
     Perception &perception_;
 };
 
+class NavigationWindow : public QMainWindow
+{
+  public:
+    NavigationWindow()
+    {
+      setWindowTitle("Mapas e Grafo de Navegacao");
+      resize(1100, 850);
+
+      auto *centralWidget = new QWidget(this);
+      auto *mainLayout = new QVBoxLayout(centralWidget);
+      auto *controlsLayout = new QHBoxLayout();
+      auto *startButton = new QPushButton("Start", centralWidget);
+      auto *pauseButton = new QPushButton("Pause", centralWidget);
+      statusLabel_ = new QLabel("Modo grafo pausado", centralWidget);
+      controlsLayout->addWidget(startButton);
+      controlsLayout->addWidget(pauseButton);
+      controlsLayout->addWidget(statusLabel_);
+      controlsLayout->addStretch();
+      mainLayout->addLayout(controlsLayout);
+
+      auto *viewHost = new QWidget(centralWidget);
+      viewLayout_ = new QVBoxLayout(viewHost);
+      viewLayout_->setContentsMargins(0, 0, 0, 0);
+      mainLayout->addWidget(viewHost, 1);
+      setCentralWidget(centralWidget);
+
+      connect(startButton, &QPushButton::clicked, this, [this]
+      {
+        pressedKey.store('5', std::memory_order_relaxed);
+        statusLabel_->setText("Modo grafo iniciado");
+      });
+      connect(pauseButton, &QPushButton::clicked, this, [this]
+      {
+        pressedKey.store('x', std::memory_order_relaxed);
+        statusLabel_->setText("Modo grafo pausado");
+      });
+
+      const unsigned long nativeWindowId = initializeGraphicsWindow();
+      if (nativeWindowId == 0)
+      {
+        statusLabel_->setText("Falha ao iniciar a visualizacao");
+        return;
+      }
+
+      QWindow *graphicsWindow = QWindow::fromWinId(static_cast<WId>(nativeWindowId));
+      if (!graphicsWindow)
+      {
+        shutdownGraphicsWindow();
+        statusLabel_->setText("Nao foi possivel incorporar a visualizacao");
+        return;
+      }
+
+      graphicsWindow->setFlags(Qt::FramelessWindowHint);
+      auto *container = QWidget::createWindowContainer(graphicsWindow, viewHost);
+      container->setMinimumSize(640, 480);
+      viewLayout_->addWidget(container);
+      showGraphicsWindow();
+
+      renderTimer_ = new QTimer(this);
+      connect(renderTimer_, &QTimer::timeout, this, [this]
+      {
+        if (!rclcpp::ok())
+        {
+          QApplication::quit();
+          return;
+        }
+        renderGraphicsFrame();
+      });
+      renderTimer_->start(16);
+    }
+
+    ~NavigationWindow() override
+    {
+      if (renderTimer_)
+        renderTimer_->stop();
+      shutdownGraphicsWindow();
+    }
+
+  private:
+    QLabel *statusLabel_ = nullptr;
+    QVBoxLayout *viewLayout_ = nullptr;
+    QTimer *renderTimer_ = nullptr;
+};
+
 void *keyboardThreadFunction(void *arg)
 {
-  while (pressedKey != 27)
+  while (pressedKey.load(std::memory_order_relaxed) != 27)
   {
-    pressedKey = getCharWithoutWaitingENTER();
-    std::cout << "PressedKey: " << pressedKey << std::endl;
+    const char key = getCharWithoutWaitingENTER();
+    pressedKey.store(key, std::memory_order_relaxed);
+    std::cout << "PressedKey: " << key << std::endl;
   }
 
-  std::cout << "Ending: " << pressedKey << std::endl;
+  std::cout << "Ending: " << pressedKey.load(std::memory_order_relaxed) << std::endl;
   // exit(0); // force exit
 
   return NULL;
@@ -124,29 +220,32 @@ void *mainThreadFunction(void *arg)
   return NULL;
 }
 
-void* graphicsThreadFunction();
-void* mappingThreadFunction();
-
 int main(int argc, char **argv)
 {
-  pressedKey = 'x';
-
   rclcpp::init(argc, argv);
+  qputenv("QT_QPA_PLATFORM", "xcb");
+  int qtArgumentCount = 1;
+  char *qtArguments[] = {argv[0], nullptr};
+  QApplication application(qtArgumentCount, qtArguments);
 
-  pthread_t mainThread, keyboardThread, graphicsThread, mappingThread;
+  pthread_t mainThread, mappingThread;
 
   pthread_create(&(mainThread), NULL, mainThreadFunction, NULL);
-  pthread_create(&(keyboardThread), NULL, keyboardThreadFunction, NULL);
-  pthread_create(&(graphicsThread), NULL, graphicsThreadFunction, NULL);
+  if (isatty(STDIN_FILENO))
+  {
+    pthread_t keyboardThread;
+    pthread_create(&(keyboardThread), NULL, keyboardThreadFunction, NULL);
+    pthread_detach(keyboardThread);
+  }
   pthread_create(&(mappingThread), NULL, mappingThreadFunction, NULL);
 
-
-  pthread_join(mainThread, 0);
-  pthread_join(keyboardThread, 0);
-  pthread_join(graphicsThread, 0);
-  pthread_join(mappingThread, 0);
+  NavigationWindow window;
+  window.show();
+  const int result = application.exec();
 
   rclcpp::shutdown();
+  pthread_join(mainThread, 0);
+  pthread_join(mappingThread, 0);
 
-  return 0;
+  return result;
 }

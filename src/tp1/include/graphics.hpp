@@ -4,6 +4,9 @@
 
 #include <cmath>
 
-void* graphicsThreadFunction(void* arg);
+unsigned long initializeGraphicsWindow();
+void showGraphicsWindow();
+void renderGraphicsFrame();
+void shutdownGraphicsWindow();
 
 #endif // GRAPHICS_HPP

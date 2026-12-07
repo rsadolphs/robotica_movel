@@ -1,0 +1,10 @@
+[0.020s] Invoking command in '/home/richa/ros2_ws/build/tp1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12
+[0.154s] [ 12%] Building CXX object CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o
+[0.802s] /home/richa/ros2_ws/src/tp1/src/TopologyGraph.cpp: In function ‘std::vector<std::vector<unsigned char> > {anonymous}::detectJunctions(const std::vector<std::vector<float> >&, const GridInfo&)’:
+[0.802s] /home/richa/ros2_ws/src/tp1/src/TopologyGraph.cpp:211:33: error: variable ‘std::array<bool, 4> openTurnDirections’ has initializer but incomplete type
+[0.802s]   211 |             std::array<bool, 4> openTurnDirections{};
+[0.802s]       |                                 ^~~~~~~~~~~~~~~~~~
+[1.135s] gmake[2]: *** [CMakeFiles/navigation.dir/build.make:160: CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o] Error 1
+[1.135s] gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+[1.136s] gmake: *** [Makefile:146: all] Error 2
+[1.139s] Invoked command in '/home/richa/ros2_ws/build/tp1' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy /usr/bin/cmake --build /home/richa/ros2_ws/build/tp1 -- -j12 -l12

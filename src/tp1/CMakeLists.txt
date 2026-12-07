@@ -12,6 +12,7 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(glfw3 3.3 REQUIRED)
+find_package(Qt5 REQUIRED COMPONENTS Widgets)
 
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
@@ -30,6 +31,7 @@ ament_target_dependencies(navigation rclcpp sensor_msgs geometry_msgs nav_msgs t
 target_link_libraries(navigation
   OpenGL::GL
   glfw
+  Qt5::Widgets
 )
 
 install(

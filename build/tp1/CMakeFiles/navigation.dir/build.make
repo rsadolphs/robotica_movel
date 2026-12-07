@@ -201,6 +201,7 @@ navigation: /opt/ros/jazzy/lib/libnav_msgs__rosidl_typesupport_cpp.so
 navigation: /opt/ros/jazzy/lib/libnav_msgs__rosidl_generator_py.so
 navigation: /usr/lib/x86_64-linux-gnu/libGL.so
 navigation: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
+navigation: /usr/lib/x86_64-linux-gnu/libQt5Widgets.so.5.15.13
 navigation: /opt/ros/jazzy/lib/libsensor_msgs__rosidl_typesupport_c.so
 navigation: /opt/ros/jazzy/lib/libsensor_msgs__rosidl_typesupport_cpp.so
 navigation: /opt/ros/jazzy/lib/libsensor_msgs__rosidl_generator_c.so
@@ -317,6 +318,8 @@ navigation: /opt/ros/jazzy/lib/librcpputils.so
 navigation: /opt/ros/jazzy/lib/libunique_identifier_msgs__rosidl_generator_c.so
 navigation: /opt/ros/jazzy/lib/librosidl_runtime_c.so
 navigation: /opt/ros/jazzy/lib/librcutils.so
+navigation: /usr/lib/x86_64-linux-gnu/libQt5Gui.so.5.15.13
+navigation: /usr/lib/x86_64-linux-gnu/libQt5Core.so.5.15.13
 navigation: CMakeFiles/navigation.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/richa/ros2_ws/build/tp1/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable navigation"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/navigation.dir/link.txt --verbose=$(VERBOSE)

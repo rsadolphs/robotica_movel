@@ -3,14 +3,14 @@
 
 #include "Mapping.hpp"
 
+#include <cstddef>
 #include <vector>
 
 enum class GraphNodeType
 {
     Robot,
     Frontier,
-    Junction,
-    FrontierJunction
+    Junction
 };
 
 struct GraphNode
@@ -37,6 +37,8 @@ void updateNavigationGraph(
     const Position& robotPosition,
     const GridInfo& grid);
 
+void setMinimumFrontierClusterSize(std::size_t minimumSize);
+std::size_t getMinimumFrontierClusterSize();
 NavigationGraph getNavigationGraphSnapshot();
 
 #endif // NAVIGATIONGRAPH_HPP

@@ -1,0 +1,59 @@
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FindOpenGL.cmake:381 (message):
+  Policy CMP0072 is not set: FindOpenGL prefers GLVND by default when
+  available.  Run "cmake --help-policy CMP0072" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  FindOpenGL found both a legacy GL library:
+
+    OPENGL_gl_LIBRARY: /usr/lib/x86_64-linux-gnu/libGL.so
+
+  and GLVND libraries for OpenGL and GLX:
+
+    OPENGL_opengl_LIBRARY: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+    OPENGL_glx_LIBRARY: /usr/lib/x86_64-linux-gnu/libGLX.so
+
+  OpenGL_GL_PREFERENCE has not been set to "GLVND" or "LEGACY", so for
+  compatibility with CMake 3.10 and below the legacy GL library will be used.
+Call Stack (most recent call first):
+  CMakeLists.txt:13 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::avoidObstacles(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:104:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  104 | void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:133:67: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  133 | void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float> lasers, std::vector<float> sonars)
+      |                                                ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘Position detectarParede(const std::vector<float>&, float, bool)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:192:45: warning: missing initializer for member ‘Position::theta’ [-Wmissing-field-initializers]
+  192 |     Position pontoParede = {paredeX, paredeY};
+      |                                             ^
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘bool estaTrancado(const std::vector<Position>&, int)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:197:25: warning: comparison of integer expressions of different signedness: ‘std::vector<Position>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  197 |     if (posicoes.size() < ultimos) return false;
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::followTheWalls(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:208:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  208 | void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp: In function ‘void* mappingThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp:318:35: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  318 | void* mappingThreadFunction(void* arg) {
+      |                             ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp: In member function ‘std::vector<float, std::allocator<float> > Perception::getLatestSonarRanges()’:
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp:156:9: warning: unused variable ‘numbytes’ [-Wunused-variable]
+  156 |     int numbytes = sonarROS.data.size();
+      |         ^~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp:157:9: warning: unused variable ‘numfields’ [-Wunused-variable]
+  157 |     int numfields = sonarROS.fields.size();
+      |         ^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* keyboardThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:187:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  187 | void *keyboardThreadFunction(void *arg)
+      |                              ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* mainThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:202:32: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  202 | void *mainThreadFunction(void *arg)
+      |                          ~~~~~~^~~

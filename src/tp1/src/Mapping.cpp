@@ -317,6 +317,7 @@ void atualizaMatrizHIMM(
 
 void* mappingThreadFunction(void* arg) {
     auto nextGraphUpdate = std::chrono::steady_clock::now();
+    std::size_t lastFrontierClusterSize = getMinimumFrontierClusterSize();
 
     while (rclcpp::ok()) {
         MatrixPosition matPosRobo = findCell(roboPosicao.x * scaleFactor - offset[0], 
@@ -349,13 +350,17 @@ void* mappingThreadFunction(void* arg) {
         }
 
         const auto now = std::chrono::steady_clock::now();
-        if (now >= nextGraphUpdate) {
+        const std::size_t currentFrontierClusterSize =
+            getMinimumFrontierClusterSize();
+        if (now >= nextGraphUpdate ||
+            currentFrontierClusterSize != lastFrontierClusterSize) {
             Position mapRobotPosition = {
                 roboPosicao.x * scaleFactor - offset[0],
                 roboPosicao.y * scaleFactor - offset[1],
                 roboPosicao.theta
             };
             updateNavigationGraph(matrizMundo, mapRobotPosition, grid);
+            lastFrontierClusterSize = currentFrontierClusterSize;
             nextGraphUpdate = now + std::chrono::milliseconds(500);
         }
 

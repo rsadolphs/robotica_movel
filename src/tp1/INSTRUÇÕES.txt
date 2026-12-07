@@ -82,6 +82,21 @@ Nessa etapa, o robô será ligado no simulador (o campo de visão dele ficará a
 
 3. Rode o código do framework. Abra um segundo terminal e digite:
     ros2 run tp1 navigation
+
+Na janela de mapas, o campo "MIN PONTOS" ajusta o número mínimo de células
+para aceitar um cluster de fronteira. Use as setas para aumentar/diminuir
+o valor, ou clique no número, digite outro valor e pressione Enter. O grafo
+é recalculado automaticamente após a alteração.
+
+Os botões nativos "Start" e "Pause", no topo da janela, iniciam e pausam o
+modo de movimentação por grafos. A matriz apresenta a distância euclidiana
+entre cada par de nós, em metros (parte inteira); células verdes indicam
+ligações existentes no grafo.
+
+Para aproximar ou afastar um dos mapas, posicione o cursor sobre ele e gire
+a roda do mouse. O zoom de cada mapa é independente e acompanha a posição do
+cursor. Clique a roda do mouse sobre o mapa para restaurar o enquadramento
+padrão daquele painel.
 _______________________________________________________________________________
 
       Controles do framework
@@ -101,7 +116,7 @@ d ou D: move o robô para trás
 a ou A: gira o robô para a esquerda
 s ou S: gira o robô para a direita
 
-Para fechar o programa 'navigation' é preciso apertar ESC e depois Ctrl+C (pois as callbacks do ROS ficam num laço infinito)
+Para fechar o programa 'navigation', feche a janela ou pressione Ctrl+C no terminal.
 
 Para fechar o launch também é preciso apertar Ctrl+C
 
