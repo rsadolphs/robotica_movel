@@ -412,34 +412,42 @@ void updateMapTexture(
         return;
 
     const auto snapshotStart = std::chrono::steady_clock::now();
-    const OccupancyMapSnapshot snapshot = getOccupancyMapSnapshot();
+    const OccupancyMapRegionSnapshot snapshot =
+        getOccupancyMapRegionSnapshot(
+            mapTextureCache.revision,
+            mapTextureCache.height,
+            mapTextureCache.width);
     const auto snapshotEnd = std::chrono::steady_clock::now();
     snapshotCopyMicroseconds =
         static_cast<std::uint64_t>(
             std::chrono::duration_cast<std::chrono::microseconds>(
                 snapshotEnd - snapshotStart).count());
 
-    if (snapshot.values.empty() || snapshot.values.front().empty() ||
-        !std::isfinite(snapshot.grid.passo) || snapshot.grid.passo <= 0.0f)
+    if (!std::isfinite(snapshot.grid.passo) || snapshot.grid.passo <= 0.0f)
+        return;
+
+    mapTextureCache.revision = snapshot.revision;
+    mapTextureCache.origin = snapshot.grid.inicio;
+    mapTextureCache.cellSize = snapshot.grid.passo;
+    mapTextureCache.width = snapshot.mapColumns;
+    mapTextureCache.height = snapshot.mapRows;
+    if (!snapshot.hasChanges || snapshot.values.empty())
         return;
 
     const auto textureUpdateStart = std::chrono::steady_clock::now();
-    const int rows = static_cast<int>(snapshot.values.size());
-    const int columns = static_cast<int>(snapshot.values.front().size());
-    std::vector<std::uint8_t> pixels(
-        static_cast<std::size_t>(rows) * columns);
-    for (int row = 0; row < rows; ++row)
+    const int rows = snapshot.fullMap ? snapshot.mapRows : snapshot.rows;
+    const int columns =
+        snapshot.fullMap ? snapshot.mapColumns : snapshot.columns;
+    std::vector<std::uint8_t> pixels;
+    pixels.reserve(snapshot.values.size());
+    for (const float rawValue : snapshot.values)
     {
-        for (int column = 0; column < columns; ++column)
-        {
-            const float rawValue = snapshot.values[row][column];
-            const float mapValue = std::isfinite(rawValue)
-                ? (rawValue >= 1.0f ? rawValue / 15.0f : rawValue)
-                : 0.0f;
-            const float intensity = std::clamp(1.0f - mapValue, 0.0f, 1.0f);
-            pixels[static_cast<std::size_t>(row) * columns + column] =
-                static_cast<std::uint8_t>(std::lround(intensity * 255.0f));
-        }
+        const float mapValue = std::isfinite(rawValue)
+            ? (rawValue >= 1.0f ? rawValue / 15.0f : rawValue)
+            : 0.0f;
+        const float intensity = std::clamp(1.0f - mapValue, 0.0f, 1.0f);
+        pixels.push_back(
+            static_cast<std::uint8_t>(std::lround(intensity * 255.0f)));
     }
 
     if (mapTextureCache.texture == 0)
@@ -450,24 +458,21 @@ void updateMapTexture(
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    if (columns != mapTextureCache.width || rows != mapTextureCache.height)
+    if (snapshot.fullMap)
     {
         glTexImage2D(
-            GL_TEXTURE_2D, 0, GL_LUMINANCE, columns, rows, 0,
+            GL_TEXTURE_2D, 0, GL_LUMINANCE,
+            snapshot.mapColumns, snapshot.mapRows, 0,
             GL_LUMINANCE, GL_UNSIGNED_BYTE, pixels.data());
     }
     else
     {
         glTexSubImage2D(
-            GL_TEXTURE_2D, 0, 0, 0, columns, rows,
+            GL_TEXTURE_2D, 0,
+            snapshot.columnOffset, snapshot.rowOffset, columns, rows,
             GL_LUMINANCE, GL_UNSIGNED_BYTE, pixels.data());
     }
 
-    mapTextureCache.width = columns;
-    mapTextureCache.height = rows;
-    mapTextureCache.origin = snapshot.grid.inicio;
-    mapTextureCache.cellSize = snapshot.grid.passo;
-    mapTextureCache.revision = snapshot.revision;
     textureUpdateMicroseconds =
         static_cast<std::uint64_t>(
             std::chrono::duration_cast<std::chrono::microseconds>(

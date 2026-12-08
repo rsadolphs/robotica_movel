@@ -1241,11 +1241,27 @@ void simplifyRedundantConnectors(
                 }
             }
 
+            const auto isConnector = [](GraphNodeType type)
+            {
+                return type == GraphNodeType::Junction ||
+                      type == GraphNodeType::Turn;
+            };
+            const bool connectorNeighborsHaveShortcut =
+                neighbors.size() == 2 &&
+                isConnector(graph.nodes[neighbors[0]].type) &&
+                isConnector(graph.nodes[neighbors[1]].type) &&
+                nodeCells[neighbors[0]].row >= 0 &&
+                nodeCells[neighbors[1]].row >= 0 &&
+                hasClearLineOfSight(
+                    map, traversable, nodeCells[neighbors[0]],
+                    nodeCells[neighbors[1]], minimumPassageCells);
+
             if (degreeWithoutRobot > 2 ||
                 (nodeCells[node].row >= 0 &&
                  skeletonDegreeAt(
                      map, skeleton, traversable, nodeCells[node],
-                     minimumPassageCells) >= 3))
+                     minimumPassageCells) >= 3 &&
+                 !connectorNeighborsHaveShortcut))
                 continue;
 
             removed[node] = true;
@@ -1266,7 +1282,8 @@ void simplifyRedundantConnectors(
                 {
                     const std::size_t from = neighbors[first];
                     const std::size_t to = neighbors[second];
-                    if (!hasClearLineOfSight(
+                    if (!connectorNeighborsHaveShortcut &&
+                        !hasClearLineOfSight(
                             map, traversable, nodeCells[from], nodeCells[to],
                             minimumPassageCells))
                         continue;

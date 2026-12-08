@@ -47,6 +47,27 @@ struct OccupancyMapSnapshot
 
 OccupancyMapSnapshot getOccupancyMapSnapshot();
 
+struct OccupancyMapRegionSnapshot
+{
+    std::vector<float> values;
+    GridInfo grid{};
+    std::uint64_t revision = 0;
+    int mapRows = 0;
+    int mapColumns = 0;
+    int rowOffset = 0;
+    int columnOffset = 0;
+    int rows = 0;
+    int columns = 0;
+    bool hasChanges = false;
+    bool fullMap = false;
+};
+
+OccupancyMapRegionSnapshot getOccupancyMapRegionSnapshot(
+    std::uint64_t lastRevision,
+    int cachedRows,
+    int cachedColumns);
+void markOccupancyMapFullyDirty();
+
 inline constexpr float kLaserMaxRangeMeters = 2.0f;
 
 struct MatrixPosition {
