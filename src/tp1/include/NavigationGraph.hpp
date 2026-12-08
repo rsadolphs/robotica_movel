@@ -36,6 +36,7 @@ struct NavigationGraph
     std::vector<GraphNode> nodes;
     std::vector<GraphEdge> edges;
     std::vector<CellCenter> skeleton;
+    std::uint64_t inputRevision = 0;
 };
 
 struct CellClassificationThresholds
@@ -48,7 +49,8 @@ void updateNavigationGraph(
     const std::vector<std::vector<float>>& occupancyMap,
     const std::vector<std::vector<std::uint8_t>>& knownMap,
     const Position& robotPosition,
-    const GridInfo& grid);
+    const GridInfo& grid,
+    std::uint64_t inputRevision = 0);
 
 void setMinimumFrontierClusterSize(std::size_t minimumSize);
 std::size_t getMinimumFrontierClusterSize();

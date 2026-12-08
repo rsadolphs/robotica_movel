@@ -20,6 +20,7 @@ find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
+find_package(Threads REQUIRED)
 
 add_executable(navigation src/main.cpp src/Action.cpp src/Perception.cpp src/Utils.cpp src/Graph.cpp src/Mapping.cpp src/TopologyGraph.cpp)
 target_include_directories(navigation PUBLIC
@@ -32,6 +33,7 @@ target_link_libraries(navigation
   OpenGL::GL
   glfw
   Qt5::Widgets
+  Threads::Threads
 )
 
 install(

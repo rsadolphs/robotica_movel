@@ -14,9 +14,14 @@
 #include <sstream>
 #include <chrono>
 #include <atomic>
+#include <condition_variable>
 #include <cstdint>
 #include <limits>
 #include <mutex>
+#include <optional>
+#include <system_error>
+#include <thread>
+#include <utility>
 
 
 // Variável global ou extern para compartilhar posição do robô
@@ -128,6 +133,99 @@ void markOccupancyMapFullyDirtyLocked()
             static_cast<int>(matrizMundo.front().size()) - 1);
     }
 }
+
+struct GraphUpdateRequest
+{
+    std::vector<std::vector<float>> occupancyMap;
+    std::vector<std::vector<std::uint8_t>> knownMap;
+    Position robotPosition{};
+    GridInfo grid{};
+    std::uint64_t inputRevision = 0;
+};
+
+class NavigationGraphWorker
+{
+public:
+    ~NavigationGraphWorker()
+    {
+        stop();
+    }
+
+    bool start()
+    {
+        try
+        {
+            worker_ = std::thread(&NavigationGraphWorker::run, this);
+            return true;
+        }
+        catch (const std::system_error& error)
+        {
+            std::cerr << "Nao foi possivel iniciar a thread do grafo: "
+                      << error.what() << '\n';
+            return false;
+        }
+    }
+
+    void submit(GraphUpdateRequest request)
+    {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            pendingRequest_ = std::move(request);
+        }
+        condition_.notify_one();
+    }
+
+    void stop()
+    {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            stopping_ = true;
+            pendingRequest_.reset();
+        }
+        condition_.notify_one();
+        if (worker_.joinable())
+            worker_.join();
+    }
+
+private:
+    void run()
+    {
+        while (true)
+        {
+            GraphUpdateRequest request;
+            {
+                std::unique_lock<std::mutex> lock(mutex_);
+                condition_.wait(
+                    lock, [this]
+                    {
+                        return stopping_ || pendingRequest_.has_value();
+                    });
+                if (stopping_)
+                    return;
+                request = std::move(*pendingRequest_);
+                pendingRequest_.reset();
+            }
+
+            const auto graphBuildStart = std::chrono::steady_clock::now();
+            updateNavigationGraph(
+                request.occupancyMap, request.knownMap,
+                request.robotPosition, request.grid,
+                request.inputRevision);
+            const auto graphBuildEnd = std::chrono::steady_clock::now();
+            recordPerformanceSample(
+                "mapping", "graph_rebuild_us",
+                static_cast<std::uint64_t>(
+                    std::chrono::duration_cast<std::chrono::microseconds>(
+                        graphBuildEnd - graphBuildStart).count()));
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable condition_;
+    std::optional<GraphUpdateRequest> pendingRequest_;
+    std::thread worker_;
+    bool stopping_ = false;
+};
 }
 
 void setLaserScanForMapping(
@@ -186,6 +284,11 @@ std::mutex& getOccupancyMapMutex()
 std::uint64_t getOccupancyMapRevision()
 {
     return occupancyMapRevision.load(std::memory_order_acquire);
+}
+
+std::uint64_t getGraphInputRevision()
+{
+    return graphInputRevision.load(std::memory_order_acquire);
 }
 
 OccupancyMapSnapshot getOccupancyMapSnapshot()
@@ -587,6 +690,8 @@ static bool atualizaMatrizHIMM(
 
 
 void* mappingThreadFunction(void* arg) {
+    NavigationGraphWorker graphWorker;
+    const bool graphWorkerStarted = graphWorker.start();
     std::uint64_t processedMapUpdates = 0;
     auto nextGraphUpdate = std::chrono::steady_clock::now();
     std::uint64_t lastGraphInputRevision = 0;
@@ -713,7 +818,7 @@ void* mappingThreadFunction(void* arg) {
         const bool thresholdsChanged =
             currentThresholds.freeBelow != lastThresholds.freeBelow ||
             currentThresholds.occupiedFrom != lastThresholds.occupiedFrom;
-        const std::uint64_t currentGraphInputRevision =
+        std::uint64_t currentGraphInputRevision =
             graphInputRevision.load(std::memory_order_relaxed);
         const bool robotMovedToAnotherCell =
             matPosRobo.linha != lastGraphRobotCell.linha ||
@@ -725,12 +830,25 @@ void* mappingThreadFunction(void* arg) {
             currentConnectorMergeDistanceCells !=
                 lastConnectorMergeDistanceCells ||
             thresholdsChanged;
+        if (graphConfigurationChanged)
+        {
+            currentGraphInputRevision =
+                graphInputRevision.fetch_add(
+                    1, std::memory_order_release) + 1;
+        }
         const bool graphInputsChanged =
             currentGraphInputRevision != lastGraphInputRevision ||
             robotMovedToAnotherCell;
         const auto now = std::chrono::steady_clock::now();
         if (graphConfigurationChanged ||
             (graphInputsChanged && now >= nextGraphUpdate)) {
+            if (robotMovedToAnotherCell &&
+                currentGraphInputRevision == lastGraphInputRevision)
+            {
+                currentGraphInputRevision =
+                    graphInputRevision.fetch_add(
+                        1, std::memory_order_release) + 1;
+            }
             graphRobotPosition = {
                 roboPosicao.x * scaleFactor - offset[0],
                 roboPosicao.y * scaleFactor - offset[1],
@@ -768,16 +886,32 @@ void* mappingThreadFunction(void* arg) {
 
         if (rebuildGraph)
         {
-            const auto graphBuildStart = std::chrono::steady_clock::now();
-            updateNavigationGraph(
-                graphMapSnapshot, graphKnownSnapshot,
-                graphRobotPosition, graphGridSnapshot);
-            const auto graphBuildEnd = std::chrono::steady_clock::now();
-            recordPerformanceSample(
-                "mapping", "graph_rebuild_us",
-                static_cast<std::uint64_t>(
-                    std::chrono::duration_cast<std::chrono::microseconds>(
-                        graphBuildEnd - graphBuildStart).count()));
+            GraphUpdateRequest request{
+                std::move(graphMapSnapshot),
+                std::move(graphKnownSnapshot),
+                graphRobotPosition,
+                graphGridSnapshot,
+                currentGraphInputRevision};
+            if (graphWorkerStarted)
+            {
+                graphWorker.submit(std::move(request));
+            }
+            else
+            {
+                const auto graphBuildStart =
+                    std::chrono::steady_clock::now();
+                updateNavigationGraph(
+                    request.occupancyMap, request.knownMap,
+                    request.robotPosition, request.grid,
+                    request.inputRevision);
+                const auto graphBuildEnd =
+                    std::chrono::steady_clock::now();
+                recordPerformanceSample(
+                    "mapping", "graph_rebuild_us",
+                    static_cast<std::uint64_t>(
+                        std::chrono::duration_cast<std::chrono::microseconds>(
+                            graphBuildEnd - graphBuildStart).count()));
+            }
         }
 
         // Pequena pausa para não sobrecarregar a CPU

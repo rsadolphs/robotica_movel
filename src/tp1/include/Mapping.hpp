@@ -24,6 +24,7 @@ void lockMapCellSize();
 bool isMapCellSizeLocked();
 std::mutex& getOccupancyMapMutex();
 std::uint64_t getOccupancyMapRevision();
+std::uint64_t getGraphInputRevision();
 
 struct Position {
     float x, y, theta;

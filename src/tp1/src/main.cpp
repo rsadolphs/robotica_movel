@@ -1,6 +1,9 @@
 #include <iostream>
 #include <pthread.h>
 #include <atomic>
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
 #include <unistd.h>
 
 #include <rclcpp/rclcpp.hpp>
@@ -33,6 +36,8 @@
 using std::placeholders::_1;
 using namespace std::chrono_literals;
 std::atomic<char> pressedKey{'x'};
+std::atomic<std::int64_t> movementTimeNanoseconds{0};
+std::atomic<bool> explorationCompleted{false};
 
 class NavigationNode : public rclcpp::Node
 {
@@ -53,6 +58,18 @@ class NavigationNode : public rclcpp::Node
   private:
     void timer_callback()
     {
+      const auto controlTime = std::chrono::steady_clock::now();
+      if (lastCommandMoving_)
+      {
+        const auto elapsed =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(
+                controlTime - lastControlTime_).count();
+        if (elapsed > 0)
+            movementTimeNanoseconds.fetch_add(
+                elapsed, std::memory_order_relaxed);
+      }
+      lastControlTime_ = controlTime;
+
       // Get latest sensor readings
       const LaserScanSnapshot laserScan = perception_.getLatestLaserScan();
       std::vector<float> lasers = perception_.getLatestLaserRanges();
@@ -69,6 +86,7 @@ class NavigationNode : public rclcpp::Node
       if (sonars.size() < 16 || pose.size() < 3)
       {
         pub_twist->publish(geometry_msgs::msg::Twist{});
+        lastCommandMoving_ = false;
         RCLCPP_WARN_THROTTLE(
             this->get_logger(), *this->get_clock(), 5000,
             "Waiting for pose and 16 sonar readings before controlling the robot");
@@ -83,6 +101,31 @@ class NavigationNode : public rclcpp::Node
         lockMapCellSize();
       MotionControl mc = action_.handlePressedKey(ch);
       std::cout << mc.mode << ' ' << mc.direction << std::endl;
+
+      if (mc.mode == WANDER)
+      {
+        const std::shared_ptr<const NavigationGraph> graph =
+            getNavigationGraphSnapshot();
+        const bool graphIsCurrent =
+            graph->inputRevision != 0 &&
+            graph->inputRevision == getGraphInputRevision();
+        const bool hasFrontiers = std::any_of(
+            graph->nodes.begin(), graph->nodes.end(),
+            [](const GraphNode& node)
+            {
+              return node.type == GraphNodeType::Frontier ||
+                     node.type == GraphNodeType::Loop;
+            });
+        if (graphIsCurrent && !graph->skeleton.empty() && !hasFrontiers &&
+            graph->inputRevision == getGraphInputRevision())
+        {
+          pressedKey.store('x', std::memory_order_relaxed);
+          explorationCompleted.store(true, std::memory_order_relaxed);
+          pub_twist->publish(geometry_msgs::msg::Twist{});
+          lastCommandMoving_ = false;
+          return;
+        }
+      }
 
       // Compute next action
       if (mc.mode == MANUAL)
@@ -113,6 +156,8 @@ class NavigationNode : public rclcpp::Node
       twistROS.linear.x = action_.getLinearVelocity();
       twistROS.angular.z = action_.getAngularVelocity();
       pub_twist->publish(twistROS);
+      lastCommandMoving_ =
+          twistROS.linear.x != 0.0 || twistROS.angular.z != 0.0;
       std::cout << "Published linVel " << twistROS.linear.x << " angVel " << twistROS.angular.z << std::endl;
     }
 
@@ -124,6 +169,9 @@ class NavigationNode : public rclcpp::Node
 
     Action &action_;
     Perception &perception_;
+    std::chrono::steady_clock::time_point lastControlTime_ =
+        std::chrono::steady_clock::now();
+    bool lastCommandMoving_ = false;
 };
 
 class NavigationWindow : public QMainWindow
@@ -169,6 +217,9 @@ class NavigationWindow : public QMainWindow
       statusLabel_ = new QLabel("Pausado", navigationGroup);
       statusLabel_->setWordWrap(true);
       navigationLayout->addWidget(statusLabel_);
+      movementTimeLabel_ =
+          new QLabel("Tempo em movimento: 00:00:00", navigationGroup);
+      navigationLayout->addWidget(movementTimeLabel_);
       settingsLayout->addWidget(navigationGroup);
 
       auto *mapGroup = new QGroupBox("Mapa e grafo", settingsPanel);
@@ -236,6 +287,7 @@ class NavigationWindow : public QMainWindow
         const char modeKey = static_cast<char>(
             modeCombo_->currentData().toInt());
         pressedKey.store(modeKey, std::memory_order_relaxed);
+        explorationCompleted.store(false, std::memory_order_relaxed);
         lockMapCellSize();
         running_ = true;
         mapCellSizeSpinner_->setEnabled(false);
@@ -245,6 +297,7 @@ class NavigationWindow : public QMainWindow
       connect(pauseButton, &QPushButton::clicked, this, [this]
       {
         pressedKey.store('x', std::memory_order_relaxed);
+        explorationCompleted.store(false, std::memory_order_relaxed);
         running_ = false;
         statusLabel_->setText("Pausado");
       });
@@ -257,6 +310,7 @@ class NavigationWindow : public QMainWindow
             pressedKey.store(
                 static_cast<char>(modeCombo_->currentData().toInt()),
                 std::memory_order_relaxed);
+            explorationCompleted.store(false, std::memory_order_relaxed);
             statusLabel_->setText(
                 QString("Ativo: %1").arg(modeCombo_->currentText()));
           });
@@ -336,7 +390,13 @@ class NavigationWindow : public QMainWindow
           QApplication::quit();
           return;
         }
+        if (explorationCompleted.exchange(false, std::memory_order_relaxed))
+        {
+          running_ = false;
+          statusLabel_->setText("Exploracao concluida: sem fronteiras.");
+        }
         mapCellSizeSpinner_->setEnabled(!isMapCellSizeLocked());
+        updateMovementTimeLabel();
         renderGraphicsFrame();
       });
       renderTimer_->start(16);
@@ -350,6 +410,25 @@ class NavigationWindow : public QMainWindow
     }
 
   private:
+    void updateMovementTimeLabel()
+    {
+      const std::int64_t totalSeconds =
+          movementTimeNanoseconds.load(std::memory_order_relaxed) /
+          1000000000;
+      if (totalSeconds == lastDisplayedMovementSeconds_)
+        return;
+
+      lastDisplayedMovementSeconds_ = totalSeconds;
+      const std::int64_t hours = totalSeconds / 3600;
+      const int minutes = static_cast<int>((totalSeconds / 60) % 60);
+      const int seconds = static_cast<int>(totalSeconds % 60);
+      movementTimeLabel_->setText(
+          QString("Tempo em movimento: %1:%2:%3")
+              .arg(static_cast<qlonglong>(hours), 2, 10, QChar('0'))
+              .arg(minutes, 2, 10, QChar('0'))
+              .arg(seconds, 2, 10, QChar('0')));
+    }
+
     void updateUncertainRangeLabel()
     {
       uncertainRangeLabel_->setText(
@@ -359,6 +438,7 @@ class NavigationWindow : public QMainWindow
     }
 
     QLabel *statusLabel_ = nullptr;
+    QLabel *movementTimeLabel_ = nullptr;
     QLabel *uncertainRangeLabel_ = nullptr;
     QComboBox *modeCombo_ = nullptr;
     QSpinBox *mapCellSizeSpinner_ = nullptr;
@@ -370,6 +450,7 @@ class NavigationWindow : public QMainWindow
     QVBoxLayout *viewLayout_ = nullptr;
     QTimer *renderTimer_ = nullptr;
     bool running_ = false;
+    std::int64_t lastDisplayedMovementSeconds_ = -1;
 };
 
 void *keyboardThreadFunction(void *arg)

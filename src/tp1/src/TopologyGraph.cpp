@@ -1213,14 +1213,18 @@ void simplifyRedundantConnectors(
     int minimumPassageCells)
 {
     std::vector<bool> removed(graph.nodes.size(), false);
+    const auto isConnector = [](GraphNodeType type)
+    {
+        return type == GraphNodeType::Junction ||
+               type == GraphNodeType::Turn;
+    };
     bool changed = true;
     while (changed)
     {
         changed = false;
         for (std::size_t node = 0; node < graph.nodes.size(); ++node)
         {
-            if (removed[node] ||
-                graph.nodes[node].type != GraphNodeType::Junction)
+            if (removed[node] || !isConnector(graph.nodes[node].type))
                 continue;
 
             std::vector<std::size_t> neighbors;
@@ -1241,11 +1245,6 @@ void simplifyRedundantConnectors(
                 }
             }
 
-            const auto isConnector = [](GraphNodeType type)
-            {
-                return type == GraphNodeType::Junction ||
-                      type == GraphNodeType::Turn;
-            };
             const bool connectorNeighborsHaveShortcut =
                 neighbors.size() == 2 &&
                 isConnector(graph.nodes[neighbors[0]].type) &&
@@ -1256,8 +1255,11 @@ void simplifyRedundantConnectors(
                     map, traversable, nodeCells[neighbors[0]],
                     nodeCells[neighbors[1]], minimumPassageCells);
 
+            const bool isTurn =
+                graph.nodes[node].type == GraphNodeType::Turn;
             if (degreeWithoutRobot > 2 ||
-                (nodeCells[node].row >= 0 &&
+                (isTurn && !connectorNeighborsHaveShortcut) ||
+                (!isTurn && nodeCells[node].row >= 0 &&
                  skeletonDegreeAt(
                      map, skeleton, traversable, nodeCells[node],
                      minimumPassageCells) >= 3 &&
@@ -1755,10 +1757,12 @@ void updateNavigationGraph(
     const std::vector<std::vector<float>>& occupancyMap,
     const std::vector<std::vector<std::uint8_t>>& knownMap,
     const Position& robotPosition,
-    const GridInfo& grid)
+    const GridInfo& grid,
+    std::uint64_t inputRevision)
 {
     NavigationGraph updated =
         buildGraph(occupancyMap, knownMap, robotPosition, grid);
+    updated.inputRevision = inputRevision;
     std::lock_guard<std::mutex> lock(graphMutex);
     assignStableNodeIds(
         updated, *navigationGraph, grid.passo, nextGraphNodeId);
