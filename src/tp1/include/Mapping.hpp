@@ -3,10 +3,27 @@
 #define MAPPING_HPP
 
 #include <cmath>
+#include <cstdint>
+#include <mutex>
 #include <vector>
 #include <string>
 
+extern std::vector<std::vector<std::uint8_t>> matrizConhecida;
+
 void* mappingThreadFunction(void* arg);
+void setLaserScanForMapping(
+    const std::vector<float>& ranges,
+    float angleMin,
+    float angleIncrement,
+    float rangeMin,
+    float rangeMax,
+    std::uint64_t timestampNanoseconds);
+int getMapCellSizeMillimeters();
+void setMapCellSizeMillimeters(int cellSizeMillimeters);
+void lockMapCellSize();
+bool isMapCellSizeLocked();
+std::mutex& getOccupancyMapMutex();
+std::uint64_t getOccupancyMapRevision();
 
 struct Position {
     float x, y, theta;
@@ -20,6 +37,17 @@ struct GridInfo {
     float fim;
     float passo;
 };
+
+struct OccupancyMapSnapshot
+{
+    std::vector<std::vector<float>> values;
+    GridInfo grid;
+    std::uint64_t revision;
+};
+
+OccupancyMapSnapshot getOccupancyMapSnapshot();
+
+inline constexpr float kLaserMaxRangeMeters = 2.0f;
 
 struct MatrixPosition {
     int linha;

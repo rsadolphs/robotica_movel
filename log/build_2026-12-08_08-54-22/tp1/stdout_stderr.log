@@ -1,0 +1,71 @@
+[ 12%] Building CXX object CMakeFiles/navigation.dir/src/main.cpp.o
+[ 25%] Building CXX object CMakeFiles/navigation.dir/src/Action.cpp.o
+[ 50%] Building CXX object CMakeFiles/navigation.dir/src/Graph.cpp.o
+[ 50%] Building CXX object CMakeFiles/navigation.dir/src/Perception.cpp.o
+[ 62%] Building CXX object CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o
+[ 75%] Building CXX object CMakeFiles/navigation.dir/src/Utils.cpp.o
+[ 87%] Building CXX object CMakeFiles/navigation.dir/src/Mapping.cpp.o
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::avoidObstacles(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:105:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  105 | void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:134:67: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  134 | void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float> lasers, std::vector<float> sonars)
+      |                                                ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘Position detectarParede(const std::vector<float>&, float, bool)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:193:45: warning: missing initializer for member ‘Position::theta’ [-Wmissing-field-initializers]
+  193 |     Position pontoParede = {paredeX, paredeY};
+      |                                             ^
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘bool estaTrancado(const std::vector<Position>&, int)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:198:25: warning: comparison of integer expressions of different signedness: ‘std::vector<Position>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  198 |     if (posicoes.size() < ultimos) return false;
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::followTheWalls(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:209:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  209 | void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp: In function ‘void* mappingThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp:396:35: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  396 | void* mappingThreadFunction(void* arg) {
+      |                             ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp: In member function ‘std::vector<float, std::allocator<float> > Perception::getLatestSonarRanges()’:
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp:169:9: warning: unused variable ‘numbytes’ [-Wunused-variable]
+  169 |     int numbytes = sonarROS.data.size();
+      |         ^~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Perception.cpp:170:9: warning: unused variable ‘numfields’ [-Wunused-variable]
+  170 |     int numfields = sonarROS.fields.size();
+      |         ^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* keyboardThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:202:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  202 | void *keyboardThreadFunction(void *arg)
+      |                              ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* mainThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:217:32: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  217 | void *mainThreadFunction(void *arg)
+      |                          ~~~~~~^~~
+[100%] Linking CXX executable navigation
+[100%] Built target navigation
+-- Install configuration: ""
+-- Installing: /home/richa/ros2_ws/install/tp1/lib/tp1/navigation
+-- Set non-toolchain portion of runtime path of "/home/richa/ros2_ws/install/tp1/lib/tp1/navigation" to ""
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/launch
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/launch/p3dx-rosaria.launch.py
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/config
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/config/p3dx.rviz
+-- Installing: /home/richa/ros2_ws/install/tp1/share/tp1/config/premissas.md
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/package_run_dependencies/tp1
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/parent_prefix_path/tp1
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/ament_prefix_path.sh
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/path.sh
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/environment/path.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.bash
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.sh
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.zsh
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/local_setup.dsv
+-- Installing: /home/richa/ros2_ws/install/tp1/share/tp1/package.dsv
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/ament_index/resource_index/packages/tp1
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/cmake/tp1Config.cmake
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/cmake/tp1Config-version.cmake
+-- Up-to-date: /home/richa/ros2_ws/install/tp1/share/tp1/package.xml

@@ -1,6 +1,7 @@
 #include "Perception.h"
 #include "Utils.h"
 
+#include <algorithm>
 #include <cstring>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 
@@ -10,6 +11,7 @@ Perception::Perception()
 
 void Perception::receiveLaser(const sensor_msgs::msg::LaserScan::ConstSharedPtr &value)
 {
+    std::lock_guard<std::mutex> lock(laserMutex);
     //  STRUCTURE OF sensor_msgs::msg::LaserScan
 
     // Single scan from a planar laser range-finder
@@ -133,18 +135,29 @@ void Perception::recievePose(const nav_msgs::msg::Odometry::ConstSharedPtr &valu
     poseROS.pose.pose.orientation = value->pose.pose.orientation;
 }
 
+LaserScanSnapshot Perception::getLatestLaserScan() const
+{
+    std::lock_guard<std::mutex> lock(laserMutex);
+    return {
+        laserROS.ranges,
+        laserROS.angle_min,
+        laserROS.angle_increment,
+        laserROS.range_min,
+        laserROS.range_max,
+        static_cast<std::uint64_t>(laserROS.header.stamp.sec) *
+                1000000000ULL +
+            laserROS.header.stamp.nanosec
+    };
+}
+
 std::vector<float> Perception::getLatestLaserRanges()
 {
-    int numLasers = laserROS.ranges.size();
-
-    std::vector<float> lasers(numLasers);
-
-    //    std::cout << "LASER: " << numLasers << std::endl;
-    for (int i = 0; i < numLasers; i++)
+    std::vector<float> lasers = getLatestLaserScan().ranges;
+    std::reverse(lasers.begin(), lasers.end());
+    for (float& range : lasers)
     {
-        lasers[i] = laserROS.ranges[numLasers - i - 1];
-        if (lasers[i] < 0)
-            lasers[i] = 32.0; // max range from rosaria
+        if (range < 0.0f)
+            range = 32.0f;
     }
 
     return lasers;

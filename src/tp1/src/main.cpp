@@ -8,20 +8,27 @@
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <sensor_msgs/msg/laser_scan.hpp>
 #include <QApplication>
+#include <QComboBox>
+#include <QDoubleSpinBox>
+#include <QFormLayout>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMainWindow>
 #include <QPushButton>
+#include <QSpinBox>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QWidget>
 #include <QWindow>
+#include <QString>
 
 #include "Action.h"
 #include "Perception.h"
 #include "Utils.h"
 #include "graphics.hpp"
 #include "Mapping.hpp"
+#include "NavigationGraph.hpp"
 
 using std::placeholders::_1;
 using namespace std::chrono_literals;
@@ -47,9 +54,14 @@ class NavigationNode : public rclcpp::Node
     void timer_callback()
     {
       // Get latest sensor readings
+      const LaserScanSnapshot laserScan = perception_.getLatestLaserScan();
       std::vector<float> lasers = perception_.getLatestLaserRanges();
       std::vector<float> sonars = perception_.getLatestSonarRanges();
       std::vector<float> pose = perception_.getLatestPose();
+      setLaserScanForMapping(
+          laserScan.ranges, laserScan.angleMin, laserScan.angleIncrement,
+          laserScan.rangeMin, laserScan.rangeMax,
+          laserScan.timestampNanoseconds);
       std::cout << "Read " << lasers.size() << " laser measurements" << std::endl;
       std::cout << "Read " << sonars.size() << " sonar measurements" << std::endl;
       std::cout << "Read " << pose.size() << " pose measurements" << std::endl;
@@ -65,6 +77,10 @@ class NavigationNode : public rclcpp::Node
 
       // Get keyboard input
       char ch = pressedKey.load(std::memory_order_relaxed);
+      if ((ch >= '1' && ch <= '5') ||
+          ch == 'w' || ch == 'W' || ch == 'a' || ch == 'A' ||
+          ch == 's' || ch == 'S' || ch == 'd' || ch == 'D')
+        lockMapCellSize();
       MotionControl mc = action_.handlePressedKey(ch);
       std::cout << mc.mode << ' ' << mc.direction << std::endl;
 
@@ -116,35 +132,179 @@ class NavigationWindow : public QMainWindow
     NavigationWindow()
     {
       setWindowTitle("Mapas e Grafo de Navegacao");
-      resize(1100, 850);
+      resize(1360, 850);
 
       auto *centralWidget = new QWidget(this);
       auto *mainLayout = new QVBoxLayout(centralWidget);
-      auto *controlsLayout = new QHBoxLayout();
-      auto *startButton = new QPushButton("Start", centralWidget);
-      auto *pauseButton = new QPushButton("Pause", centralWidget);
-      statusLabel_ = new QLabel("Modo grafo pausado", centralWidget);
-      controlsLayout->addWidget(startButton);
-      controlsLayout->addWidget(pauseButton);
-      controlsLayout->addWidget(statusLabel_);
-      controlsLayout->addStretch();
-      mainLayout->addLayout(controlsLayout);
+      auto *contentLayout = new QHBoxLayout();
 
       auto *viewHost = new QWidget(centralWidget);
       viewLayout_ = new QVBoxLayout(viewHost);
       viewLayout_->setContentsMargins(0, 0, 0, 0);
-      mainLayout->addWidget(viewHost, 1);
+      contentLayout->addWidget(viewHost, 1);
+
+      auto *settingsPanel = new QWidget(centralWidget);
+      settingsPanel->setMinimumWidth(255);
+      settingsPanel->setMaximumWidth(285);
+      auto *settingsLayout = new QVBoxLayout(settingsPanel);
+
+      auto *navigationGroup = new QGroupBox("Movimentacao", settingsPanel);
+      auto *navigationLayout = new QVBoxLayout(navigationGroup);
+      modeCombo_ = new QComboBox(navigationGroup);
+      modeCombo_->addItem("Manual", static_cast<int>('1'));
+      modeCombo_->addItem("Explorar obstaculos", static_cast<int>('2'));
+      modeCombo_->addItem("Afastar das paredes", static_cast<int>('3'));
+      modeCombo_->addItem("Seguir paredes", static_cast<int>('4'));
+      modeCombo_->addItem("Grafos", static_cast<int>('5'));
+      modeCombo_->setCurrentIndex(4);
+      navigationLayout->addWidget(new QLabel("Modo", navigationGroup));
+      navigationLayout->addWidget(modeCombo_);
+
+      auto *navigationButtons = new QHBoxLayout();
+      auto *startButton = new QPushButton("Start", navigationGroup);
+      auto *pauseButton = new QPushButton("Pause", navigationGroup);
+      navigationButtons->addWidget(startButton);
+      navigationButtons->addWidget(pauseButton);
+      navigationLayout->addLayout(navigationButtons);
+      statusLabel_ = new QLabel("Pausado", navigationGroup);
+      statusLabel_->setWordWrap(true);
+      navigationLayout->addWidget(statusLabel_);
+      settingsLayout->addWidget(navigationGroup);
+
+      auto *mapGroup = new QGroupBox("Mapa e grafo", settingsPanel);
+      auto *mapForm = new QFormLayout(mapGroup);
+      mapCellSizeSpinner_ = new QSpinBox(mapGroup);
+      mapCellSizeSpinner_->setRange(100, 500);
+      mapCellSizeSpinner_->setSingleStep(10);
+      mapCellSizeSpinner_->setSuffix(" mm");
+      mapCellSizeSpinner_->setValue(getMapCellSizeMillimeters());
+      mapCellSizeSpinner_->setEnabled(!isMapCellSizeLocked());
+      mapCellSizeSpinner_->setToolTip(
+          "A resolucao so pode ser alterada antes do primeiro Start.");
+      frontierClusterSpinner_ = new QSpinBox(mapGroup);
+      frontierClusterSpinner_->setRange(1, 1000000);
+      frontierClusterSpinner_->setValue(
+          static_cast<int>(getMinimumFrontierClusterSize()));
+      passageCellsSpinner_ = new QSpinBox(mapGroup);
+      passageCellsSpinner_->setRange(2, 4);
+      passageCellsSpinner_->setValue(getMinimumPassageCells());
+      connectorMergeDistanceSpinner_ = new QSpinBox(mapGroup);
+      connectorMergeDistanceSpinner_->setRange(0, 100);
+      connectorMergeDistanceSpinner_->setSingleStep(1);
+      connectorMergeDistanceSpinner_->setSuffix(" celulas");
+      connectorMergeDistanceSpinner_->setValue(
+          getConnectorMergeDistanceCells());
+      connectorMergeDistanceSpinner_->setToolTip(
+          "Funde juncoes e curvas proximas; juncoes prevalecem sobre curvas. "
+          "Zero desativa a fusao.");
+      mapForm->addRow("Celula", mapCellSizeSpinner_);
+      mapForm->addRow("Min. cluster", frontierClusterSpinner_);
+      mapForm->addRow("Min. passagem", passageCellsSpinner_);
+      mapForm->addRow("Dist. fusao", connectorMergeDistanceSpinner_);
+      settingsLayout->addWidget(mapGroup);
+
+      auto *classificationGroup =
+          new QGroupBox("Classificacao das celulas", settingsPanel);
+      auto *classificationForm = new QFormLayout(classificationGroup);
+      const CellClassificationThresholds thresholds =
+          getCellClassificationThresholds();
+      freeThresholdSpinner_ = new QDoubleSpinBox(classificationGroup);
+      freeThresholdSpinner_->setDecimals(1);
+      freeThresholdSpinner_->setRange(0.0, 14.9);
+      freeThresholdSpinner_->setSingleStep(0.1);
+      freeThresholdSpinner_->setValue(thresholds.freeBelow);
+      occupiedThresholdSpinner_ = new QDoubleSpinBox(classificationGroup);
+      occupiedThresholdSpinner_->setDecimals(1);
+      occupiedThresholdSpinner_->setRange(0.1, 15.0);
+      occupiedThresholdSpinner_->setSingleStep(0.1);
+      occupiedThresholdSpinner_->setValue(thresholds.occupiedFrom);
+      freeThresholdSpinner_->setMaximum(thresholds.occupiedFrom - 0.1);
+      occupiedThresholdSpinner_->setMinimum(thresholds.freeBelow + 0.1);
+      uncertainRangeLabel_ = new QLabel(classificationGroup);
+      updateUncertainRangeLabel();
+      classificationForm->addRow("Livre <", freeThresholdSpinner_);
+      classificationForm->addRow("Ocupado >=", occupiedThresholdSpinner_);
+      classificationForm->addRow("Incerto", uncertainRangeLabel_);
+      settingsLayout->addWidget(classificationGroup);
+      settingsLayout->addStretch();
+      contentLayout->addWidget(settingsPanel);
+      mainLayout->addLayout(contentLayout, 1);
       setCentralWidget(centralWidget);
 
       connect(startButton, &QPushButton::clicked, this, [this]
       {
-        pressedKey.store('5', std::memory_order_relaxed);
-        statusLabel_->setText("Modo grafo iniciado");
+        const char modeKey = static_cast<char>(
+            modeCombo_->currentData().toInt());
+        pressedKey.store(modeKey, std::memory_order_relaxed);
+        lockMapCellSize();
+        running_ = true;
+        mapCellSizeSpinner_->setEnabled(false);
+        statusLabel_->setText(
+            QString("Ativo: %1").arg(modeCombo_->currentText()));
       });
       connect(pauseButton, &QPushButton::clicked, this, [this]
       {
         pressedKey.store('x', std::memory_order_relaxed);
-        statusLabel_->setText("Modo grafo pausado");
+        running_ = false;
+        statusLabel_->setText("Pausado");
+      });
+      connect(
+          modeCombo_, QOverload<int>::of(&QComboBox::currentIndexChanged),
+          this, [this](int)
+          {
+            if (!running_)
+              return;
+            pressedKey.store(
+                static_cast<char>(modeCombo_->currentData().toInt()),
+                std::memory_order_relaxed);
+            statusLabel_->setText(
+                QString("Ativo: %1").arg(modeCombo_->currentText()));
+          });
+      connect(mapCellSizeSpinner_, QOverload<int>::of(&QSpinBox::valueChanged),
+              this, [](int value)
+              {
+                setMapCellSizeMillimeters(value);
+              });
+      connect(frontierClusterSpinner_,
+              QOverload<int>::of(&QSpinBox::valueChanged),
+              this, [](int value)
+              {
+                setMinimumFrontierClusterSize(
+                    static_cast<std::size_t>(value));
+              });
+      connect(passageCellsSpinner_,
+              QOverload<int>::of(&QSpinBox::valueChanged),
+              this, [](int value)
+              {
+                setMinimumPassageCells(value);
+              });
+      connect(connectorMergeDistanceSpinner_,
+              QOverload<int>::of(&QSpinBox::valueChanged),
+              this, [](int value)
+              {
+                setConnectorMergeDistanceCells(value);
+              });
+
+      const auto applyCellThresholds = [this]
+      {
+        if (setCellClassificationThresholds(
+                static_cast<float>(freeThresholdSpinner_->value()),
+                static_cast<float>(occupiedThresholdSpinner_->value())))
+            updateUncertainRangeLabel();
+      };
+      connect(freeThresholdSpinner_,
+              QOverload<double>::of(&QDoubleSpinBox::valueChanged),
+              this, [this, applyCellThresholds](double value)
+              {
+                occupiedThresholdSpinner_->setMinimum(value + 0.1);
+                applyCellThresholds();
+              });
+      connect(occupiedThresholdSpinner_,
+              QOverload<double>::of(&QDoubleSpinBox::valueChanged),
+              this, [this, applyCellThresholds](double value)
+              {
+                freeThresholdSpinner_->setMaximum(value - 0.1);
+                applyCellThresholds();
       });
 
       const unsigned long nativeWindowId = initializeGraphicsWindow();
@@ -176,6 +336,7 @@ class NavigationWindow : public QMainWindow
           QApplication::quit();
           return;
         }
+        mapCellSizeSpinner_->setEnabled(!isMapCellSizeLocked());
         renderGraphicsFrame();
       });
       renderTimer_->start(16);
@@ -189,9 +350,26 @@ class NavigationWindow : public QMainWindow
     }
 
   private:
+    void updateUncertainRangeLabel()
+    {
+      uncertainRangeLabel_->setText(
+          QString("[%1, %2)")
+              .arg(freeThresholdSpinner_->value(), 0, 'f', 1)
+              .arg(occupiedThresholdSpinner_->value(), 0, 'f', 1));
+    }
+
     QLabel *statusLabel_ = nullptr;
+    QLabel *uncertainRangeLabel_ = nullptr;
+    QComboBox *modeCombo_ = nullptr;
+    QSpinBox *mapCellSizeSpinner_ = nullptr;
+    QSpinBox *frontierClusterSpinner_ = nullptr;
+    QSpinBox *passageCellsSpinner_ = nullptr;
+    QSpinBox *connectorMergeDistanceSpinner_ = nullptr;
+    QDoubleSpinBox *freeThresholdSpinner_ = nullptr;
+    QDoubleSpinBox *occupiedThresholdSpinner_ = nullptr;
     QVBoxLayout *viewLayout_ = nullptr;
     QTimer *renderTimer_ = nullptr;
+    bool running_ = false;
 };
 
 void *keyboardThreadFunction(void *arg)

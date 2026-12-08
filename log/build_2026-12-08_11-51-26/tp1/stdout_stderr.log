@@ -1,0 +1,71 @@
+[ 12%] Building CXX object CMakeFiles/navigation.dir/src/Action.cpp.o
+[ 25%] Building CXX object CMakeFiles/navigation.dir/src/main.cpp.o
+[ 37%] Building CXX object CMakeFiles/navigation.dir/src/Mapping.cpp.o
+[ 50%] Building CXX object CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o
+[ 62%] Building CXX object CMakeFiles/navigation.dir/src/Graph.cpp.o
+In file included from /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp:4,
+                 from /home/richa/ros2_ws/src/tp1/src/TopologyGraph.cpp:1:
+/home/richa/ros2_ws/src/tp1/include/Mapping.hpp:27:1: error: ‘OccupancyMapSnapshot’ does not name a type
+   27 | OccupancyMapSnapshot getOccupancyMapSnapshot();
+      | ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/richa/ros2_ws/src/tp1/src/Graph.cpp:3:
+/home/richa/ros2_ws/src/tp1/include/Mapping.hpp:27:1: error: ‘OccupancyMapSnapshot’ does not name a type
+   27 | OccupancyMapSnapshot getOccupancyMapSnapshot();
+      | ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/richa/ros2_ws/src/tp1/src/Action.cpp:3:
+/home/richa/ros2_ws/src/tp1/include/Mapping.hpp:27:1: error: ‘OccupancyMapSnapshot’ does not name a type
+   27 | OccupancyMapSnapshot getOccupancyMapSnapshot();
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::avoidObstacles(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:106:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  106 | void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:135:67: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  135 | void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float> lasers, std::vector<float> sonars)
+      |                                                ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘Position detectarParede(const std::vector<float>&, float, bool)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:194:45: warning: missing initializer for member ‘Position::theta’ [-Wmissing-field-initializers]
+  194 |     Position pontoParede = {paredeX, paredeY};
+      |                                             ^
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘bool estaTrancado(const std::vector<Position>&, int)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:199:25: warning: comparison of integer expressions of different signedness: ‘std::vector<Position>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  199 |     if (posicoes.size() < ultimos) return false;
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::followTheWalls(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:210:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  210 | void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from /home/richa/ros2_ws/src/tp1/src/Mapping.cpp:1:
+/home/richa/ros2_ws/src/tp1/include/Mapping.hpp:27:1: error: ‘OccupancyMapSnapshot’ does not name a type
+   27 | OccupancyMapSnapshot getOccupancyMapSnapshot();
+      | ^~~~~~~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:90: CMakeFiles/navigation.dir/src/Action.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void updateMapTexture(uint64_t&, uint64_t&)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:368:43: error: ‘getOccupancyMapSnapshot’ was not declared in this scope; did you mean ‘OccupancyMapSnapshot’?
+  368 |     const OccupancyMapSnapshot snapshot = getOccupancyMapSnapshot();
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                           OccupancyMapSnapshot
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:160: CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:132: CMakeFiles/navigation.dir/src/Graph.cpp.o] Error 1
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp: In function ‘void* mappingThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp:428:35: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  428 | void* mappingThreadFunction(void* arg) {
+      |                             ~~~~~~^~~
+In file included from /home/richa/ros2_ws/src/tp1/src/main.cpp:30:
+/home/richa/ros2_ws/src/tp1/include/Mapping.hpp:27:1: error: ‘OccupancyMapSnapshot’ does not name a type
+   27 | OccupancyMapSnapshot getOccupancyMapSnapshot();
+      | ^~~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* keyboardThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:374:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  374 | void *keyboardThreadFunction(void *arg)
+      |                              ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* mainThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:389:32: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  389 | void *mainThreadFunction(void *arg)
+      |                          ~~~~~~^~~
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:146: CMakeFiles/navigation.dir/src/Mapping.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:76: CMakeFiles/navigation.dir/src/main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2

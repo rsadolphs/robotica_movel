@@ -21,6 +21,8 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/basic_string.tcc \
   /usr/include/c++/13/bits/char_traits.h \
   /usr/include/c++/13/bits/charconv.h \
+  /usr/include/c++/13/bits/chrono.h \
+  /usr/include/c++/13/bits/codecvt.h \
   /usr/include/c++/13/bits/concept_check.h \
   /usr/include/c++/13/bits/cpp_type_traits.h \
   /usr/include/c++/13/bits/cxxabi_forced.h \
@@ -28,6 +30,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/exception.h \
   /usr/include/c++/13/bits/exception_defines.h \
   /usr/include/c++/13/bits/exception_ptr.h \
+  /usr/include/c++/13/bits/fstream.tcc \
   /usr/include/c++/13/bits/functexcept.h \
   /usr/include/c++/13/bits/functional_hash.h \
   /usr/include/c++/13/bits/hash_bytes.h \
@@ -46,6 +49,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/new_allocator.h \
   /usr/include/c++/13/bits/ostream.tcc \
   /usr/include/c++/13/bits/ostream_insert.h \
+  /usr/include/c++/13/bits/parse_numbers.h \
   /usr/include/c++/13/bits/postypes.h \
   /usr/include/c++/13/bits/predefined_ops.h \
   /usr/include/c++/13/bits/ptr_traits.h \
@@ -54,6 +58,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/requires_hosted.h \
   /usr/include/c++/13/bits/specfun.h \
   /usr/include/c++/13/bits/std_abs.h \
+  /usr/include/c++/13/bits/std_mutex.h \
   /usr/include/c++/13/bits/stl_algo.h \
   /usr/include/c++/13/bits/stl_algobase.h \
   /usr/include/c++/13/bits/stl_bvector.h \
@@ -64,6 +69,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/13/bits/stl_iterator_base_types.h \
   /usr/include/c++/13/bits/stl_pair.h \
+  /usr/include/c++/13/bits/stl_relops.h \
   /usr/include/c++/13/bits/stl_tempbuf.h \
   /usr/include/c++/13/bits/stl_uninitialized.h \
   /usr/include/c++/13/bits/stl_vector.h \
@@ -72,6 +78,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/bits/string_view.tcc \
   /usr/include/c++/13/bits/stringfwd.h \
   /usr/include/c++/13/bits/uniform_int_dist.h \
+  /usr/include/c++/13/bits/unique_lock.h \
   /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/uses_allocator_args.h \
   /usr/include/c++/13/bits/utility.h \
@@ -82,8 +89,10 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/cmath \
   /usr/include/c++/13/compare \
   /usr/include/c++/13/cstddef \
+  /usr/include/c++/13/cstdint \
   /usr/include/c++/13/cstdio \
   /usr/include/c++/13/cstdlib \
+  /usr/include/c++/13/ctime \
   /usr/include/c++/13/cwchar \
   /usr/include/c++/13/cwctype \
   /usr/include/c++/13/debug/assertions.h \
@@ -94,17 +103,20 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/ext/numeric_traits.h \
   /usr/include/c++/13/ext/string_conversions.h \
   /usr/include/c++/13/ext/type_traits.h \
+  /usr/include/c++/13/fstream \
   /usr/include/c++/13/initializer_list \
   /usr/include/c++/13/ios \
   /usr/include/c++/13/iosfwd \
   /usr/include/c++/13/iostream \
   /usr/include/c++/13/istream \
   /usr/include/c++/13/limits \
+  /usr/include/c++/13/mutex \
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
   /usr/include/c++/13/pstl/execution_defs.h \
   /usr/include/c++/13/pstl/glue_algorithm_defs.h \
   /usr/include/c++/13/pstl/pstl_config.h \
+  /usr/include/c++/13/ratio \
   /usr/include/c++/13/stdexcept \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
@@ -125,6 +137,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/c++/13/tuple \
   /usr/include/c++/13/type_traits \
   /usr/include/c++/13/typeinfo \
+  /usr/include/c++/13/utility \
   /usr/include/c++/13/vector \
   /usr/include/ctype.h \
   /usr/include/endian.h \
@@ -137,6 +150,7 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
   /usr/include/time.h \
@@ -170,6 +184,8 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
@@ -212,8 +228,10 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
+  /usr/include/x86_64-linux-gnu/c++/13/bits/basic_file.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
+  /usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h \
@@ -229,11 +247,13 @@ CMakeFiles/navigation.dir/src/Action.cpp.o: /home/richa/ros2_ws/src/tp1/src/Acti
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph.cpp \
   /home/richa/ros2_ws/src/tp1/include/Mapping.hpp \
   /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp \
+  /home/richa/ros2_ws/src/tp1/include/PerformanceLog.hpp \
   /home/richa/ros2_ws/src/tp1/include/graphics.hpp \
   /usr/include/GL/gl.h \
   /usr/include/GL/glext.h \
@@ -258,10 +278,13 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/algorithm \
   /usr/include/c++/13/array \
   /usr/include/c++/13/atomic \
+  /usr/include/c++/13/backward/auto_ptr.h \
   /usr/include/c++/13/backward/binders.h \
   /usr/include/c++/13/bit \
   /usr/include/c++/13/bits/algorithmfwd.h \
+  /usr/include/c++/13/bits/align.h \
   /usr/include/c++/13/bits/alloc_traits.h \
+  /usr/include/c++/13/bits/allocated_ptr.h \
   /usr/include/c++/13/bits/allocator.h \
   /usr/include/c++/13/bits/atomic_base.h \
   /usr/include/c++/13/bits/atomic_lockfree_defines.h \
@@ -271,6 +294,7 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/bits/basic_string.tcc \
   /usr/include/c++/13/bits/char_traits.h \
   /usr/include/c++/13/bits/charconv.h \
+  /usr/include/c++/13/bits/chrono.h \
   /usr/include/c++/13/bits/codecvt.h \
   /usr/include/c++/13/bits/concept_check.h \
   /usr/include/c++/13/bits/cpp_type_traits.h \
@@ -303,14 +327,19 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/bits/node_handle.h \
   /usr/include/c++/13/bits/ostream.tcc \
   /usr/include/c++/13/bits/ostream_insert.h \
+  /usr/include/c++/13/bits/parse_numbers.h \
   /usr/include/c++/13/bits/postypes.h \
   /usr/include/c++/13/bits/predefined_ops.h \
   /usr/include/c++/13/bits/ptr_traits.h \
   /usr/include/c++/13/bits/range_access.h \
   /usr/include/c++/13/bits/refwrap.h \
   /usr/include/c++/13/bits/requires_hosted.h \
+  /usr/include/c++/13/bits/shared_ptr.h \
+  /usr/include/c++/13/bits/shared_ptr_atomic.h \
+  /usr/include/c++/13/bits/shared_ptr_base.h \
   /usr/include/c++/13/bits/specfun.h \
   /usr/include/c++/13/bits/std_abs.h \
+  /usr/include/c++/13/bits/std_mutex.h \
   /usr/include/c++/13/bits/stl_algo.h \
   /usr/include/c++/13/bits/stl_algobase.h \
   /usr/include/c++/13/bits/stl_bvector.h \
@@ -321,6 +350,7 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/13/bits/stl_iterator_base_types.h \
   /usr/include/c++/13/bits/stl_pair.h \
+  /usr/include/c++/13/bits/stl_raw_storage_iter.h \
   /usr/include/c++/13/bits/stl_tempbuf.h \
   /usr/include/c++/13/bits/stl_uninitialized.h \
   /usr/include/c++/13/bits/stl_vector.h \
@@ -329,6 +359,8 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/bits/string_view.tcc \
   /usr/include/c++/13/bits/stringfwd.h \
   /usr/include/c++/13/bits/uniform_int_dist.h \
+  /usr/include/c++/13/bits/unique_lock.h \
+  /usr/include/c++/13/bits/unique_ptr.h \
   /usr/include/c++/13/bits/unordered_set.h \
   /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/uses_allocator_args.h \
@@ -336,12 +368,15 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/bits/vector.tcc \
   /usr/include/c++/13/cctype \
   /usr/include/c++/13/cerrno \
+  /usr/include/c++/13/chrono \
   /usr/include/c++/13/clocale \
   /usr/include/c++/13/cmath \
   /usr/include/c++/13/compare \
   /usr/include/c++/13/cstddef \
+  /usr/include/c++/13/cstdint \
   /usr/include/c++/13/cstdio \
   /usr/include/c++/13/cstdlib \
+  /usr/include/c++/13/ctime \
   /usr/include/c++/13/cwchar \
   /usr/include/c++/13/cwctype \
   /usr/include/c++/13/debug/assertions.h \
@@ -350,6 +385,7 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/ext/aligned_buffer.h \
   /usr/include/c++/13/ext/alloc_traits.h \
   /usr/include/c++/13/ext/atomicity.h \
+  /usr/include/c++/13/ext/concurrence.h \
   /usr/include/c++/13/ext/numeric_traits.h \
   /usr/include/c++/13/ext/string_conversions.h \
   /usr/include/c++/13/ext/type_traits.h \
@@ -360,11 +396,15 @@ CMakeFiles/navigation.dir/src/Graph.cpp.o: /home/richa/ros2_ws/src/tp1/src/Graph
   /usr/include/c++/13/iostream \
   /usr/include/c++/13/istream \
   /usr/include/c++/13/limits \
+  /usr/include/c++/13/memory \
+  /usr/include/c++/13/mutex \
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
   /usr/include/c++/13/pstl/execution_defs.h \
   /usr/include/c++/13/pstl/glue_algorithm_defs.h \
+  /usr/include/c++/13/pstl/glue_memory_defs.h \
   /usr/include/c++/13/pstl/pstl_config.h \
+  /usr/include/c++/13/ratio \
   /usr/include/c++/13/stdexcept \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
@@ -502,6 +542,7 @@ CMakeFiles/navigation.dir/src/Mapping.cpp.o: /home/richa/ros2_ws/src/tp1/src/Map
   /home/richa/ros2_ws/src/tp1/include/Globals.hpp \
   /home/richa/ros2_ws/src/tp1/include/Mapping.hpp \
   /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp \
+  /home/richa/ros2_ws/src/tp1/include/PerformanceLog.hpp \
   /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__builder.hpp \
   /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__struct.hpp \
   /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__traits.hpp \
@@ -2163,10 +2204,13 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/algorithm \
   /usr/include/c++/13/array \
   /usr/include/c++/13/atomic \
+  /usr/include/c++/13/backward/auto_ptr.h \
   /usr/include/c++/13/backward/binders.h \
   /usr/include/c++/13/bit \
   /usr/include/c++/13/bits/algorithmfwd.h \
+  /usr/include/c++/13/bits/align.h \
   /usr/include/c++/13/bits/alloc_traits.h \
+  /usr/include/c++/13/bits/allocated_ptr.h \
   /usr/include/c++/13/bits/allocator.h \
   /usr/include/c++/13/bits/atomic_base.h \
   /usr/include/c++/13/bits/atomic_lockfree_defines.h \
@@ -2180,12 +2224,16 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/bits/cxxabi_forced.h \
   /usr/include/c++/13/bits/cxxabi_init_exception.h \
   /usr/include/c++/13/bits/deque.tcc \
+  /usr/include/c++/13/bits/enable_special_members.h \
+  /usr/include/c++/13/bits/erase_if.h \
   /usr/include/c++/13/bits/exception.h \
   /usr/include/c++/13/bits/exception_defines.h \
   /usr/include/c++/13/bits/exception_ptr.h \
   /usr/include/c++/13/bits/functexcept.h \
   /usr/include/c++/13/bits/functional_hash.h \
   /usr/include/c++/13/bits/hash_bytes.h \
+  /usr/include/c++/13/bits/hashtable.h \
+  /usr/include/c++/13/bits/hashtable_policy.h \
   /usr/include/c++/13/bits/invoke.h \
   /usr/include/c++/13/bits/localefwd.h \
   /usr/include/c++/13/bits/memory_resource.h \
@@ -2193,6 +2241,7 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/bits/move.h \
   /usr/include/c++/13/bits/nested_exception.h \
   /usr/include/c++/13/bits/new_allocator.h \
+  /usr/include/c++/13/bits/node_handle.h \
   /usr/include/c++/13/bits/ostream_insert.h \
   /usr/include/c++/13/bits/parse_numbers.h \
   /usr/include/c++/13/bits/postypes.h \
@@ -2201,6 +2250,9 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/bits/range_access.h \
   /usr/include/c++/13/bits/refwrap.h \
   /usr/include/c++/13/bits/requires_hosted.h \
+  /usr/include/c++/13/bits/shared_ptr.h \
+  /usr/include/c++/13/bits/shared_ptr_atomic.h \
+  /usr/include/c++/13/bits/shared_ptr_base.h \
   /usr/include/c++/13/bits/specfun.h \
   /usr/include/c++/13/bits/std_abs.h \
   /usr/include/c++/13/bits/std_mutex.h \
@@ -2217,6 +2269,7 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/bits/stl_numeric.h \
   /usr/include/c++/13/bits/stl_pair.h \
   /usr/include/c++/13/bits/stl_queue.h \
+  /usr/include/c++/13/bits/stl_raw_storage_iter.h \
   /usr/include/c++/13/bits/stl_relops.h \
   /usr/include/c++/13/bits/stl_tempbuf.h \
   /usr/include/c++/13/bits/stl_uninitialized.h \
@@ -2225,6 +2278,8 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/bits/stringfwd.h \
   /usr/include/c++/13/bits/uniform_int_dist.h \
   /usr/include/c++/13/bits/unique_lock.h \
+  /usr/include/c++/13/bits/unique_ptr.h \
+  /usr/include/c++/13/bits/unordered_set.h \
   /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/uses_allocator_args.h \
   /usr/include/c++/13/bits/utility.h \
@@ -2244,19 +2299,23 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/debug/debug.h \
   /usr/include/c++/13/deque \
   /usr/include/c++/13/exception \
+  /usr/include/c++/13/ext/aligned_buffer.h \
   /usr/include/c++/13/ext/alloc_traits.h \
   /usr/include/c++/13/ext/atomicity.h \
+  /usr/include/c++/13/ext/concurrence.h \
   /usr/include/c++/13/ext/numeric_traits.h \
   /usr/include/c++/13/ext/string_conversions.h \
   /usr/include/c++/13/ext/type_traits.h \
   /usr/include/c++/13/initializer_list \
   /usr/include/c++/13/iosfwd \
   /usr/include/c++/13/limits \
+  /usr/include/c++/13/memory \
   /usr/include/c++/13/mutex \
   /usr/include/c++/13/new \
   /usr/include/c++/13/numeric \
   /usr/include/c++/13/pstl/execution_defs.h \
   /usr/include/c++/13/pstl/glue_algorithm_defs.h \
+  /usr/include/c++/13/pstl/glue_memory_defs.h \
   /usr/include/c++/13/pstl/glue_numeric_defs.h \
   /usr/include/c++/13/pstl/pstl_config.h \
   /usr/include/c++/13/queue \
@@ -2278,6 +2337,7 @@ CMakeFiles/navigation.dir/src/TopologyGraph.cpp.o: /home/richa/ros2_ws/src/tp1/s
   /usr/include/c++/13/tuple \
   /usr/include/c++/13/type_traits \
   /usr/include/c++/13/typeinfo \
+  /usr/include/c++/13/unordered_set \
   /usr/include/c++/13/utility \
   /usr/include/c++/13/vector \
   /usr/include/ctype.h \
@@ -2621,6 +2681,7 @@ CMakeFiles/navigation.dir/src/Utils.cpp.o: /home/richa/ros2_ws/src/tp1/src/Utils
 CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.cpp \
   /home/richa/ros2_ws/src/tp1/include/Action.h \
   /home/richa/ros2_ws/src/tp1/include/Mapping.hpp \
+  /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp \
   /home/richa/ros2_ws/src/tp1/include/Perception.h \
   /home/richa/ros2_ws/src/tp1/include/Utils.h \
   /home/richa/ros2_ws/src/tp1/include/graphics.hpp \
@@ -3417,7 +3478,9 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
   /usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
+  /usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
+  /usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
@@ -3462,6 +3525,7 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
   /usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
@@ -3508,26 +3572,45 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
   /usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
   /usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
   /usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
   /usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
   /usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDoubleSpinBox \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFormLayout \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHBoxLayout \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpinBox \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
+  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
   /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
@@ -3550,21 +3633,35 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h:
+
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h:
+
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpinBox:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout:
+
 /usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h:
 
@@ -3658,11 +3755,11 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h:
+
 /usr/include/x86_64-linux-gnu/qt5/QtCore/QRect:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/QObject:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent:
 
@@ -3681,6 +3778,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/x86_64-linux-gnu/sys/ttydefaults.h:
 
 /usr/include/x86_64-linux-gnu/bits/termios.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QComboBox:
 
 /usr/include/x86_64-linux-gnu/bits/termios-struct.h:
 
@@ -3800,6 +3899,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h:
+
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__builder.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__traits.hpp:
@@ -3862,8 +3963,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/linux/close_range.h:
 
-/usr/include/c++/13/utility:
-
 /usr/include/c++/13/unordered_map:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
@@ -3876,17 +3975,11 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/shared_mutex:
 
-/usr/include/c++/13/ratio:
-
 /usr/include/c++/13/pstl/glue_numeric_defs.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__builder.hpp:
 
 /usr/include/c++/13/optional:
-
-/usr/include/c++/13/mutex:
-
-/usr/include/c++/13/memory:
 
 /usr/include/c++/13/map:
 
@@ -3900,35 +3993,15 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/functional:
 
-/usr/include/c++/13/ext/concurrence.h:
-
 /usr/include/c++/13/cxxabi.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h:
-
-/usr/include/c++/13/ctime:
-
-/usr/include/c++/13/cstdint:
 
 /usr/include/c++/13/condition_variable:
 
-/usr/include/c++/13/chrono:
-
 /usr/include/c++/13/cassert:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance_stamped__traits.hpp:
-
-/usr/include/c++/13/bits/unique_ptr.h:
-
-/usr/include/c++/13/bits/unique_lock.h:
 
 /usr/include/c++/13/bits/stream_iterator.h:
 
 /usr/include/c++/13/bits/stl_set.h:
-
-/usr/include/c++/13/bits/stl_relops.h:
-
-/usr/include/c++/13/bits/stl_raw_storage_iter.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h:
 
@@ -3940,25 +4013,17 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHBoxLayout:
 
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h:
+
 /usr/include/c++/13/bits/stl_deque.h:
 
 /usr/include/c++/13/bits/std_thread.h:
-
-/usr/include/c++/13/bits/std_mutex.h:
 
 /usr/include/c++/13/bits/std_function.h:
 
 /usr/include/c++/13/bits/sstream.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/termios-baud.h:
-
-/usr/include/c++/13/bits/shared_ptr_base.h:
-
-/usr/include/c++/13/bits/shared_ptr_atomic.h:
-
 /usr/include/c++/13/bits/quoted_string.h:
-
-/usr/include/c++/13/bits/parse_numbers.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h:
 
@@ -3967,12 +4032,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/c++/13/bits/locale_facets_nonio.h:
 
 /usr/include/c++/13/bits/deque.tcc:
-
-/usr/include/c++/13/bits/allocated_ptr.h:
-
-/opt/ros/jazzy/include/nav_msgs/nav_msgs/msg/odometry.hpp:
-
-/usr/include/c++/13/bits/align.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h:
 
@@ -4011,12 +4070,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/tracetools/tracetools/config.h:
 
 /opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
-
-/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h:
-
-/usr/include/c++/13/backward/auto_ptr.h:
-
-/opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/metrics_message.hpp:
 
 /opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/detail/metrics_message__type_support.hpp:
 
@@ -4174,6 +4227,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcutils/rcutils/macros.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDoubleSpinBox:
+
 /opt/ros/jazzy/include/rmw/rmw/events_statuses/liveliness_lost.h:
 
 /opt/ros/jazzy/include/rcutils/rcutils/logging_macros.h:
@@ -4190,47 +4245,53 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcpputils/rcpputils/shared_library.hpp:
 
-/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/thread_safe_synchronization.hpp:
 
-/usr/include/c++/13/bits/shared_ptr.h:
+/opt/ros/jazzy/include/rmw/rmw/event_callback_type.h:
 
-/opt/ros/jazzy/include/rcpputils/rcpputils/pointer_traits.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/static_storage.hpp:
 
-/usr/include/c++/13/bits/hashtable.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/synchronization_policy_common.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/types/error_t.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/storage_policy_common.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__struct.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set.hpp:
 
-/usr/include/c++/13/bits/fstream.tcc:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/vector3__builder.hpp:
 
-/usr/include/c++/13/bits/codecvt.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_result_kind.hpp:
 
-/usr/include/c++/13/atomic:
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_result.hpp:
 
-/opt/ros/jazzy/include/rcutils/rcutils/types/array_list.h:
+/usr/include/x86_64-linux-gnu/bits/confname.h:
 
-/usr/include/X11/extensions/render.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/visibility_control.hpp:
 
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h:
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__type_support.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/utilities.hpp:
 
-/usr/include/X11/extensions/randr.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/typesupport_helpers.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process.hpp:
+/opt/ros/jazzy/include/tf2_ros/tf2_ros/buffer_interface.hpp:
 
-/usr/include/X11/extensions/Xrandr.h:
+/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/api/dynamic_type.h:
 
-/usr/include/X11/Xlib.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/topic_statistics/subscription_topic_statistics.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__type_support.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/timer.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/detail/rmw_implementation_specific_subscription_payload.hpp:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance_stamped.hpp:
 
-/usr/include/X11/Xdefs.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_wait_set_mask.hpp:
 
-/usr/include/X11/X.h:
+/opt/ros/jazzy/include/rmw/rmw/types.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_traits.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__struct.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_factory.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/termios-misc.h:
 
@@ -4238,21 +4299,19 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /home/richa/ros2_ws/src/tp1/include/graphics.hpp:
 
+/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins:
+
+/home/richa/ros2_ws/src/tp1/include/PerformanceLog.hpp:
+
+/usr/include/c++/13/mutex:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/logger.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+
 /opt/ros/jazzy/include/rcl/rcl/context.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_template.hpp:
-
-/usr/include/x86_64-linux-gnu/sys/select.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h:
-
-/usr/include/c++/13/cwchar:
-
-/usr/include/x86_64-linux-gnu/bits/siginfo-consts.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/parameter_service.hpp:
 
 /opt/ros/jazzy/include/tf2/tf2/LinearMath/MinMax.hpp:
 
@@ -4278,9 +4337,17 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
 
+/usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h:
+
+/opt/ros/jazzy/include/service_msgs/service_msgs/msg/detail/service_event_info__struct.h:
+
+/usr/include/c++/13/typeinfo:
+
 /home/richa/ros2_ws/src/tp1/src/Utils.cpp:
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h:
 
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
@@ -4294,9 +4361,7 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__type_support.hpp:
+/usr/include/X11/extensions/Xrandr.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
@@ -4316,11 +4381,19 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/add_guard_condition_to_rcl_wait_set.hpp:
 
+/opt/ros/jazzy/include/rclcpp/rclcpp/type_adapter.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
+
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/publisher.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h:
 
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
@@ -4338,10 +4411,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/select.h:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/vector3__builder.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_result_kind.hpp:
-
 /home/richa/ros2_ws/src/tp1/src/main.cpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/quaternion_stamped.hpp:
@@ -4351,6 +4420,20 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_template.hpp:
+
+/usr/include/x86_64-linux-gnu/sys/select.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h:
+
+/usr/include/c++/13/cwchar:
+
+/usr/include/x86_64-linux-gnu/bits/siginfo-consts.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/parameter_service.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__builder.hpp:
 
@@ -4368,6 +4451,12 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/error_t.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h:
+
+/usr/include/c++/13/bits/hashtable.h:
+
 /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
@@ -4382,10 +4471,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
-/opt/ros/jazzy/include/rmw/rmw/types.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_traits.hpp:
-
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h:
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
@@ -4397,8 +4482,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__type_support.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface_traits.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist__type_support.hpp:
 
@@ -4414,15 +4497,9 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__traits.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_timers_interface_traits.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
-
 /usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/KHR/khrplatform.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance.hpp:
 
@@ -4442,13 +4519,19 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/serialization.hpp:
 
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h:
-
-/usr/include/X11/Xfuncproto.h:
-
 /usr/include/stdio.h:
 
 /usr/include/c++/13/bits/stl_iterator_base_types.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_options.hpp:
+
+/usr/include/endian.h:
+
+/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/parser.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
 
 /usr/include/sched.h:
 
@@ -4466,10 +4549,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/bits/utility.h:
 
-/usr/include/c++/13/bits/enable_special_members.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:
-
 /usr/include/locale.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_service.hpp:
@@ -4480,19 +4559,39 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/debug/debug.h:
 
-/usr/include/c++/13/bits/stl_construct.h:
+/usr/include/c++/13/cfloat:
 
-/usr/include/c++/13/bits/stl_algobase.h:
+/usr/include/ctype.h:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point32__traits.hpp:
+/usr/include/c++/13/vector:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__traits.hpp:
+/usr/include/c++/13/utility:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
+
+/usr/include/stdc-predef.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
+
+/usr/include/c++/13/tr1/poly_hermite.tcc:
+
+/usr/include/c++/13/bits/exception_defines.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h:
+
+/opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/detail/point_cloud2__traits.hpp:
+
+/usr/include/c++/13/tr1/modified_bessel_func.tcc:
+
+/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/field__struct.h:
+
+/usr/include/c++/13/tr1/legendre_function.tcc:
 
 /usr/include/c++/13/bits/refwrap.h:
 
-/usr/include/X11/Xutil.h:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance__struct.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+/usr/include/c++/13/bits/fstream.tcc:
 
 /usr/include/c++/13/bits/specfun.h:
 
@@ -4502,45 +4601,41 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h:
+/usr/include/c++/13/tr1/special_function_util.h:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/utilities.hpp:
+/usr/include/c++/13/tr1/poly_laguerre.tcc:
 
 /usr/include/c++/13/bits/basic_string.h:
 
 /opt/ros/jazzy/include/rcl/rcl/service.h:
 
+/usr/include/c++/13/bits/parse_numbers.h:
+
+/usr/include/linux/errno.h:
+
+/usr/include/c++/13/bits/std_abs.h:
+
+/opt/ros/jazzy/include/rcpputils/rcpputils/time.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/event_handler.hpp:
+
 /usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h:
 
 /usr/include/c++/13/bits/memoryfwd.h:
 
-/usr/include/c++/13/pstl/glue_memory_defs.h:
+/usr/include/x86_64-linux-gnu/bits/termios-baud.h:
 
-/opt/ros/jazzy/include/rmw/rmw/events_statuses/matched.h:
-
-/usr/include/c++/13/bits/memory_resource.h:
+/usr/include/c++/13/bits/shared_ptr_base.h:
 
 /usr/include/c++/13/bits/invoke.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp:
+
+/usr/include/c++/13/bits/locale_classes.tcc:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h:
 
 /usr/include/c++/13/bits/uniform_int_dist.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h:
-
-/opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__struct.hpp:
-
-/usr/include/c++/13/bits/stl_bvector.h:
-
-/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/type_source__struct.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
-
-/usr/include/stdc-predef.h:
-
-/usr/include/c++/13/tr1/poly_laguerre.tcc:
-
-/usr/include/c++/13/tr1/special_function_util.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__struct.hpp:
 
@@ -4550,13 +4645,9 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls.h:
 
+/usr/include/c++/13/bits/stl_relops.h:
+
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_event.hpp:
-
-/usr/include/c++/13/cfloat:
-
-/usr/include/ctype.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
 /opt/ros/jazzy/include/rcl/rcl/graph.h:
 
@@ -4570,24 +4661,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process_base.hpp:
 
-/opt/ros/jazzy/include/rmw/rmw/qos_string_conversions.h:
-
-/opt/ros/jazzy/include/rcpputils/rcpputils/filesystem_helper.hpp:
-
-/usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/errno.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h:
-
-/usr/include/c++/13/bits/functional_hash.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench__traits.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__type_support.hpp:
-
-/usr/include/c++/13/bits/move.h:
-
 /usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
 /home/richa/ros2_ws/src/tp1/include/NavigationGraph.hpp:
@@ -4600,7 +4673,41 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__builder.hpp:
 
-/usr/include/X11/Xosdefs.h:
+/usr/include/errno.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h:
+
+/usr/include/c++/13/bits/functional_hash.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
+
+/usr/include/c++/13/ios:
+
+/usr/include/c++/13/new:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
+
+/usr/include/c++/13/bits/algorithmfwd.h:
+
+/opt/ros/jazzy/include/rmw/rmw/incompatible_qos_events_statuses.h:
+
+/usr/include/x86_64-linux-gnu/bits/long-double.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h:
+
+/opt/ros/jazzy/include/type_description_interfaces/type_description_interfaces/msg/detail/type_source__struct.h:
+
+/opt/ros/jazzy/include/rcutils/rcutils/error_handling.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/publisher_factory.hpp:
+
+/opt/ros/jazzy/include/rmw/rmw/qos_string_conversions.h:
+
+/opt/ros/jazzy/include/rcpputils/rcpputils/filesystem_helper.hpp:
+
+/usr/include/c++/13/bits/basic_ios.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/sigevent_t.h:
 
@@ -4609,6 +4716,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist_with_covariance__traits.hpp:
 
 /usr/include/asm-generic/errno-base.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFormLayout:
 
 /usr/include/c++/13/bits/hash_bytes.h:
 
@@ -4620,13 +4729,13 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/features-time64.h:
 
-/usr/include/c++/13/cwctype:
-
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters__struct.hpp:
 
 /usr/include/c++/13/iosfwd:
 
 /usr/include/alloca.h:
+
+/usr/include/c++/13/bits/allocated_ptr.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
 
@@ -4658,6 +4767,12 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/bits/ptr_traits.h:
 
+/opt/ros/jazzy/include/rcpputils/rcpputils/join.hpp:
+
+/usr/include/c++/13/bits/alloc_traits.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
 /usr/include/c++/13/backward/binders.h:
 
 /usr/include/c++/13/bits/cxxabi_forced.h:
@@ -4674,35 +4789,13 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
-/usr/include/c++/13/bits/concept_check.h:
-
-/opt/ros/jazzy/include/rcpputils/rcpputils/join.hpp:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__struct.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/usr/include/c++/13/bits/algorithmfwd.h:
-
-/opt/ros/jazzy/include/rmw/rmw/incompatible_qos_events_statuses.h:
-
-/usr/include/x86_64-linux-gnu/bits/long-double.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h:
-
-/opt/ros/jazzy/include/type_description_interfaces/type_description_interfaces/msg/detail/type_source__struct.h:
-
-/opt/ros/jazzy/include/rcutils/rcutils/error_handling.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/publisher_factory.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
-
-/usr/include/c++/13/ios:
-
 /home/richa/ros2_ws/src/tp1/include/Action.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench__traits.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__type_support.hpp:
+
+/usr/include/c++/13/bits/move.h:
 
 /usr/include/x86_64-linux-gnu/bits/signal_ext.h:
 
@@ -4728,31 +4821,41 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
-/usr/include/c++/13/bits/exception_defines.h:
+/usr/include/c++/13/bits/codecvt.h:
 
-/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h:
+/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
 
-/opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/detail/point_cloud2__traits.hpp:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__type_support.hpp:
 
-/usr/include/c++/13/tr1/modified_bessel_func.tcc:
+/usr/include/c++/13/bits/stl_tempbuf.h:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/guard_condition.hpp:
+
+/usr/include/KHR/khrplatform.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h:
 
-/usr/include/c++/13/bits/atomic_lockfree_defines.h:
-
 /usr/include/c++/13/bits/stl_heap.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__type_support.hpp:
+/usr/include/c++/13/bits/atomic_lockfree_defines.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__type_support.hpp:
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
-/usr/include/c++/13/new:
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h:
 
 /usr/include/c++/13/bits/localefwd.h:
 
 /usr/include/c++/13/bits/locale_facets.h:
+
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+
+/usr/include/X11/Xutil.h:
 
 /usr/include/wchar.h:
 
@@ -4764,21 +4867,15 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/bits/exception.h:
 
-/usr/include/linux/errno.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/integer_range__traits.hpp:
 
-/usr/include/c++/13/bits/std_abs.h:
-
-/opt/ros/jazzy/include/rcpputils/rcpputils/time.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/event_handler.hpp:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
 
 /opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/api/serialization_support.h:
 
 /opt/ros/jazzy/include/rmw/rmw/subscription_options.h:
 
 /usr/include/c++/13/bits/postypes.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/thread_safe_synchronization.hpp:
 
 /usr/include/c++/13/bits/uses_allocator.h:
 
@@ -4791,6 +4888,12 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/c++/13/bits/stl_pair.h:
 
 /usr/include/c++/13/exception:
+
+/opt/ros/jazzy/include/rmw/rmw/events_statuses/matched.h:
+
+/usr/include/c++/13/bits/memory_resource.h:
+
+/usr/include/c++/13/pstl/glue_memory_defs.h:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h:
 
@@ -4808,31 +4911,47 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/bits/exception_ptr.h:
 
+/usr/include/c++/13/bits/stl_algobase.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point32__traits.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__traits.hpp:
+
+/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/type_source__struct.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h:
+
+/opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__struct.hpp:
+
+/usr/include/c++/13/bits/stl_bvector.h:
+
+/usr/include/c++/13/bits/std_mutex.h:
+
+/usr/include/c++/13/bits/stl_construct.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__type_support.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__type_support.hpp:
+
 /usr/include/c++/13/bits/functexcept.h:
 
 /usr/include/c++/13/numeric:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/sequential_synchronization.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
+
 /usr/include/c++/13/compare:
 
 /usr/include/c++/13/bits/ostream_insert.h:
 
 /usr/include/c++/13/system_error:
-
-/usr/include/X11/extensions/Xrender.h:
-
-/usr/include/c++/13/bits/stl_tempbuf.h:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/guard_condition.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/synchronization_policy_common.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
 
 /usr/include/c++/13/typeindex:
 
@@ -4843,14 +4962,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/x86_64-linux-gnu/bits/termios-c_iflag.h:
 
 /usr/include/c++/13/bits/new_allocator.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/c++/13/tr1/poly_hermite.tcc:
-
-/usr/include/c++/13/variant:
-
-/usr/include/c++/13/bits/atomic_base.h:
 
 /usr/include/c++/13/bits/uses_allocator_args.h:
 
@@ -4865,6 +4976,14 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /home/richa/ros2_ws/src/tp1/src/TopologyGraph.cpp:
 
 /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_with_covariance_stamped__traits.hpp:
+
+/usr/include/c++/13/bits/unique_ptr.h:
+
+/opt/ros/jazzy/include/tf2/tf2/LinearMath/Scalar.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
 /usr/include/c++/13/bits/stringfwd.h:
 
@@ -4890,11 +5009,11 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface.hpp:
 
+/usr/include/c++/13/tr1/riemann_zeta.tcc:
+
 /usr/include/GL/glext.h:
 
 /usr/include/c++/13/bits/stl_algo.h:
-
-/usr/include/c++/13/vector:
 
 /opt/ros/jazzy/include/rmw/rmw/message_sequence.h:
 
@@ -4905,6 +5024,10 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/c++/13/ext/alloc_traits.h:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/opt/ros/jazzy/include/rcl/rcl/arguments.h:
+
+/usr/include/c++/13/fstream:
 
 /opt/ros/jazzy/include/rmw/rmw/topic_endpoint_info_array.h:
 
@@ -4918,9 +5041,25 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__type_support.hpp:
 
+/usr/include/c++/13/cstdint:
+
+/usr/include/limits.h:
+
+/opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__traits.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/topic_statistics_state.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/copy_all_parameter_values.hpp:
+
+/usr/include/c++/13/cstdlib:
+
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_options.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h:
+
+/usr/include/c++/13/ctime:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h:
 
@@ -4929,8 +5068,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h:
 
 /opt/ros/jazzy/include/rcl/rcl/wait.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
@@ -4964,6 +5101,12 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/istream:
 
+/usr/include/c++/13/bits/unique_lock.h:
+
+/usr/include/c++/13/cwctype:
+
+/usr/include/c++/13/ratio:
+
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point_stamped__struct.hpp:
 
 /usr/include/c++/13/cstring:
@@ -4976,9 +5119,9 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rmw/rmw/impl/cpp/demangle.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
-
 /opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_entities_collector.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
 /opt/ros/jazzy/include/rcl/rcl/event_callback.h:
 
@@ -4996,22 +5139,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__builder.hpp:
 
-/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/dynamic_message_type_support_struct.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_waitables_interface.hpp:
-
-/usr/include/c++/13/bits/cxxabi_init_exception.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/integer_range__traits.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters_atomically__type_support.hpp:
-
-/opt/ros/jazzy/include/service_msgs/service_msgs/msg/detail/service_event_info__struct.h:
-
-/usr/include/c++/13/typeinfo:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h:
-
 /usr/include/c++/13/math.h:
 
 /usr/include/c++/13/tr1/exp_integral.tcc:
@@ -5022,27 +5149,87 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /usr/include/c++/13/tr1/ell_integral.tcc:
 
-/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/field__struct.h:
+/usr/include/X11/X.h:
 
-/usr/include/c++/13/tr1/legendre_function.tcc:
+/usr/include/X11/Xdefs.h:
 
-/usr/include/c++/13/tr1/riemann_zeta.tcc:
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h:
 
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h:
+/usr/include/X11/Xfuncproto.h:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_options.hpp:
+/usr/include/X11/Xlib.h:
 
-/usr/include/endian.h:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/vector3_stamped__type_support.hpp:
 
-/opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/parser.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/detail/rmw_implementation_specific_subscription_payload.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
+/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/dynamic_message_type_support_struct.h:
+
+/usr/include/c++/13/bits/cxxabi_init_exception.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_waitables_interface.hpp:
+
+/usr/include/X11/Xosdefs.h:
+
+/usr/include/X11/extensions/Xrender.h:
+
+/usr/include/X11/extensions/randr.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_timers_interface_traits.hpp:
+
+/opt/ros/jazzy/include/rcutils/rcutils/types/array_list.h:
+
+/usr/include/X11/extensions/render.h:
+
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__type_support.hpp:
+
+/usr/include/c++/13/atomic:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h:
+
+/opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/metrics_message.hpp:
+
+/usr/include/c++/13/backward/auto_ptr.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/service.hpp:
+
+/opt/ros/jazzy/include/nav_msgs/nav_msgs/msg/odometry.hpp:
+
+/usr/include/c++/13/bits/align.h:
+
+/usr/include/c++/13/variant:
+
+/usr/include/c++/13/bits/atomic_base.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_impl.hpp:
+
+/usr/include/c++/13/bits/enable_special_members.h:
 
 /opt/ros/jazzy/include/rcl/rcl/logging_rosout.h:
 
 /usr/include/c++/13/bits/hashtable_policy.h:
 
+/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h:
+
+/opt/ros/jazzy/include/rcpputils/rcpputils/pointer_traits.hpp:
+
+/usr/include/c++/13/bits/shared_ptr.h:
+
+/usr/include/c++/13/bits/shared_ptr_atomic.h:
+
+/opt/ros/jazzy/include/rcl/rcl/event.h:
+
+/usr/include/c++/13/bits/stl_raw_storage_iter.h:
+
 /usr/include/c++/13/bits/unordered_set.h:
+
+/usr/include/c++/13/chrono:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon__struct.hpp:
 
@@ -5054,17 +5241,13 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_time_source_interface.hpp:
 
-/opt/ros/jazzy/include/rcl/rcl/arguments.h:
+/usr/include/c++/13/ext/concurrence.h:
 
-/usr/include/c++/13/fstream:
+/usr/include/c++/13/memory:
 
-/opt/ros/jazzy/include/tf2/tf2/LinearMath/Scalar.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_entities_collection.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
-
-/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/function_traits.hpp:
 
 /usr/include/unistd.h:
 
@@ -5122,6 +5305,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/set_parameters_result.hpp:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h:
+
 /opt/ros/jazzy/include/tracetools/tracetools/utils.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
@@ -5148,6 +5333,14 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/visibility_control.hpp:
 
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__builder.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/time.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/memory_strategies.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/create_intra_process_buffer.hpp:
+
 /opt/ros/jazzy/include/rcl/rcl/allocator.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/rclcpp.hpp:
@@ -5166,11 +5359,13 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl/rcl/error_handling.h:
 
-/opt/ros/jazzy/include/rcl/rcl/event.h:
-
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__struct.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/guard_condition.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/logging.hpp:
+
+/opt/ros/jazzy/include/rcl/rcl/macros.h:
 
 /opt/ros/jazzy/include/rcl/rcl/network_flow_endpoints.h:
 
@@ -5210,12 +5405,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl/rcl/timer.h:
 
-/opt/ros/jazzy/include/tf2_ros/tf2_ros/buffer_interface.hpp:
-
-/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/api/dynamic_type.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/topic_statistics/subscription_topic_statistics.hpp:
-
 /opt/ros/jazzy/include/rclcpp/rclcpp/loaned_message.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/visibility_control.h:
@@ -5226,11 +5415,15 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/list_parameters_result__traits.hpp:
 
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox:
+
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__builder.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/contexts/default_context.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__traits.hpp:
 
@@ -5255,8 +5448,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__builder.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__struct.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_result.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__builder.hpp:
 
@@ -5396,6 +5587,10 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_generic_publisher.hpp:
 
+/opt/ros/jazzy/include/rclcpp/rclcpp/detail/resolve_use_intra_process.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/create_generic_subscription.hpp:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_subscription.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_timer.hpp:
@@ -5412,15 +5607,13 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/resolve_enable_topic_statistics.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/create_generic_subscription.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/detail/resolve_use_intra_process.hpp:
-
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/rmw_implementation_specific_payload.hpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_services_interface.hpp:
+
+/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h:
 
 /usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
 
@@ -5447,10 +5640,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/rclcpp/rclcpp/event.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/executors.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_entities_collection.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/function_traits.hpp:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h:
 
@@ -5484,6 +5673,8 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/experimental/executors/events_executor/events_queue.hpp:
 
+/usr/include/x86_64-linux-gnu/qt5/QtCore/QString:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/parameter.hpp:
 
 /usr/include/pthread.h:
@@ -5508,15 +5699,11 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/generic_client.hpp:
 
-/usr/include/c++/13/bits/erase_if.h:
-
 /usr/include/x86_64-linux-gnu/gnu/stubs.h:
 
+/usr/include/c++/13/bits/erase_if.h:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/generic_publisher.hpp:
-
-/opt/ros/jazzy/include/rmw/rmw/event_callback_type.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/static_storage.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/generic_subscription.hpp:
 
@@ -5531,12 +5718,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__type_support.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/is_ros_compatible_type.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/logger.hpp:
-
-/opt/ros/jazzy/include/rcl/rcl/macros.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/logging.hpp:
 
 /usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h:
 
@@ -5558,21 +5739,11 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/detail/node_interfaces_helpers.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/confname.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/visibility_control.hpp:
-
 /opt/ros/jazzy/include/rcutils/rcutils/visibility_control.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/get_node_clock_interface.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/get_node_parameters_interface.hpp:
-
-/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/sequential_synchronization.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/get_node_timers_interface.hpp:
 
@@ -5624,8 +5795,6 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/serialized_message.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/service.hpp:
-
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__struct.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/subscription.hpp:
@@ -5633,43 +5802,3 @@ CMakeFiles/navigation.dir/src/main.cpp.o: /home/richa/ros2_ws/src/tp1/src/main.c
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__builder.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/subscription_base.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__struct.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_factory.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance_stamped.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_wait_set_mask.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__builder.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/create_intra_process_buffer.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/memory_strategies.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/time.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/timer.hpp:
-
-/usr/include/limits.h:
-
-/opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__traits.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/copy_all_parameter_values.hpp:
-
-/usr/include/c++/13/cstdlib:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/topic_statistics_state.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/type_adapter.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/typesupport_helpers.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/storage_policy_common.hpp:
-
-/usr/include/c++/13/bits/locale_classes.tcc:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/detail/write_preferring_read_write_lock.hpp:

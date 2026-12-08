@@ -83,20 +83,68 @@ Nessa etapa, o robô será ligado no simulador (o campo de visão dele ficará a
 3. Rode o código do framework. Abra um segundo terminal e digite:
     ros2 run tp1 navigation
 
-Na janela de mapas, o campo "MIN PONTOS" ajusta o número mínimo de células
-para aceitar um cluster de fronteira. Use as setas para aumentar/diminuir
-o valor, ou clique no número, digite outro valor e pressione Enter. O grafo
-é recalculado automaticamente após a alteração.
+Use a paleta lateral para escolher o modo de movimentação (Manual, Explorar
+obstaculos, Afastar das paredes, Seguir paredes ou Grafos) e os botões "Start"
+e "Pause". Alterar o modo enquanto estiver ativo aplica a nova seleção.
 
-Os botões nativos "Start" e "Pause", no topo da janela, iniciam e pausam o
-modo de movimentação por grafos. A matriz apresenta a distância euclidiana
+"MIN CLUSTER" ajusta o número mínimo total de células para aceitar um cluster
+de fronteira. O grafo é recalculado automaticamente; o padrão é 10 pontos.
+"MIN PASSAGEM" define a largura mínima, em células, em cada lado das interfaces
+entre espaço livre e incerto/desconhecido. Nas diagonais, também controla o
+número de células navegáveis no quadrado 2x2; pelo menos um percurso ortogonal
+alternativo deve respeitar as interfaces. Livres e incertas/desconhecidas
+contam como navegáveis. O padrão é 3, ajustável entre 2 e 4; alterar o valor
+recalcula o grafo.
+"DIST. FUSAO" define a distância máxima, em células, para unir conectores
+(junções e curvas; 0–100); aumenta de 1 em 1, o padrão é 10 e zero desativa a
+fusão. Ao unir uma junção e uma curva, a junção prevalece como tipo. Fronteiras
+e nós de loop não são fundidos com conectores. Alterar o valor recalcula o grafo.
+Nós de fronteira com grau 2 no grafo, desconsiderando o robô, são exibidos
+como nós de loop; o direcionamento ou a remoção desses nós ainda não é feito.
+
+"CELULA MM" ajusta o tamanho físico das células entre 100 e 500 mm (padrão:
+150 mm). Alterar o valor limpa e reconstrói o mapa conforme os próximos scans.
+Esse controle fica desabilitado permanentemente após pressionar "Start"; Pause
+não o reabilita.
+
+Na seção "Classificacao das celulas", "Livre <" e "Ocupado >=" definem os
+limites do HIMM usados para a classificação do mapa. O intervalo entre ambos
+é mostrado como "Incerto". Os padrões são 5,0 e 10,0; o limite de ocupado deve
+ser maior que o limite de livre. Alterar esses limites atualiza a classificação
+e recalcula o grafo automaticamente.
+
+A matriz apresenta a distância euclidiana
 entre cada par de nós, em metros (parte inteira); células verdes indicam
-ligações existentes no grafo.
+ligações existentes no grafo. A linha de visada define arestas candidatas,
+mas apenas as ligações necessárias para uma árvore geradora mínima são
+mantidas. Atalhos visíveis também são adicionados quando encurtam o caminho
+atual em mais de 5%, sem ligar indiscriminadamente todos os pares. Os nós que
+não são o robô são ligados primeiro; assim, a posição do robô não elimina
+conexões diretas entre eles. Paredes e a regra de passagem continuam sendo
+respeitadas. Os IDs exibidos permanecem estáveis
+entre recálculos enquanto o nó puder ser associado a um nó próximo da mesma
+família. No mapa de grafo, os pontos vermelhos mostram o esqueleto calculado
+pelo algoritmo Zhang–Suen, inclusive na faixa
+desconhecida de até 10 células além da área mapeada. Conectores, porém, só são
+criados em células livres conhecidas; ainda não há conectores hipotéticos na
+região desconhecida. Pequenas frestas junto a paredes são filtradas localmente
+na grade usada pelo esqueleto e pelas ligações, sem alterar o mapa HIMM. O mapa
+é atualizado pelo laser frontal de 180°; no mapa principal, o semicírculo azul
+transparente representa seu campo de visão, com alcance de 2 m.
 
 Para aproximar ou afastar um dos mapas, posicione o cursor sobre ele e gire
 a roda do mouse. O zoom de cada mapa é independente e acompanha a posição do
-cursor. Clique a roda do mouse sobre o mapa para restaurar o enquadramento
-padrão daquele painel.
+cursor. Os números dos nós acompanham o zoom, enquanto os marcadores têm
+tamanho limitado para não encobrir a visualização. A coluna direita também
+mostra o grafo sem o mapa de fundo, ajustado para caber no painel. Clique a
+roda do mouse sobre um mapa para restaurar o enquadramento padrão daquele painel.
+O mapa de ocupação é enviado à GPU como textura e atualizado quando chega um
+novo scan ou a grade é reiniciada. Para investigar desempenho, o programa
+registra amostras CSV em "/tmp/tp1_performance.csv": renderização (a cada 30
+quadros), atualização do mapa (a cada 30 scans), cópia de entrada e
+reconstrução do grafo. A variável de ambiente TP1_PERF_LOG pode indicar outro
+caminho; o arquivo é aberto em modo append. Os tempos OpenGL são tempos de CPU
+para preparar/enviar comandos, não uma medição isolada da execução na GPU.
 _______________________________________________________________________________
 
       Controles do framework

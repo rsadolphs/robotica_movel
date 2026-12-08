@@ -2,8 +2,10 @@
 #include "rclcpp/rclcpp.hpp"
 #include "Globals.hpp"
 #include "NavigationGraph.hpp"
+#include "PerformanceLog.hpp"
 
 #include <GLFW/glfw3.h>
+#include <algorithm>
 #include <vector>
 #include <cmath>
 #include <iostream>
@@ -11,29 +13,134 @@
 #include <unistd.h>
 #include <sstream>
 #include <chrono>
+#include <atomic>
+#include <cstdint>
+#include <mutex>
 
 
 // Variável global ou extern para compartilhar posição do robô
 extern Position roboPosicao;
-extern std::vector<float> sonares;
 
 std::vector<double> sensorAngles = {-90, -50, -30, -10, 10, 30, 50, 90, 90, 130, 150, 170, -170, -150, -130, -90};
-std::vector<int> sensorIndices = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14};
 //std::vector<float> offset = {0.8, 0.7};
 std::vector<float> offset = {0.0, 0.0};
 float scaleFactor = 0.03f;
+constexpr int kDefaultMapCellSizeMillimeters = 150;
 
 // Histórico de posições
 std::vector<Position> caminho;
 
 // Cria Grade e Matrizes
-GridInfo grid = {-1.0f, 1.0f, 0.005f};
+GridInfo grid = {
+    -1.0f, 1.0f,
+    kDefaultMapCellSizeMillimeters / 1000.0f * scaleFactor
+};
 int size = (grid.fim - grid.inicio) / grid.passo;  
 // Bayes
 // std::vector<std::vector<float>> matrizMundo(size, std::vector<float>(size, 0.5f));
 // HIMM
 std::vector<std::vector<float>> matrizMundo(size, std::vector<float>(size, 7.5f));
+std::vector<std::vector<std::uint8_t>> matrizConhecida(
+    size, std::vector<std::uint8_t>(size, 0));
 std::vector<std::vector<int>> matrizPath(size, std::vector<int>(size, 0));
+
+namespace
+{
+struct MappingLaserScan
+{
+    std::vector<float> ranges;
+    float angleMin = 0.0f;
+    float angleIncrement = 0.0f;
+    float rangeMin = 0.0f;
+    float rangeMax = 0.0f;
+    std::uint64_t sourceTimestampNanoseconds = 0;
+    std::uint64_t revision = 0;
+};
+
+std::mutex laserScanMutex;
+MappingLaserScan latestLaserScan;
+constexpr int kMinimumMapCellSizeMillimeters = 100;
+constexpr int kMaximumMapCellSizeMillimeters = 500;
+std::atomic<int> requestedMapCellSizeMillimeters{
+    kDefaultMapCellSizeMillimeters};
+std::atomic<bool> mapCellSizeLocked{false};
+std::mutex occupancyMapMutex;
+std::atomic<std::uint64_t> occupancyMapRevision{1};
+}
+
+void setLaserScanForMapping(
+    const std::vector<float>& ranges,
+    float angleMin,
+    float angleIncrement,
+    float rangeMin,
+    float rangeMax,
+    std::uint64_t timestampNanoseconds)
+{
+    std::lock_guard<std::mutex> lock(laserScanMutex);
+    if (timestampNanoseconds != 0 &&
+        latestLaserScan.sourceTimestampNanoseconds == timestampNanoseconds)
+        return;
+    latestLaserScan.ranges = ranges;
+    latestLaserScan.angleMin = angleMin;
+    latestLaserScan.angleIncrement = angleIncrement;
+    latestLaserScan.rangeMin = rangeMin;
+    latestLaserScan.rangeMax = rangeMax;
+    latestLaserScan.sourceTimestampNanoseconds = timestampNanoseconds;
+    ++latestLaserScan.revision;
+}
+
+int getMapCellSizeMillimeters()
+{
+    return requestedMapCellSizeMillimeters.load(std::memory_order_relaxed);
+}
+
+void setMapCellSizeMillimeters(int cellSizeMillimeters)
+{
+    if (mapCellSizeLocked.load(std::memory_order_relaxed))
+        return;
+    requestedMapCellSizeMillimeters.store(
+        std::clamp(
+            cellSizeMillimeters,
+            kMinimumMapCellSizeMillimeters,
+            kMaximumMapCellSizeMillimeters),
+        std::memory_order_relaxed);
+}
+
+void lockMapCellSize()
+{
+    mapCellSizeLocked.store(true, std::memory_order_relaxed);
+}
+
+bool isMapCellSizeLocked()
+{
+    return mapCellSizeLocked.load(std::memory_order_relaxed);
+}
+
+std::mutex& getOccupancyMapMutex()
+{
+    return occupancyMapMutex;
+}
+
+std::uint64_t getOccupancyMapRevision()
+{
+    return occupancyMapRevision.load(std::memory_order_acquire);
+}
+
+OccupancyMapSnapshot getOccupancyMapSnapshot()
+{
+    std::lock_guard<std::mutex> lock(occupancyMapMutex);
+    return {matrizMundo, grid,
+            occupancyMapRevision.load(std::memory_order_relaxed)};
+}
+
+namespace
+{
+MappingLaserScan getLaserScanSnapshot()
+{
+    std::lock_guard<std::mutex> lock(laserScanMutex);
+    return latestLaserScan;
+}
+}
 
 
 float round2(float valor) {
@@ -239,8 +346,9 @@ std::vector<MatrixPosition> bresenham(MatrixPosition start, MatrixPosition end) 
     return points;
 }
 
-void atualizaMatrizHIMM(
+static bool atualizaMatrizHIMM(
     std::vector<std::vector<float>>& matriz,
+    std::vector<std::vector<std::uint8_t>>& knownMap,
     const Robot& robot,
     float sensorAngle,
     float maxRange = 2.0f,
@@ -249,6 +357,8 @@ void atualizaMatrizHIMM(
     float minValor = 0.0f,
     float maxValor = 15.0f
 ) {
+    bool changed = false;
+
     // Calcula a posição final do feixe do sensor
     float anguloGlobal = robot.pos.theta - sensorAngle;
     bool noDetect = false;
@@ -265,7 +375,8 @@ void atualizaMatrizHIMM(
     // Converte posições reais em posições de célula
     MatrixPosition celulaInicial = robot.gridPos;
     MatrixPosition celulaFinal = findCell(xFinal, yFinal, grid.inicio, grid.passo);
-    if (!posicaoValida(celulaFinal, matriz.size(), matriz[0].size())) return;
+    if (!posicaoValida(celulaFinal, matriz.size(), matriz[0].size()))
+        return false;
 
     // Algoritmo de Bresenham para traçar o feixe entre celulaInicial e celulaFinal
     std::vector<MatrixPosition> caminho = bresenham(celulaInicial, celulaFinal);
@@ -273,13 +384,22 @@ void atualizaMatrizHIMM(
     // Marca as células atravessadas como livres
     for (size_t i = 0; i + 1 < caminho.size(); ++i) { // exceto a última
         float& cell = matriz[caminho[i].linha][caminho[i].coluna];
+        const float previousCell = cell;
+        const std::uint8_t previousKnown =
+            knownMap[caminho[i].linha][caminho[i].coluna];
         cell = std::max(minValor, cell - decremento);
+        knownMap[caminho[i].linha][caminho[i].coluna] = 1;
+        changed = changed || cell != previousCell || previousKnown != 1;
     }
 
     // Marca a última célula (possível obstáculo) como ocupada
     if (!caminho.empty()) {
         MatrixPosition ocupada = caminho.back();
+        const std::uint8_t previousKnown =
+            knownMap[ocupada.linha][ocupada.coluna];
+        knownMap[ocupada.linha][ocupada.coluna] = 1;
         float& cellCentral = matriz[ocupada.linha][ocupada.coluna];
+        const float previousCell = cellCentral;
 
         if (!noDetect) {
             float soma = 0.0f;
@@ -310,16 +430,57 @@ void atualizaMatrizHIMM(
         } else {
             cellCentral = std::max(minValor, cellCentral - decremento);
         }
+        changed = changed || cellCentral != previousCell || previousKnown != 1;
 
     }
+    return changed;
 }// Método de atualização das células da matriz para ocupação
 
 
 void* mappingThreadFunction(void* arg) {
     auto nextGraphUpdate = std::chrono::steady_clock::now();
+    std::uint64_t processedMapUpdates = 0;
     std::size_t lastFrontierClusterSize = getMinimumFrontierClusterSize();
+    int lastMinimumPassageCells = getMinimumPassageCells();
+    int lastConnectorMergeDistanceCells =
+        getConnectorMergeDistanceCells();
+    CellClassificationThresholds lastThresholds =
+        getCellClassificationThresholds();
+    int appliedMapCellSizeMillimeters = kDefaultMapCellSizeMillimeters;
+    std::uint64_t lastProcessedLaserScan = 0;
 
     while (rclcpp::ok()) {
+        bool mapWasReset = false;
+        const int requestedCellSizeMillimeters =
+            getMapCellSizeMillimeters();
+        if (requestedCellSizeMillimeters != appliedMapCellSizeMillimeters) {
+            std::lock_guard<std::mutex> mapLock(occupancyMapMutex);
+            grid.passo =
+                requestedCellSizeMillimeters / 1000.0f * scaleFactor;
+            size = static_cast<int>(
+                (grid.fim - grid.inicio) / grid.passo);
+            matrizMundo.assign(
+                size, std::vector<float>(size, 7.5f));
+            matrizConhecida.assign(
+                size, std::vector<std::uint8_t>(size, 0));
+            matrizPath.assign(
+                size, std::vector<int>(size, 0));
+            occupancyMapRevision.fetch_add(1, std::memory_order_release);
+            appliedMapCellSizeMillimeters =
+                requestedCellSizeMillimeters;
+            lastProcessedLaserScan = 0;
+            mapWasReset = true;
+        }
+
+        std::vector<std::vector<float>> graphMapSnapshot;
+        std::vector<std::vector<std::uint8_t>> graphKnownSnapshot;
+        Position graphRobotPosition{};
+        GridInfo graphGridSnapshot{};
+        bool rebuildGraph = false;
+        std::uint64_t mapUpdateDurationMicroseconds = 0;
+        bool logMapUpdateDuration = false;
+        std::uint64_t graphInputCopyDurationMicroseconds = 0;
+        std::unique_lock<std::mutex> mapLock(occupancyMapMutex);
         MatrixPosition matPosRobo = findCell(roboPosicao.x * scaleFactor - offset[0], 
                                               roboPosicao.y * scaleFactor - offset[1], 
                                               grid.inicio, grid.passo);
@@ -327,41 +488,124 @@ void* mappingThreadFunction(void* arg) {
         int linhas = matrizMundo.size();
         int colunas = matrizMundo[0].size();
 
-        if (posicaoValida(matPosRobo, linhas, colunas) && sonares.size() >= 16) {
-
+        const MappingLaserScan laserScan = getLaserScanSnapshot();
+        if (posicaoValida(matPosRobo, linhas, colunas) &&
+            !laserScan.ranges.empty() &&
+            laserScan.revision != lastProcessedLaserScan &&
+            laserScan.angleIncrement > 0.0f)
+        {
+            const auto mapUpdateStart = std::chrono::steady_clock::now();
+            lastProcessedLaserScan = laserScan.revision;
             CellCenter centroCelRobo = centroDaCelula(matPosRobo, grid.inicio, grid.passo);
             Robot robotInfo = {matPosRobo, roboPosicao, centroCelRobo, 0.0f};
+            const float maxRange =
+                laserScan.rangeMax > 0.0f
+                    ? std::min(kLaserMaxRangeMeters, laserScan.rangeMax)
+                    : kLaserMaxRangeMeters;
+            bool mapChanged = false;
+            for (std::size_t index = 0;
+                 index < laserScan.ranges.size(); ++index)
+            {
+                const float relativeAngle =
+                    laserScan.angleMin +
+                    static_cast<float>(index) * laserScan.angleIncrement;
+                if (relativeAngle < -static_cast<float>(M_PI_2) ||
+                    relativeAngle > static_cast<float>(M_PI_2))
+                    continue;
 
-            // Bayes
-            if(false){
-                for (int idx : sensorIndices) {
-                    float sensorAngle = sensorAngles[idx] * M_PI / 180.0f;
-                    robotInfo.s = sonares[idx] * scaleFactor;
-                    atualizaMatrizBayes(matrizMundo, robotInfo, sensorAngle); // Bayes
+                float range = laserScan.ranges[index];
+                if (std::isnan(range))
+                    continue;
+                if (range < 0.0f || !std::isfinite(range) ||
+                    range >= maxRange)
+                {
+                    range = maxRange + 0.01f;
                 }
-            }else{
-            // HIMM
-                for (int idx : sensorIndices) {
-                    robotInfo.s = sonares[idx] * scaleFactor;
-                    float sensorAngle = sensorAngles[idx] * M_PI / 180.0f;
-                    atualizaMatrizHIMM(matrizMundo, robotInfo, sensorAngle);
+                else if (range < laserScan.rangeMin)
+                {
+                    continue;
                 }
+
+                robotInfo.s = range * scaleFactor;
+                mapChanged = atualizaMatrizHIMM(
+                    matrizMundo, matrizConhecida, robotInfo,
+                    -relativeAngle, maxRange) || mapChanged;
+            }
+            if (mapChanged)
+                occupancyMapRevision.fetch_add(1, std::memory_order_release);
+            if (++processedMapUpdates % 30 == 0)
+            {
+                const auto mapUpdateEnd = std::chrono::steady_clock::now();
+                mapUpdateDurationMicroseconds =
+                    static_cast<std::uint64_t>(
+                        std::chrono::duration_cast<std::chrono::microseconds>(
+                            mapUpdateEnd - mapUpdateStart).count());
+                logMapUpdateDuration = true;
             }
         }
 
         const auto now = std::chrono::steady_clock::now();
         const std::size_t currentFrontierClusterSize =
             getMinimumFrontierClusterSize();
-        if (now >= nextGraphUpdate ||
-            currentFrontierClusterSize != lastFrontierClusterSize) {
-            Position mapRobotPosition = {
+        const int currentMinimumPassageCells = getMinimumPassageCells();
+        const int currentConnectorMergeDistanceCells =
+            getConnectorMergeDistanceCells();
+        const CellClassificationThresholds currentThresholds =
+            getCellClassificationThresholds();
+        const bool thresholdsChanged =
+            currentThresholds.freeBelow != lastThresholds.freeBelow ||
+            currentThresholds.occupiedFrom != lastThresholds.occupiedFrom;
+        if (mapWasReset || now >= nextGraphUpdate ||
+            currentFrontierClusterSize != lastFrontierClusterSize ||
+            currentMinimumPassageCells != lastMinimumPassageCells ||
+            currentConnectorMergeDistanceCells !=
+                lastConnectorMergeDistanceCells ||
+            thresholdsChanged) {
+            graphRobotPosition = {
                 roboPosicao.x * scaleFactor - offset[0],
                 roboPosicao.y * scaleFactor - offset[1],
                 roboPosicao.theta
             };
-            updateNavigationGraph(matrizMundo, mapRobotPosition, grid);
+            const auto mapSnapshotStart = std::chrono::steady_clock::now();
+            graphMapSnapshot = matrizMundo;
+            graphKnownSnapshot = matrizConhecida;
+            graphGridSnapshot = grid;
+            const auto mapSnapshotEnd = std::chrono::steady_clock::now();
+            graphInputCopyDurationMicroseconds =
+                static_cast<std::uint64_t>(
+                    std::chrono::duration_cast<std::chrono::microseconds>(
+                        mapSnapshotEnd - mapSnapshotStart).count());
             lastFrontierClusterSize = currentFrontierClusterSize;
+            lastMinimumPassageCells = currentMinimumPassageCells;
+            lastConnectorMergeDistanceCells =
+                currentConnectorMergeDistanceCells;
+            lastThresholds = currentThresholds;
             nextGraphUpdate = now + std::chrono::milliseconds(500);
+            rebuildGraph = true;
+        }
+        mapLock.unlock();
+
+        if (logMapUpdateDuration)
+            recordPerformanceSample(
+                "mapping", "laser_map_update_us",
+                mapUpdateDurationMicroseconds);
+        if (rebuildGraph)
+            recordPerformanceSample(
+                "mapping", "graph_input_copy_us",
+                graphInputCopyDurationMicroseconds);
+
+        if (rebuildGraph)
+        {
+            const auto graphBuildStart = std::chrono::steady_clock::now();
+            updateNavigationGraph(
+                graphMapSnapshot, graphKnownSnapshot,
+                graphRobotPosition, graphGridSnapshot);
+            const auto graphBuildEnd = std::chrono::steady_clock::now();
+            recordPerformanceSample(
+                "mapping", "graph_rebuild_us",
+                static_cast<std::uint64_t>(
+                    std::chrono::duration_cast<std::chrono::microseconds>(
+                        graphBuildEnd - graphBuildStart).count()));
         }
 
         // Pequena pausa para não sobrecarregar a CPU

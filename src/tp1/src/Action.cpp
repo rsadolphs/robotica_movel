@@ -10,6 +10,8 @@
 #include <cmath>
 #include <tuple>
 #include <array>
+#include <utility>
+#include <fstream>
 
 extern std::vector<std::vector<float>> matrizMundo;  // mapping.cpp
 
@@ -373,14 +375,77 @@ MotionControl Action::handlePressedKey(char key)
         mc.direction = STOP;
     }else if(key=='m' or key=='M'){  // Salva mapa 
         if(!salvouMapa){
+            std::lock_guard<std::mutex> mapLock(getOccupancyMapMutex());
             salvaMatriz(matrizMundo, "matriz.txt");
+            std::vector<std::vector<float>> knownMapForSave(
+                matrizConhecida.size());
+            for (std::size_t row = 0; row < matrizConhecida.size(); ++row)
+            {
+                knownMapForSave[row].reserve(matrizConhecida[row].size());
+                for (const std::uint8_t known : matrizConhecida[row])
+                    knownMapForSave[row].push_back(known ? 1.0f : 0.0f);
+            }
+            salvaMatriz(knownMapForSave, "matriz_conhecida.txt");
             salvouMapa = true;
         }else{
             salvouMapa = false;
         }
     }else if(key=='l' or key=='L'){  // Carrega mapa 
         if(!carregouMapa){
-            matrizMundo = loadMatrix("matriz.txt");
+            auto loadedMap = loadMatrix("matriz.txt");
+            std::vector<std::vector<float>> loadedKnownMap;
+            std::ifstream knownMapFile("matriz_conhecida.txt");
+            const bool hasKnownMap = knownMapFile.good();
+            knownMapFile.close();
+            if (hasKnownMap)
+                loadedKnownMap = loadMatrix("matriz_conhecida.txt");
+            std::lock_guard<std::mutex> mapLock(getOccupancyMapMutex());
+            const bool dimensionsMatch =
+                loadedMap.size() == matrizMundo.size() &&
+                std::all_of(
+                    loadedMap.begin(), loadedMap.end(),
+                    [&loadedMap](const auto& row)
+                    {
+                        return row.size() == loadedMap.size();
+                    });
+            const bool knownDimensionsMatch =
+                loadedKnownMap.size() == loadedMap.size() &&
+                std::all_of(
+                    loadedKnownMap.begin(), loadedKnownMap.end(),
+                    [&loadedKnownMap](const auto& row)
+                    {
+                        return row.size() == loadedKnownMap.size();
+                    });
+            if (dimensionsMatch)
+            {
+                matrizMundo = std::move(loadedMap);
+                if (knownDimensionsMatch)
+                {
+                    for (std::size_t row = 0; row < matrizConhecida.size(); ++row)
+                    {
+                        for (std::size_t col = 0; col < matrizConhecida[row].size(); ++col)
+                            matrizConhecida[row][col] =
+                                loadedKnownMap[row][col] > 0.5f ? 1 : 0;
+                    }
+                }
+                else
+                {
+                    if (hasKnownMap)
+                        std::cerr << "A matriz de conhecimento salva tem dimensoes "
+                                     "invalidas; inferindo as celulas conhecidas "
+                                     "pelos valores do mapa."
+                                  << std::endl;
+                    for (std::size_t row = 0; row < matrizMundo.size(); ++row)
+                    {
+                        for (std::size_t col = 0; col < matrizMundo[row].size(); ++col)
+                            matrizConhecida[row][col] =
+                                std::abs(matrizMundo[row][col] - 7.5f) > 1e-6f;
+                    }
+                }
+            }
+            else
+                std::cerr << "O mapa salvo nao corresponde a resolucao atual."
+                          << std::endl;
             carregouMapa = true;
         }else{
             carregouMapa = false;

@@ -2,37 +2,29 @@
 #include "graphics.hpp"
 #include "Mapping.hpp"
 #include "NavigationGraph.hpp"
+#include "PerformanceLog.hpp"
 #include <GLFW/glfw3.h>
 #define GLFW_EXPOSE_NATIVE_X11
 #include <GLFW/glfw3native.h>
 #include <vector>
 #include <cmath>
-#include <iostream>
-#include <fstream>
 #include <algorithm>
 #include <array>
 #include <cctype>
 #include <string>
 #include <unordered_set>
 #include <atomic>
+#include <chrono>
+#include <cstdint>
 
 // Variável global ou extern para compartilhar posição do robô
 extern Position roboPosicao;
 extern float scaleFactor;
-extern std::vector<float> sonares;
 extern std::vector<float> offset;
-extern std::vector<double> sensorAngles;
 
 
 // Histórico de posições
 extern std::vector<Position> caminho;
-
-// Cria Grade e Matrizes
-extern GridInfo grid;
-extern int size;  
-extern std::vector<std::vector<float>> matrizMundo;
-extern std::vector<std::vector<int>> matrizPath;
-
 
 void desenhaGrade(float inicio, float fim, float passo) {
     glColor3f(0.85f, 0.0f, 0.0f);
@@ -58,34 +50,6 @@ void desenhaGrade(float inicio, float fim, float passo) {
     glEnd();
 }
 
-void pintaCelulas(const std::vector<std::vector<float>>& matriz, float inicio, float passo) {
-    int linhas = matriz.size();
-    int colunas = matriz[0].size();
-
-    for (int i = 0; i < linhas; ++i) {
-        for (int j = 0; j < colunas; ++j) {
-            float x = inicio + j * passo;
-            float y = inicio + i * passo;
-
-            float matVal = matriz[i][j];
-            if(matVal >= 1){
-                matVal = matVal/15.0f;
-            }
-            float cellColor = 1.0f * (1 - matVal);
-
-            glColor3f(cellColor, cellColor, cellColor);
-
-            glBegin(GL_QUADS);
-                glVertex2f(x, y);
-                glVertex2f(x + passo, y);
-                glVertex2f(x + passo, y + passo);
-                glVertex2f(x, y + passo);
-            glEnd();
-        
-        }
-    }
-}
-
 void desenhaCaminho(const std::vector<Position>& caminho) {
     glColor3f(1.0f, 0.0f, 0.0f);
     glBegin(GL_LINE_STRIP);
@@ -95,25 +59,48 @@ void desenhaCaminho(const std::vector<Position>& caminho) {
     glEnd();
 }
 
-void desenhaSensores(const Position& posRobo) {
-    if (sonares.size() < 16) return;
+void desenhaCampoVisao(const Position& posRobo) {
+    constexpr int segments = 64;
+    const float visionRadius = kLaserMaxRangeMeters * scaleFactor;
+    const float startAngle = posRobo.theta - static_cast<float>(M_PI_2);
+    const float endAngle = posRobo.theta + static_cast<float>(M_PI_2);
 
-    glLineWidth(1.0f);
-    for (int i = 0; i <= 15; i++) {
-        float sensorLength = std::min(sonares[i], 2.0f) * scaleFactor;
-        float xFinal = posRobo.x + cos(posRobo.theta - sensorAngles[i] * M_PI / 180) * sensorLength;
-        float yFinal = posRobo.y + sin(posRobo.theta - sensorAngles[i] * M_PI / 180) * sensorLength;
-
-        glBegin(GL_LINES);
-        if (i == 0 || i == 7 || i == 8 || i == 15)
-            glColor3f(0.9f, 0.1f, 0.9f);
-        else
-            glColor3f(0.9f, 0.7f, 0.1f);
-
-        glVertex2f(posRobo.x, posRobo.y);
-        glVertex2f(xFinal, yFinal);
-        glEnd();
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glColor4f(0.05f, 0.45f, 1.0f, 0.18f);
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(posRobo.x, posRobo.y);
+    for (int segment = 0; segment <= segments; ++segment) {
+        const float fraction = static_cast<float>(segment) / segments;
+        const float angle = startAngle + fraction * (endAngle - startAngle);
+        glVertex2f(
+            posRobo.x + visionRadius * std::cos(angle),
+            posRobo.y + visionRadius * std::sin(angle));
     }
+    glEnd();
+
+    glColor4f(0.05f, 0.30f, 0.75f, 0.45f);
+    glLineWidth(1.0f);
+    glBegin(GL_LINE_STRIP);
+    for (int segment = 0; segment <= segments; ++segment) {
+        const float fraction = static_cast<float>(segment) / segments;
+        const float angle = startAngle + fraction * (endAngle - startAngle);
+        glVertex2f(
+            posRobo.x + visionRadius * std::cos(angle),
+            posRobo.y + visionRadius * std::sin(angle));
+    }
+    glEnd();
+    glBegin(GL_LINES);
+    glVertex2f(posRobo.x, posRobo.y);
+    glVertex2f(
+        posRobo.x + visionRadius * std::cos(startAngle),
+        posRobo.y + visionRadius * std::sin(startAngle));
+    glVertex2f(posRobo.x, posRobo.y);
+    glVertex2f(
+        posRobo.x + visionRadius * std::cos(endAngle),
+        posRobo.y + visionRadius * std::sin(endAngle));
+    glEnd();
+    glDisable(GL_BLEND);
 }
 
 void desenhaRobo(const Position& posRobo) {
@@ -156,27 +143,14 @@ void desenhaPonto(float x, float y, float raio, float r, float g, float b) {
     glEnd();
 }
 
-void desenhaGrafo(const NavigationGraph& graph) {
-    for (const GraphNode& node : graph.nodes) {
-        if (node.type == GraphNodeType::Robot)
-            continue;
-        if (node.type == GraphNodeType::Frontier)
-            desenhaPonto(node.x, node.y, 0.012f, 0.0f, 0.8f, 1.0f);
-        else
-            desenhaPonto(node.x, node.y, 0.012f, 1.0f, 0.5f, 0.0f);
-    }
+struct CameraBounds;
 
-    glLineWidth(1.5f);
-    glColor3f(0.1f, 0.8f, 0.2f);
-    glBegin(GL_LINES);
-    for (const GraphEdge& edge : graph.edges) {
-        if (edge.from >= graph.nodes.size() || edge.to >= graph.nodes.size())
-            continue;
-        glVertex2f(graph.nodes[edge.from].x, graph.nodes[edge.from].y);
-        glVertex2f(graph.nodes[edge.to].x, graph.nodes[edge.to].y);
-    }
-    glEnd();
-}
+float graphNodeRadiusPixels(const CameraBounds& camera, int height);
+void desenhaGrafo(
+    const NavigationGraph& graph,
+    const CameraBounds& camera,
+    int height,
+    bool drawSkeleton);
 
 struct CameraBounds
 {
@@ -192,28 +166,105 @@ struct CameraBounds
     float panY = 0.0f;
 };
 
+float graphNodeRadiusPixels(const CameraBounds& camera, int height)
+{
+    if (height <= 0)
+        return 6.0f;
+
+    const float fitHalfHeight = std::max(camera.fitHalfHeight, 0.0001f);
+    const float halfHeight = std::max(camera.halfHeight, 0.0001f);
+    const float baseRadius = std::clamp(
+        0.012f * height / (2.0f * fitHalfHeight), 6.0f, 12.0f);
+    const float magnification = fitHalfHeight / halfHeight;
+    return std::clamp(baseRadius * magnification, 3.0f, 18.0f);
+}
+
+void desenhaGrafo(
+    const NavigationGraph& graph,
+    const CameraBounds& camera,
+    int height,
+    bool drawSkeleton)
+{
+    glLineWidth(1.5f);
+    glColor3f(0.1f, 0.8f, 0.2f);
+    glBegin(GL_LINES);
+    for (const GraphEdge& edge : graph.edges)
+    {
+        if (edge.from >= graph.nodes.size() || edge.to >= graph.nodes.size())
+            continue;
+        glVertex2f(graph.nodes[edge.from].x, graph.nodes[edge.from].y);
+        glVertex2f(graph.nodes[edge.to].x, graph.nodes[edge.to].y);
+    }
+    glEnd();
+
+    if (drawSkeleton)
+    {
+        glPointSize(3.0f);
+        glColor3f(1.0f, 0.0f, 0.0f);
+        glBegin(GL_POINTS);
+        for (const CellCenter& point : graph.skeleton)
+            glVertex2f(point.x, point.y);
+        glEnd();
+    }
+
+    const float nodeRadius =
+        graphNodeRadiusPixels(camera, height) *
+        (2.0f * camera.halfHeight / std::max(height, 1));
+    for (const GraphNode& node : graph.nodes)
+    {
+        if (node.type == GraphNodeType::Robot)
+            continue;
+        if (node.type == GraphNodeType::Frontier)
+            desenhaPonto(node.x, node.y, nodeRadius, 0.0f, 0.8f, 1.0f);
+        else if (node.type == GraphNodeType::Loop)
+            desenhaPonto(node.x, node.y, nodeRadius, 0.8f, 0.0f, 1.0f);
+        else
+            desenhaPonto(node.x, node.y, nodeRadius, 1.0f, 0.5f, 0.0f);
+    }
+}
+
+void desenhaNoRobo(
+    const NavigationGraph& graph,
+    const CameraBounds& camera,
+    int height)
+{
+    const float robotRadius =
+        graphNodeRadiusPixels(camera, height) *
+        (2.0f * camera.halfHeight / std::max(height, 1));
+    for (const GraphNode& node : graph.nodes)
+    {
+        if (node.type == GraphNodeType::Robot)
+        {
+            desenhaPonto(
+                node.x, node.y, robotRadius, 0.0f, 0.0f, 0.8f);
+            return;
+        }
+    }
+}
+
 GLFWwindow* graphicsWindow = nullptr;
 CameraBounds mainMapCamera;
 CameraBounds graphMapCamera;
 std::atomic<unsigned long> graphicsNativeWindow{0};
+
+struct MapTextureCache
+{
+    GLuint texture = 0;
+    int width = 0;
+    int height = 0;
+    float origin = 0.0f;
+    float cellSize = 0.0f;
+    std::uint64_t revision = 0;
+};
+
+MapTextureCache mapTextureCache;
+std::uint64_t renderedFrames = 0;
 
 void resetMapCameraUnderCursor(GLFWwindow* window);
 bool zoomMapCameraUnderCursor(GLFWwindow* window, double yOffset);
 
 int graphRowOffset = 0;
 int graphColumnOffset = 0;
-bool frontierSpinnerEditing = false;
-std::string frontierSpinnerInput;
-
-struct SpinnerBounds
-{
-    int x = 0;
-    int y = 0;
-    int width = 0;
-    int height = 0;
-};
-
-SpinnerBounds frontierSpinnerBounds;
 
 std::array<unsigned char, 7> glyph(char character)
 {
@@ -290,175 +341,6 @@ void drawText(float x, float y, const std::string& text, int scale = 1)
     glEnd();
 }
 
-void drawFrontierSpinner(int x, int y, int width, int height)
-{
-    frontierSpinnerBounds = {x, y, width, height};
-    glColor3f(1.0f, 1.0f, 1.0f);
-    glBegin(GL_QUADS);
-    glVertex2f(static_cast<float>(x), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y + height));
-    glVertex2f(static_cast<float>(x), static_cast<float>(y + height));
-    glEnd();
-
-    const int buttonsX = x + width - 18;
-    glColor3f(0.88f, 0.88f, 0.88f);
-    glBegin(GL_QUADS);
-    glVertex2f(static_cast<float>(buttonsX), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y + height));
-    glVertex2f(static_cast<float>(buttonsX), static_cast<float>(y + height));
-    glEnd();
-
-    glColor3f(0.15f, 0.15f, 0.15f);
-    glBegin(GL_LINE_LOOP);
-    glVertex2f(static_cast<float>(x), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y));
-    glVertex2f(static_cast<float>(x + width), static_cast<float>(y + height));
-    glVertex2f(static_cast<float>(x), static_cast<float>(y + height));
-    glEnd();
-
-    const float centerX = static_cast<float>(buttonsX + 9);
-    const float middleY = static_cast<float>(y + height / 2);
-    glBegin(GL_LINES);
-    glVertex2f(static_cast<float>(buttonsX), middleY);
-    glVertex2f(static_cast<float>(x + width), middleY);
-    glVertex2f(static_cast<float>(buttonsX), static_cast<float>(y));
-    glVertex2f(static_cast<float>(buttonsX), static_cast<float>(y + height));
-    glEnd();
-
-    glBegin(GL_TRIANGLES);
-    glVertex2f(centerX, static_cast<float>(y + height - 4));
-    glVertex2f(centerX - 4.0f, middleY + 2.0f);
-    glVertex2f(centerX + 4.0f, middleY + 2.0f);
-    glVertex2f(centerX, static_cast<float>(y + 4));
-    glVertex2f(centerX - 4.0f, middleY - 2.0f);
-    glVertex2f(centerX + 4.0f, middleY - 2.0f);
-    glEnd();
-
-    const std::string value = frontierSpinnerEditing
-        ? frontierSpinnerInput
-        : std::to_string(getMinimumFrontierClusterSize());
-    drawText(static_cast<float>(x + 6),
-             static_cast<float>(y + (height - 7) / 2), value, 1);
-}
-
-void commitFrontierSpinnerInput()
-{
-    if (!frontierSpinnerInput.empty())
-    {
-        std::size_t value = 0;
-        for (char digit : frontierSpinnerInput)
-        {
-            value = value * 10 + static_cast<std::size_t>(digit - '0');
-            if (value >= 1000000)
-            {
-                value = 1000000;
-                break;
-            }
-        }
-        if (value > 0)
-            setMinimumFrontierClusterSize(value);
-    }
-    frontierSpinnerInput.clear();
-    frontierSpinnerEditing = false;
-}
-
-void stepFrontierSpinner(int step)
-{
-    const std::size_t current = getMinimumFrontierClusterSize();
-    if (step > 0)
-        setMinimumFrontierClusterSize(current + 1);
-    else if (current > 1)
-        setMinimumFrontierClusterSize(current - 1);
-}
-
-void frontierSpinnerMouseCallback(
-    GLFWwindow* window, int button, int action, int)
-{
-    if (action != GLFW_PRESS)
-        return;
-
-    if (button == GLFW_MOUSE_BUTTON_MIDDLE)
-    {
-        resetMapCameraUnderCursor(window);
-        return;
-    }
-
-    if (button != GLFW_MOUSE_BUTTON_LEFT)
-        return;
-
-    double cursorX = 0.0;
-    double cursorY = 0.0;
-    int windowWidth = 0;
-    int windowHeight = 0;
-    int framebufferWidth = 0;
-    int framebufferHeight = 0;
-    glfwGetCursorPos(window, &cursorX, &cursorY);
-    glfwGetWindowSize(window, &windowWidth, &windowHeight);
-    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
-    const int framebufferX = static_cast<int>(
-        cursorX * framebufferWidth / std::max(windowWidth, 1));
-    const int framebufferY = framebufferHeight - static_cast<int>(
-        cursorY * framebufferHeight / std::max(windowHeight, 1));
-    const SpinnerBounds& bounds = frontierSpinnerBounds;
-    const bool inside =
-        framebufferX >= bounds.x && framebufferX < bounds.x + bounds.width &&
-        framebufferY >= bounds.y && framebufferY < bounds.y + bounds.height;
-
-    if (frontierSpinnerEditing)
-        commitFrontierSpinnerInput();
-
-    if (!inside)
-        return;
-
-    const int buttonsX = bounds.x + bounds.width - 18;
-    if (framebufferX >= buttonsX)
-    {
-        const int middleY = bounds.y + bounds.height / 2;
-        stepFrontierSpinner(framebufferY >= middleY ? 1 : -1);
-        return;
-    }
-
-    frontierSpinnerEditing = true;
-    frontierSpinnerInput.clear();
-}
-
-void frontierSpinnerKeyCallback(
-    GLFWwindow*, int key, int, int action, int)
-{
-    if (!frontierSpinnerEditing ||
-        (action != GLFW_PRESS && action != GLFW_REPEAT))
-        return;
-
-    if (key == GLFW_KEY_BACKSPACE)
-    {
-        if (!frontierSpinnerInput.empty())
-            frontierSpinnerInput.pop_back();
-    }
-    else if (key == GLFW_KEY_ENTER || key == GLFW_KEY_KP_ENTER)
-    {
-        commitFrontierSpinnerInput();
-    }
-    else if (key == GLFW_KEY_ESCAPE)
-    {
-        frontierSpinnerInput.clear();
-        frontierSpinnerEditing = false;
-    }
-    else if (key == GLFW_KEY_UP || key == GLFW_KEY_DOWN)
-    {
-        commitFrontierSpinnerInput();
-        stepFrontierSpinner(key == GLFW_KEY_UP ? 1 : -1);
-    }
-}
-
-void frontierSpinnerCharacterCallback(GLFWwindow*, unsigned int codepoint)
-{
-    if (frontierSpinnerEditing && codepoint >= '0' && codepoint <= '9' &&
-        frontierSpinnerInput.size() < 7)
-        frontierSpinnerInput.push_back(static_cast<char>(codepoint));
-}
-
 void setScreenProjection(int width, int height)
 {
     glMatrixMode(GL_PROJECTION);
@@ -490,22 +372,25 @@ float cameraCenterY(const CameraBounds& camera)
 
 struct GraphicsLayout
 {
-    int leftWidth;
-    int rightWidth;
-    int rightTopHeight;
-    int rightBottomHeight;
+    int graphWidth;
+    int sideWidth;
+    int mapHeight;
+    int graphOnlyHeight;
+    int infoHeight;
 };
 
 GraphicsLayout graphicsLayout(int width, int height)
 {
-    const int leftWidth = width * 60 / 100;
-    const int rightWidth = width - leftWidth;
-    const int rightTopHeight = height * 52 / 100;
+    const int graphWidth = width * 72 / 100;
+    const int sideWidth = width - graphWidth;
+    const int mapHeight = height * 36 / 100;
+    const int graphOnlyHeight = height * 24 / 100;
     return {
-        leftWidth,
-        rightWidth,
-        rightTopHeight,
-        height - rightTopHeight
+        graphWidth,
+        sideWidth,
+        mapHeight,
+        graphOnlyHeight,
+        height - mapHeight - graphOnlyHeight
     };
 }
 
@@ -518,6 +403,107 @@ struct MapViewport
     int height;
 };
 
+void updateMapTexture(
+    std::uint64_t& snapshotCopyMicroseconds,
+    std::uint64_t& textureUpdateMicroseconds)
+{
+    if (mapTextureCache.texture != 0 &&
+        getOccupancyMapRevision() == mapTextureCache.revision)
+        return;
+
+    const auto snapshotStart = std::chrono::steady_clock::now();
+    const OccupancyMapSnapshot snapshot = getOccupancyMapSnapshot();
+    const auto snapshotEnd = std::chrono::steady_clock::now();
+    snapshotCopyMicroseconds =
+        static_cast<std::uint64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(
+                snapshotEnd - snapshotStart).count());
+
+    if (snapshot.values.empty() || snapshot.values.front().empty() ||
+        !std::isfinite(snapshot.grid.passo) || snapshot.grid.passo <= 0.0f)
+        return;
+
+    const auto textureUpdateStart = std::chrono::steady_clock::now();
+    const int rows = static_cast<int>(snapshot.values.size());
+    const int columns = static_cast<int>(snapshot.values.front().size());
+    std::vector<std::uint8_t> pixels(
+        static_cast<std::size_t>(rows) * columns);
+    for (int row = 0; row < rows; ++row)
+    {
+        for (int column = 0; column < columns; ++column)
+        {
+            const float rawValue = snapshot.values[row][column];
+            const float mapValue = std::isfinite(rawValue)
+                ? (rawValue >= 1.0f ? rawValue / 15.0f : rawValue)
+                : 0.0f;
+            const float intensity = std::clamp(1.0f - mapValue, 0.0f, 1.0f);
+            pixels[static_cast<std::size_t>(row) * columns + column] =
+                static_cast<std::uint8_t>(std::lround(intensity * 255.0f));
+        }
+    }
+
+    if (mapTextureCache.texture == 0)
+        glGenTextures(1, &mapTextureCache.texture);
+    glBindTexture(GL_TEXTURE_2D, mapTextureCache.texture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    if (columns != mapTextureCache.width || rows != mapTextureCache.height)
+    {
+        glTexImage2D(
+            GL_TEXTURE_2D, 0, GL_LUMINANCE, columns, rows, 0,
+            GL_LUMINANCE, GL_UNSIGNED_BYTE, pixels.data());
+    }
+    else
+    {
+        glTexSubImage2D(
+            GL_TEXTURE_2D, 0, 0, 0, columns, rows,
+            GL_LUMINANCE, GL_UNSIGNED_BYTE, pixels.data());
+    }
+
+    mapTextureCache.width = columns;
+    mapTextureCache.height = rows;
+    mapTextureCache.origin = snapshot.grid.inicio;
+    mapTextureCache.cellSize = snapshot.grid.passo;
+    mapTextureCache.revision = snapshot.revision;
+    textureUpdateMicroseconds =
+        static_cast<std::uint64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::steady_clock::now() - textureUpdateStart).count());
+}
+
+void drawMapTexture()
+{
+    if (mapTextureCache.texture == 0)
+        return;
+
+    const float left = mapTextureCache.origin;
+    const float bottom = mapTextureCache.origin;
+    const float right = left + mapTextureCache.width * mapTextureCache.cellSize;
+    const float top = bottom + mapTextureCache.height * mapTextureCache.cellSize;
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, mapTextureCache.texture);
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex2f(left, bottom);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex2f(right, bottom);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex2f(right, top);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex2f(left, top);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+}
+
+MapViewport activeDragViewport{};
+bool isDraggingMap = false;
+double lastDragCursorX = 0.0;
+double lastDragCursorY = 0.0;
+
 bool mapViewportAt(
     int cursorX,
     int cursorY,
@@ -527,21 +513,21 @@ bool mapViewportAt(
 {
     const GraphicsLayout layout =
         graphicsLayout(framebufferWidth, framebufferHeight);
-    if (cursorX >= 0 && cursorX < layout.leftWidth)
+    if (cursorX >= 0 && cursorX < layout.graphWidth)
     {
-        viewport = {&mainMapCamera, 0, 0, layout.leftWidth, framebufferHeight};
+        viewport = {&graphMapCamera, 0, 0, layout.graphWidth, framebufferHeight};
         return true;
     }
 
-    if (cursorX >= layout.leftWidth && cursorX < framebufferWidth &&
-        cursorY >= layout.rightBottomHeight)
+    if (cursorX >= layout.graphWidth && cursorX < framebufferWidth &&
+        cursorY >= layout.infoHeight + layout.graphOnlyHeight)
     {
         viewport = {
-            &graphMapCamera,
-            layout.leftWidth,
-            layout.rightBottomHeight,
-            layout.rightWidth,
-            layout.rightTopHeight
+            &mainMapCamera,
+            layout.graphWidth,
+            layout.infoHeight + layout.graphOnlyHeight,
+            layout.sideWidth,
+            layout.mapHeight
         };
         return true;
     }
@@ -594,6 +580,68 @@ void resetMapCameraUnderCursor(GLFWwindow* window)
     viewport.camera->panX = 0.0f;
     viewport.camera->panY = 0.0f;
     viewport.camera->halfHeight = viewport.camera->fitHalfHeight;
+}
+
+void mapCameraMouseCallback(
+    GLFWwindow* window, int button, int action, int)
+{
+    if (button == GLFW_MOUSE_BUTTON_MIDDLE && action == GLFW_PRESS)
+    {
+        resetMapCameraUnderCursor(window);
+        return;
+    }
+
+    if (button != GLFW_MOUSE_BUTTON_RIGHT)
+        return;
+
+    if (action == GLFW_RELEASE)
+    {
+        isDraggingMap = false;
+        return;
+    }
+
+    MapViewport viewport{};
+    double localX = 0.0;
+    double localY = 0.0;
+    if (action == GLFW_PRESS &&
+        cursorViewport(window, viewport, localX, localY) &&
+        viewport.camera->initialized)
+    {
+        activeDragViewport = viewport;
+        isDraggingMap = true;
+        glfwGetCursorPos(window, &lastDragCursorX, &lastDragCursorY);
+    }
+}
+
+void mapCameraCursorCallback(GLFWwindow* window, double cursorX, double cursorY)
+{
+    if (!isDraggingMap ||
+        glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) != GLFW_PRESS)
+        return;
+
+    int windowWidth = 0;
+    int windowHeight = 0;
+    int framebufferWidth = 0;
+    int framebufferHeight = 0;
+    glfwGetWindowSize(window, &windowWidth, &windowHeight);
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+    if (windowWidth <= 0 || windowHeight <= 0 ||
+        framebufferWidth <= 0 || framebufferHeight <= 0 ||
+        activeDragViewport.height <= 0)
+        return;
+
+    const double deltaX =
+        (cursorX - lastDragCursorX) * framebufferWidth / windowWidth;
+    const double deltaY =
+        (cursorY - lastDragCursorY) * framebufferHeight / windowHeight;
+    lastDragCursorX = cursorX;
+    lastDragCursorY = cursorY;
+
+    CameraBounds& camera = *activeDragViewport.camera;
+    const float worldUnitsPerPixel =
+        2.0f * camera.halfHeight / activeDragViewport.height;
+    camera.panX -= static_cast<float>(deltaX) * worldUnitsPerPixel;
+    camera.panY += static_cast<float>(deltaY) * worldUnitsPerPixel;
 }
 
 bool zoomMapCameraUnderCursor(GLFWwindow* window, double yOffset)
@@ -686,13 +734,24 @@ void drawGraphNodeIndices(
         const GraphNode& node = graph.nodes[index];
         const float x = (node.x - left) / (2.0f * halfWidth) * width;
         const float y = (node.y - bottom) / (2.0f * camera.halfHeight) * height;
-        const std::string label = std::to_string(index);
-        const float labelX = x - 3.0f * label.size();
-        const float labelY = y - 3.5f;
-        drawText(labelX + 1.0f, labelY - 1.0f, label, 1);
+        const std::string label = std::to_string(node.id);
+        const float radiusPixels = graphNodeRadiusPixels(camera, height);
+        const float availablePixels = 2.0f * radiusPixels - 4.0f;
+        const int scaleForHeight =
+            static_cast<int>(availablePixels / 7.0f);
+        const int scaleForWidth = static_cast<int>(
+            availablePixels / (6.0f * std::max<std::size_t>(label.size(), 1)));
+        const int labelScale = std::clamp(
+            std::min(scaleForHeight, scaleForWidth), 1, 4);
+        const float labelX =
+            x - 3.0f * labelScale * label.size();
+        const float labelY = y - 3.5f * labelScale;
+        drawText(
+            labelX + labelScale, labelY - labelScale, label, labelScale);
         glColor3f(1.0f, 1.0f, 1.0f);
-        drawText(labelX, labelY, label, 1);
-        drawText(labelX + 1.0f, labelY, label, 1);
+        drawText(labelX, labelY, label, labelScale);
+        drawText(
+            labelX + labelScale, labelY, label, labelScale);
         glColor3f(0.0f, 0.0f, 0.0f);
     }
 }
@@ -702,16 +761,16 @@ void drawMap(const CameraBounds& camera, int x, int y, int width, int height,
 {
     glViewport(x, y, width, height);
     setWorldProjection(camera, width, height);
-    pintaCelulas(matrizMundo, grid.inicio, grid.passo);
+    drawMapTexture();
     if (showGraph)
     {
-        desenhaRobo(robot);
-        desenhaGrafo(graph);
+        desenhaGrafo(graph, camera, height, true);
+        desenhaNoRobo(graph, camera, height);
     }
     else
     {
+        desenhaCampoVisao(robot);
         desenhaCaminho(caminho);
-        desenhaSensores(robot);
         desenhaDirecao(robot);
         desenhaRobo(robot);
     }
@@ -724,6 +783,70 @@ void drawMap(const CameraBounds& camera, int x, int y, int width, int height,
     drawText(12, height - 20, showGraph ? "MAPA DE GRAFO" : "MAPA PRINCIPAL", 2);
 }
 
+CameraBounds graphOverviewCamera(
+    const NavigationGraph& graph, int width, int height)
+{
+    CameraBounds camera;
+    camera.initialized = true;
+    if (graph.nodes.empty())
+    {
+        camera.fitHalfHeight = camera.halfHeight = 0.01f;
+        return camera;
+    }
+
+    camera.minX = camera.maxX = graph.nodes.front().x;
+    camera.minY = camera.maxY = graph.nodes.front().y;
+    for (const GraphNode& node : graph.nodes)
+    {
+        camera.minX = std::min(camera.minX, node.x);
+        camera.maxX = std::max(camera.maxX, node.x);
+        camera.minY = std::min(camera.minY, node.y);
+        camera.maxY = std::max(camera.maxY, node.y);
+    }
+
+    const float aspectRatio =
+        static_cast<float>(width) / std::max(height, 1);
+    const float halfWidth =
+        (camera.maxX - camera.minX) * 0.5f;
+    const float halfHeight =
+        (camera.maxY - camera.minY) * 0.5f;
+    const float margin = std::max({halfWidth, halfHeight, 0.005f}) * 0.12f;
+    camera.fitHalfHeight = camera.halfHeight = std::max(
+        {halfHeight + margin, (halfWidth + margin) /
+                                  std::max(aspectRatio, 0.1f), 0.005f});
+    return camera;
+}
+
+void drawGraphOnly(
+    const NavigationGraph& graph, int x, int y, int width, int height)
+{
+    if (width <= 0 || height <= 0)
+        return;
+
+    const CameraBounds camera = graphOverviewCamera(graph, width, height);
+    glViewport(x, y, width, height);
+    setWorldProjection(camera, width, height);
+    const float centerX = cameraCenterX(camera);
+    const float centerY = cameraCenterY(camera);
+    const float halfWidth =
+        camera.halfHeight * static_cast<float>(width) / height;
+    glColor3f(0.94f, 0.94f, 0.94f);
+    glBegin(GL_QUADS);
+    glVertex2f(centerX - halfWidth, centerY - camera.halfHeight);
+    glVertex2f(centerX + halfWidth, centerY - camera.halfHeight);
+    glVertex2f(centerX + halfWidth, centerY + camera.halfHeight);
+    glVertex2f(centerX - halfWidth, centerY + camera.halfHeight);
+    glEnd();
+    desenhaGrafo(graph, camera, height, false);
+    desenhaNoRobo(graph, camera, height);
+
+    glViewport(x, y, width, height);
+    setScreenProjection(width, height);
+    drawGraphNodeIndices(camera, graph, width, height);
+    glColor3f(0.05f, 0.05f, 0.05f);
+    drawText(8, height - 12, "GRAFO", 1);
+}
+
 const char* nodeTypeName(GraphNodeType type)
 {
     switch (type)
@@ -731,6 +854,8 @@ const char* nodeTypeName(GraphNodeType type)
     case GraphNodeType::Robot: return "ROBO";
     case GraphNodeType::Frontier: return "FRONTEIRA";
     case GraphNodeType::Junction: return "JUNCAO";
+    case GraphNodeType::Turn: return "CURVA";
+    case GraphNodeType::Loop: return "LOOP";
     }
     return "UNKNOWN";
 }
@@ -744,9 +869,9 @@ void drawGraphInformation(const NavigationGraph& graph, int x, int y,
 
     const int listWidth = width * 38 / 100;
     const int rowHeight = 14;
-    const int firstListRowY = height - 84;
+    const int firstListRowY = height - 56;
     const int visibleRows =
-        std::max(0, firstListRowY + rowHeight) / rowHeight;
+        std::max(0, firstListRowY - 4) / rowHeight + 1;
     const int firstRow = std::min(
         graphRowOffset,
         std::max(0, static_cast<int>(graph.nodes.size()) - visibleRows));
@@ -756,17 +881,13 @@ void drawGraphInformation(const NavigationGraph& graph, int x, int y,
     drawText(10, height - 20,
              "NOS " + std::to_string(graph.nodes.size()) +
                  " LIGACOES " + std::to_string(graph.edges.size()), 1);
-    drawText(10, height - 39, "MIN PONTOS", 1);
-    drawFrontierSpinner(80, height - 48, 72, 24);
-    frontierSpinnerBounds.x += x;
-    frontierSpinnerBounds.y += y;
-    drawText(10, height - 68, "ID", 1);
-    drawText(34, height - 68, "TIPO", 1);
+    drawText(10, height - 40, "ID", 1);
+    drawText(34, height - 40, "TIPO", 1);
     for (int row = firstRow; row < lastRow; ++row)
     {
         const GraphNode& node = graph.nodes[static_cast<std::size_t>(row)];
         const int textY = firstListRowY - (row - firstRow) * rowHeight;
-        drawText(10, textY, std::to_string(row), 1);
+        drawText(10, textY, std::to_string(node.id), 1);
         drawText(34, textY, nodeTypeName(node.type), 1);
     }
 
@@ -814,7 +935,8 @@ void drawGraphInformation(const NavigationGraph& graph, int x, int y,
     {
         const int cellX = tableX + (column - firstMatrixColumn) * cellSize;
         drawText(static_cast<float>(cellX + 1), static_cast<float>(matrixTop),
-                 std::to_string(column), 1);
+                 std::to_string(
+                     graph.nodes[static_cast<std::size_t>(column)].id), 1);
     }
 
     for (int row = firstMatrixRow; row < matrixRows; ++row)
@@ -822,7 +944,9 @@ void drawGraphInformation(const NavigationGraph& graph, int x, int y,
         const int cellY = matrixTop - (row - firstMatrixRow + 1) * cellSize;
         glColor3f(0.05f, 0.05f, 0.05f);
         drawText(static_cast<float>(matrixX),
-                 static_cast<float>(cellY + 5), std::to_string(row), 1);
+                 static_cast<float>(cellY + 5),
+                 std::to_string(
+                     graph.nodes[static_cast<std::size_t>(row)].id), 1);
         for (int column = firstMatrixColumn; column < matrixColumns; ++column)
         {
             const std::size_t from = std::min(
@@ -875,9 +999,23 @@ void graphScrollCallback(GLFWwindow* window, double, double yOffset)
     double cursorY = 0.0;
     int windowWidth = 0;
     int windowHeight = 0;
+    int framebufferWidth = 0;
+    int framebufferHeight = 0;
     glfwGetCursorPos(window, &cursorX, &cursorY);
     glfwGetWindowSize(window, &windowWidth, &windowHeight);
-    if (cursorX < windowWidth * 0.60 || cursorY < windowHeight * 0.50)
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+    if (windowWidth <= 0 || windowHeight <= 0 ||
+        framebufferWidth <= 0 || framebufferHeight <= 0)
+        return;
+
+    const int framebufferX = static_cast<int>(
+        cursorX * framebufferWidth / windowWidth);
+    const int framebufferY = framebufferHeight - static_cast<int>(
+        cursorY * framebufferHeight / windowHeight);
+    const GraphicsLayout layout =
+        graphicsLayout(framebufferWidth, framebufferHeight);
+    if (framebufferX < layout.graphWidth ||
+        framebufferY >= layout.infoHeight)
         return;
 
     const bool shiftHeld =
@@ -905,12 +1043,12 @@ unsigned long initializeGraphicsWindow()
 
     glfwMakeContextCurrent(graphicsWindow);
     glfwSetScrollCallback(graphicsWindow, graphScrollCallback);
-    glfwSetMouseButtonCallback(graphicsWindow, frontierSpinnerMouseCallback);
-    glfwSetKeyCallback(graphicsWindow, frontierSpinnerKeyCallback);
-    glfwSetCharCallback(graphicsWindow, frontierSpinnerCharacterCallback);
+    glfwSetMouseButtonCallback(graphicsWindow, mapCameraMouseCallback);
+    glfwSetCursorPosCallback(graphicsWindow, mapCameraCursorCallback);
     glClearColor(1, 1, 1, 1);
     mainMapCamera = CameraBounds{};
     graphMapCamera = CameraBounds{};
+    isDraggingMap = false;
     graphicsNativeWindow.store(
         static_cast<unsigned long>(glfwGetX11Window(graphicsWindow)),
         std::memory_order_release);
@@ -928,8 +1066,11 @@ void renderGraphicsFrame()
     if (!graphicsWindow)
         return;
 
+    const auto frameStart = std::chrono::steady_clock::now();
     glfwMakeContextCurrent(graphicsWindow);
+    const auto eventPollStart = std::chrono::steady_clock::now();
     glfwPollEvents();
+    const auto eventPollEnd = std::chrono::steady_clock::now();
 
     Position posRobo = {
         roboPosicao.x * scaleFactor - offset[0],
@@ -946,42 +1087,118 @@ void renderGraphicsFrame()
         return;
     const GraphicsLayout layout =
         graphicsLayout(framebufferWidth, framebufferHeight);
-    updateCamera(mainMapCamera, posRobo,
-                 static_cast<float>(layout.leftWidth) /
-                     std::max(framebufferHeight, 1));
     updateCamera(graphMapCamera, posRobo,
-                 static_cast<float>(layout.rightWidth) /
-                     std::max(layout.rightTopHeight, 1));
-    const NavigationGraph graph = getNavigationGraphSnapshot();
+                 static_cast<float>(layout.graphWidth) /
+                     std::max(framebufferHeight, 1));
+    updateCamera(mainMapCamera, posRobo,
+                 static_cast<float>(layout.sideWidth) /
+                     std::max(layout.mapHeight, 1));
+
+    std::uint64_t mapSnapshotCopyMicroseconds = 0;
+    std::uint64_t mapTextureUpdateMicroseconds = 0;
+    updateMapTexture(
+        mapSnapshotCopyMicroseconds, mapTextureUpdateMicroseconds);
+    const auto graphSnapshotStart = std::chrono::steady_clock::now();
+    const std::shared_ptr<const NavigationGraph> graphSnapshot =
+        getNavigationGraphSnapshot();
+    const auto graphSnapshotEnd = std::chrono::steady_clock::now();
+    const NavigationGraph& graph = *graphSnapshot;
 
     glClear(GL_COLOR_BUFFER_BIT);
-    drawMap(mainMapCamera, 0, 0, layout.leftWidth, framebufferHeight,
-            posRobo, graph, false);
-    drawMap(graphMapCamera, layout.leftWidth, layout.rightBottomHeight,
-            layout.rightWidth, layout.rightTopHeight,
+    const auto graphDrawStart = std::chrono::steady_clock::now();
+    drawMap(graphMapCamera, 0, 0, layout.graphWidth, framebufferHeight,
             posRobo, graph, true);
+    const auto graphDrawEnd = std::chrono::steady_clock::now();
+    const auto mapDrawStart = std::chrono::steady_clock::now();
+    drawMap(
+            mainMapCamera, layout.graphWidth,
+            layout.infoHeight + layout.graphOnlyHeight,
+            layout.sideWidth, layout.mapHeight,
+            posRobo, graph, false);
+    const auto mapDrawEnd = std::chrono::steady_clock::now();
+    const auto graphOverviewDrawStart = std::chrono::steady_clock::now();
+    drawGraphOnly(
+        graph, layout.graphWidth, layout.infoHeight,
+        layout.sideWidth, layout.graphOnlyHeight);
+    const auto graphOverviewDrawEnd = std::chrono::steady_clock::now();
+    const auto graphInfoDrawStart = std::chrono::steady_clock::now();
     drawGraphInformation(
-        graph, layout.leftWidth, 0, layout.rightWidth, layout.rightBottomHeight);
+        graph, layout.graphWidth, 0, layout.sideWidth, layout.infoHeight);
+    const auto graphInfoDrawEnd = std::chrono::steady_clock::now();
 
     glViewport(0, 0, framebufferWidth, framebufferHeight);
     setScreenProjection(framebufferWidth, framebufferHeight);
     glColor3f(0.35f, 0.35f, 0.35f);
     glBegin(GL_LINES);
-    glVertex2f(static_cast<float>(layout.leftWidth), 0);
-    glVertex2f(static_cast<float>(layout.leftWidth), static_cast<float>(framebufferHeight));
-    glVertex2f(static_cast<float>(layout.leftWidth),
-               static_cast<float>(layout.rightBottomHeight));
+    glVertex2f(static_cast<float>(layout.graphWidth), 0);
+    glVertex2f(static_cast<float>(layout.graphWidth), static_cast<float>(framebufferHeight));
+    glVertex2f(static_cast<float>(layout.graphWidth),
+               static_cast<float>(layout.infoHeight));
     glVertex2f(static_cast<float>(framebufferWidth),
-               static_cast<float>(layout.rightBottomHeight));
+               static_cast<float>(layout.infoHeight));
+    glVertex2f(
+        static_cast<float>(layout.graphWidth),
+        static_cast<float>(layout.infoHeight + layout.graphOnlyHeight));
+    glVertex2f(
+        static_cast<float>(framebufferWidth),
+        static_cast<float>(layout.infoHeight + layout.graphOnlyHeight));
     glEnd();
 
+    const auto swapStart = std::chrono::steady_clock::now();
     glfwSwapBuffers(graphicsWindow);
+    const auto frameEnd = std::chrono::steady_clock::now();
+
+    if (++renderedFrames % 30 == 0)
+    {
+        const auto microseconds = [](auto start, auto end)
+        {
+            return static_cast<std::uint64_t>(
+                std::chrono::duration_cast<std::chrono::microseconds>(
+                    end - start).count());
+        };
+        recordPerformanceSample(
+            "render", "event_poll_us",
+            microseconds(eventPollStart, eventPollEnd));
+        recordPerformanceSample(
+            "render", "map_snapshot_copy_us",
+            mapSnapshotCopyMicroseconds);
+        recordPerformanceSample(
+            "render", "map_texture_update_us",
+            mapTextureUpdateMicroseconds);
+        recordPerformanceSample(
+            "render", "graph_snapshot_us",
+            microseconds(graphSnapshotStart, graphSnapshotEnd));
+        recordPerformanceSample(
+            "render", "graph_panel_draw_us",
+            microseconds(graphDrawStart, graphDrawEnd));
+        recordPerformanceSample(
+            "render", "map_panel_draw_us",
+            microseconds(mapDrawStart, mapDrawEnd));
+        recordPerformanceSample(
+            "render", "graph_overview_draw_us",
+            microseconds(graphOverviewDrawStart, graphOverviewDrawEnd));
+        recordPerformanceSample(
+            "render", "graph_info_draw_us",
+            microseconds(graphInfoDrawStart, graphInfoDrawEnd));
+        recordPerformanceSample(
+            "render", "swap_buffers_us",
+            microseconds(swapStart, frameEnd));
+        recordPerformanceSample(
+            "render", "frame_total_us",
+            microseconds(frameStart, frameEnd));
+    }
 }
 
 void shutdownGraphicsWindow()
 {
     if (graphicsWindow)
     {
+        glfwMakeContextCurrent(graphicsWindow);
+        if (mapTextureCache.texture != 0)
+        {
+            glDeleteTextures(1, &mapTextureCache.texture);
+            mapTextureCache = MapTextureCache{};
+        }
         glfwDestroyWindow(graphicsWindow);
         graphicsWindow = nullptr;
     }

@@ -1,0 +1,123 @@
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::avoidObstacles(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:105:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  105 | void Action::avoidObstacles(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:134:67: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  134 | void Action::keepAsFarthestAsPossibleFromWalls(std::vector<float> lasers, std::vector<float> sonars)
+      |                                                ~~~~~~~~~~~~~~~~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘Position detectarParede(const std::vector<float>&, float, bool)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:193:45: warning: missing initializer for member ‘Position::theta’ [-Wmissing-field-initializers]
+  193 |     Position pontoParede = {paredeX, paredeY};
+      |                                             ^
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In function ‘bool estaTrancado(const std::vector<Position>&, int)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:198:25: warning: comparison of integer expressions of different signedness: ‘std::vector<Position>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  198 |     if (posicoes.size() < ultimos) return false;
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Action.cpp: In member function ‘void Action::followTheWalls(std::vector<float>, std::vector<float>, std::vector<float>)’:
+/home/richa/ros2_ws/src/tp1/src/Action.cpp:209:48: warning: unused parameter ‘lasers’ [-Wunused-parameter]
+  209 | void Action::followTheWalls(std::vector<float> lasers, std::vector<float> sonars, std::vector<float> pose)
+      |                             ~~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from /usr/include/X11/Xlib.h:44,
+                 from /usr/include/GLFW/glfw3native.h:118,
+                 from /home/richa/ros2_ws/src/tp1/src/Graph.cpp:7:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:236:5: error: expected identifier before numeric constant
+  236 |     None,
+      |     ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:236:5: error: expected ‘}’ before numeric constant
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:235:1: note: to match this ‘{’
+  235 | {
+      | ^
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:236:5: error: expected unqualified-id before numeric constant
+  236 |     None,
+      |     ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:239:1: error: expected declaration before ‘}’ token
+  239 | };
+      | ^
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:241:45: error: expected unqualified-id before numeric constant
+  241 | SpinnerField editingSpinner = SpinnerField::None;
+      |                                             ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘SpinnerBounds& spinnerBounds(SpinnerField)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:257:35: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  257 |     return field == SpinnerField::MapCellSize
+      |                                   ^~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void drawIntegerSpinner(int, int, int, int, SpinnerField)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:387:37: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  387 |     else if (field == SpinnerField::MapCellSize)
+      |                                     ^~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void commitSpinnerInput()’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:408:45: error: ‘FrontierClusterSize’ is not a member of ‘SpinnerField’
+  408 |         if (editingSpinner == SpinnerField::FrontierClusterSize && value > 0)
+      |                                             ^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:410:50: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  410 |         else if (editingSpinner == SpinnerField::MapCellSize && value > 0)
+      |                                                  ^~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:414:36: error: expected unqualified-id before numeric constant
+  414 |     editingSpinner = SpinnerField::None;
+      |                                    ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void stepSpinner(SpinnerField, int)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:419:32: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  419 |     if (field == SpinnerField::MapCellSize)
+      |                                ^~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void spinnerMouseCallback(GLFWwindow*, int, int, int)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:461:41: error: expected unqualified-id before numeric constant
+  461 |     if (editingSpinner != SpinnerField::None)
+      |                                         ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:461:39: error: expected ‘)’ before numeric constant
+  461 |     if (editingSpinner != SpinnerField::None)
+      |        ~                              ^
+      |                                       )
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:465:25: error: ‘FrontierClusterSize’ is not a member of ‘SpinnerField’
+  465 |          {SpinnerField::FrontierClusterSize, SpinnerField::MapCellSize})
+      |                         ^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:465:60: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  465 |          {SpinnerField::FrontierClusterSize, SpinnerField::MapCellSize})
+      |                                                            ^~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:465:71: error: unable to deduce ‘std::initializer_list<auto>&&’ from ‘{<expression error>, <expression error>}’
+  465 |          {SpinnerField::FrontierClusterSize, SpinnerField::MapCellSize})
+      |                                                                       ^
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void spinnerKeyCallback(GLFWwindow*, int, int, int, int)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:494:41: error: expected unqualified-id before numeric constant
+  494 |     if (editingSpinner == SpinnerField::None ||
+      |                                         ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:494:39: error: expected ‘)’ before numeric constant
+  494 |     if (editingSpinner == SpinnerField::None ||
+      |        ~                              ^
+      |                                       )
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:510:40: error: expected unqualified-id before numeric constant
+  510 |         editingSpinner = SpinnerField::None;
+      |                                        ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:492:36: warning: unused parameter ‘action’ [-Wunused-parameter]
+  492 |     GLFWwindow*, int key, int, int action, int)
+      |                                ~~~~^~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void spinnerCharacterCallback(GLFWwindow*, unsigned int)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:522:41: error: expected unqualified-id before numeric constant
+  522 |     if (editingSpinner != SpinnerField::None &&
+      |                                         ^~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:522:39: error: expected ‘)’ before numeric constant
+  522 |     if (editingSpinner != SpinnerField::None &&
+      |        ~                              ^
+      |                                       )
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp: In function ‘void drawGraphInformation(const NavigationGraph&, int, int, int, int)’:
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:829:48: error: ‘FrontierClusterSize’ is not a member of ‘SpinnerField’
+  829 |         80, height - 48, 72, 24, SpinnerField::FrontierClusterSize);
+      |                                                ^~~~~~~~~~~~~~~~~~~
+/home/richa/ros2_ws/src/tp1/src/Graph.cpp:834:48: error: ‘MapCellSize’ is not a member of ‘SpinnerField’
+  834 |         80, height - 74, 72, 24, SpinnerField::MapCellSize);
+      |                                                ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/navigation.dir/build.make:132: CMakeFiles/navigation.dir/src/Graph.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp: In function ‘void* mappingThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/Mapping.cpp:393:35: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  393 | void* mappingThreadFunction(void* arg) {
+      |                             ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* keyboardThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:202:36: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  202 | void *keyboardThreadFunction(void *arg)
+      |                              ~~~~~~^~~
+/home/richa/ros2_ws/src/tp1/src/main.cpp: In function ‘void* mainThreadFunction(void*)’:
+/home/richa/ros2_ws/src/tp1/src/main.cpp:217:32: warning: unused parameter ‘arg’ [-Wunused-parameter]
+  217 | void *mainThreadFunction(void *arg)
+      |                          ~~~~~~^~~
+gmake[1]: *** [CMakeFiles/Makefile2:137: CMakeFiles/navigation.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2
